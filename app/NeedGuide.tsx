@@ -116,6 +116,7 @@ export function NeedGuide({initial,close,embedded,find,plan}:{plan?:PlanControls
       <button onClick={close}>Close guide <X aria-hidden size={16}/></button>
     </div>
     <h2 ref={title} tabIndex={-1}>{choice?'Your next step':group?.question??'What would help you today?'}</h2>
+    {!choice&&<p className="questionHint">{!group?'Choose a topic to see a few places to start. No details are needed.':topic==='notice'?'Different notices have different instructions. Choose the one closest to the heading on your letter.':'Your choice brings up the next action and the agency to contact. You can change it at any time.'}</p>}
     {!group?<div className="guideTopics">{(Object.keys(topics) as Topic[]).map(key=>{
       const [name,description,index]=topics[key]
       return <button key={key} data-guide={key} className={'tone'+index%4} onClick={()=>show(key)}>

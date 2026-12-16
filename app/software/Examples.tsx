@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import Miniature from '../Miniature'
+import { useLocalDemo } from '../Metrics'
 import { topics, type Topic } from './topics'
 import styles from './tour.module.css'
 
@@ -11,6 +12,11 @@ const keys = Object.keys(topics) as Topic[]
 // A client-side return from test checkout remounts this view. Keep only the
 // category choices in this tab's memory. A full reload starts a new example.
 let hiddenThisVisit: Topic[] = []
+
+export function CheckoutLink() {
+  const local = useLocalDemo()
+  return <Link className="btn" href="/checkout">{local ? 'Try test checkout' : 'About checkout'}</Link>
+}
 
 export default function Examples() {
   const [hidden, renderHidden] = useState<Topic[]>(() => hiddenThisVisit)

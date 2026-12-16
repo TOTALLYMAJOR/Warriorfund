@@ -1,5 +1,41 @@
 # Private preview verification
 
+## Whole visit review · December 16, 2026 · local
+
+2026-12-16 [FIND] PASS — Two independent reviewers each scored optimized build ybdoRJdj9qKS1LNryVgup 9.625/10 against the private preview rubric. Checked with npm test, npm run check, npm run build, isolated loopback browser and boundary suites, Chrome on the primary build, and node tests/outcomes.browser.mjs --lan.
+
+### Independent assessments of the final local preview
+
+| Reviewer | Outcomes /30 | Accuracy /25 | Privacy /20 | Accessibility /15 | Visual /10 | Score /10 |
+|---|---:|---:|---:|---:|---:|---:|
+| A · client journeys | 30 | 25 | 20 | 11.25 | 10 | 9.625 |
+| B · design plan and usability | 30 | 25 | 20 | 11.25 | 10 | 9.625 |
+
+Both met the 9.5 target individually. Both used shared test results for unchanged areas and repeated the final changes independently. A confirmed 13 searches on each entry page, the seven journeys and the checked burial export. B inspected 22 narrow and 22 wide routes, verified the two-program caregiver export and rechecked seven phrases. Both verified a 320 px plan heading near 16 px from the top, two housing questions with one contact number, and agency links in the export. The word-based search still has limits. A phrase match neither establishes eligibility nor substitutes for agency advice.
+
+The primary build changed six runtime files and four test files from the isolated candidate. Four follow-up phrases cover hospice, a reported diagnosis and college. Chrome verified the new wordings, priority, downloads, navigation and plan focus. The final host-side pinned HTTPS test opened the nine tools without credentials, required visible housing help in the results, exercised keyboard exits and found no writes or destination preloads on checkout, support or privacy. Mock checkout remains available only on loopback. The temporary build was stopped and the original port restored. A separate phone has not been verified.
+
+Open acceptance items are a manual screen-reader walkthrough, owner review, observation with veterans and caregivers, and the existing release conditions. The 44 agency-verification safeguards remain in place. No clinical or legal sign-off, remote publication, real order or feedback collection is implied.
+
+Two independent reviewers revisited the original [Medical App folder](https://drive.google.com/drive/folders/1q8GdTeAT6Dk7iUu_IztBDeQ3THA3C1oe) materials and the supplied Warriorfund design plan v2.0. Website authority came from the December 15 developer assignment, the seven-journey supplement and the owner's later federal-only and local-preview decisions. Journey Studio and gallery v05 informed examples. The previous [gallery mapping](benefits/federal/gallery.md) remains the reference for the 42 concepts. No execution of client software or new comparison of underlying ZIP code. The desktop build, licensing, actual purchases, public indexing and deployment remain outside this review.
+
+| Requirement | Reproduced issue or risk | Evidence in this iteration |
+|---|---|---|
+| Immediate help and recent changes | People needed the right query to find crisis and housing support. | A single header control opens the US phone and text links with keyboard focus and a return action. The homepage offers four recent changes. Contacts checked against the [Veterans Crisis Line](https://www.veteranscrisisline.net/) and [VA housing line](https://www.va.gov/homeless/nationalcallcenter.asp). No calls placed. |
+| Understand a match | Leave was mistaken for respite and a health change could miss everything. | Verified 49 existing phrases from home and directory. Added direct checks for the 12 outcome labels, hospice, reported diagnosis, time away from work, going back to school and negative examples. Retain 258 families, 377 routes, 214 guided and 44 agency checks. This is bounded language coverage. |
+| Discover, compare and resolve | Related options were only text. People could not open a cited alternative. | Optional priority choices depend on actual matches. Keep urgent access, role reasoning, caution and timing. Open related records from selected groups including respite, PCAFC and work leave. Each has separate sources. Select a denial, bill or debt for distinct steps. No compatibility or benefit award inferred. |
+| Prepare and act | Two copies of one step disagreed. Leaving lost the plan. | Respite and burial checks synchronize, preparation remains separate, and a user may open the destination separately. A private file includes dates, sources and completion marks. Print and download checks exclude the search canary. No durable account. |
+| Seven client journeys | A medication list appeared only as a calendar line. | Verified accessible-vehicle comparison with the two funding gaps, claim evidence and one dated reminder, $120 medical discrepancy, property records, household assignment including a pet visit, storage recovery and three clean advocate drafts. The fictional visit example now links a medication list discrepancy to the clinic and report. |
+| Commercial and owner boundaries | LAN visitors could see unavailable purchase and support controls. | Separate mock purchase and support, cancellation, retry and status recovery ran on loopback in an isolated copy. Protected counter test measured two views and one tab. Checked invalid owner, live and disabled refusal, origin and host, and marker exclusion. No external transaction. The phone preview permits reading only. |
+| Presentation | Device fit, urgency and plan continuity needed independent checks. | Reviewed 22 public routes at narrow and wide sizes, keyboard, reduced motion, accessible names, axe, error and empty cases, 200% CSS zoom, terrain interaction, idle rendering and fallback. The smallest plan now places the heading near the top to show the first action. |
+
+### Evidence and limits
+
+- Baseline application at ca410e5 on loopback. Reviewer A scored 7.125 and B scored 8.625. A withheld untested checks, B also used named prior evidence for unchanged cases. These provisional scores exposed missing evidence and defects. No average was used.
+- On 4798c5b plus the working changes, isolated optimized build `mrzri3UYU4r9Dt4EgZIHK` on 3198 had 120 matching application, test and configuration paths after the test port substitution. Chrome passed site, discovery, federal, visit, outcomes, tools, tour, commerce, zoom and reveal suites. The first visit check timed out on a cold start, then confused clearing text with closing the finder. The housing test initially selected a hidden duplicate in the urgent dialog. Kept the assertion for the visible main result. The gateway showed read-only copy but checkout and support preloaded destinations. These pages now use ordinary links.
+- Reproduction uses the README loopback instructions and browser scripts. Run `node tests/boundary.mjs` without concurrent page requests. The test uses a temporary port with an ephemeral secret. The checkout ledger in the isolated validation copy is separate from the running preview. Local evidence under `output/playwright/visit-4798c5b/output/playwright` includes the original-width captures, PDFs and visit states. Local artifacts are ignored by Git.
+- GRAPH_COVERAGE_BLOCKED for graph-wide claims. The CLI impact query saw 30 changed paths before this report, with all returned. Both path pages still showed stale or missing records after one repair. DIRECT_SOURCE_VERIFIED for scoped implementation and browser evidence. The graph exposes no matching HEAD proof.
+
 2026-12-16 [BOUNDARY] PASS — From ca410e5, password-free HTTPS served all nine tools and illustrated outcomes on the host’s private LAN address. The pinned certificate check rejected untrusted origins and hosts, owner pages and API writes. Checked with node --test tests/lan-preview.test.mjs, ./scripts/lan-preview.ps1 -Address <private IPv4> -Verify and node tests/outcomes.browser.mjs --lan.
 
 The temporary private firewall rule was verified against the listener executable, address, local /24 and port. This is a host-side check. A second phone and hosted deployment were outside this test.

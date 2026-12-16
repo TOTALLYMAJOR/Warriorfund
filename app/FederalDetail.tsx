@@ -37,31 +37,40 @@ const sections=[
   ['interaction','Other benefits to check'],['review','If something goes wrong']
 ] as const
 
-function Plan({items,task,plan}:{items:string[],task:PlanControls['items'][number],plan:PlanControls}){
+function Plan({task,plan}:{task:PlanControls['items'][number],plan:PlanControls}){
+  const [draft,setDraft]=useState(task)
   const saved=plan.items.find(t=>taskKey(t)===taskKey(task))
   const current=saved?.text===task.text&&saved?.url===task.url
+  const value=current?saved:draft
+  function mark(field:'checked'|'prepared'){
+    const changed={...value,[field]:!value[field]}
+    if(current)plan.save(changed)
+    else setDraft(changed)
+  }
   return <section className="stepPlan" aria-label="My next steps">
     <h3>My next steps</h3>
-    {items.map(item=><label key={item}><input type="checkbox" autoComplete="off"/>{item}</label>)}
-    <p>Keep this step while you explore. Your plan clears on reload or leaving this page.</p>
+    <label><input type="checkbox" autoComplete="off" checked={!!value.checked} onChange={()=>mark('checked')}/>{task.text}</label>
+    {task.prepare&&!task.family.warning&&<label><input type="checkbox" autoComplete="off" checked={!!value.prepared} onChange={()=>mark('prepared')}/>{task.prepare}</label>}
+    <p>{current?'Changes also appear in your plan.':'Add this step to keep your checks while you explore.'} Leaving or reloading clears the plan.</p>
     {current&&<span className="savedStep" role="status">In your plan</span>}
     <div className="actions">
       {current?<button className="btn" onClick={()=>document.getElementById('my-steps')?.focus()}>View my plan ({plan.items.length})</button>:
-        <button className="btn" onClick={()=>plan.save(task)}>{saved?'Update my plan':'Add to my plan'}</button>}
+        <button className="btn" onClick={()=>plan.save(value)}>{saved?'Update my plan':'Add to my plan'}</button>}
       <button onClick={()=>window.print()}><Printer size={17} aria-hidden/> Print this step</button>
     </div>
   </section>
 }
 
 const responses=[['yes','Yes'],['no','No'],['unsure','Not sure'],['skip','Skip']]
-export default function FederalDetail({family,match,asOf,back,plan,preferred}:{
-  family:Family,match:Match,asOf:string,back:()=>void,plan:PlanControls,preferred:boolean
+export default function FederalDetail({family,match,asOf,back,plan,preferred,related,compare,returnTo,previous}:{
+  family:Family,match:Match,asOf:string,back:()=>void,plan:PlanControls,preferred:boolean,
+  related:Family[],compare:(other:Family,routeId:string,choice:string)=>void,returnTo?:()=>void,previous?:{routeId:string,choice:string}
 }){
   const [detail,setDetail]=useState<Guidance>()
   const [failed,setFailed]=useState(false)
   const [attempt,retry]=useState(0)
-  const [choice,answer]=useState('')
-  const [routeId,pick]=useState(match.routeId??'')
+  const [choice,answer]=useState(previous?.choice??'')
+  const [routeId,pick]=useState(previous?.routeId??match.routeId??'')
   const immediate=family.priority==='Immediate'
   const multiple=family.routes.length>1
   const canGuide=!immediate&&!family.warning
@@ -88,6 +97,7 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred}:{
     family.id==='B01'&&(!routeId||routeId==='B01')?'800-535-1117':undefined
   const task={family,asOf,phone,text:step.text,url:step.url,routeId:specific&&multiple?routeId:undefined,prepare,timing,preferred}
   return <article className="federalDetail" data-family={family.id}>
+    {returnTo&&<button className="backResults" onClick={returnTo}><ArrowLeft size={17} aria-hidden/> Back to previous program</button>}
     <button className="backResults" onClick={back}><ArrowLeft size={17} aria-hidden/> Back to results</button>
     <div className="detailArt"><OutcomeArt id={family.id}/></div>
     <p className="eyebrow">{family.authority} · {family.id}</p>
@@ -110,6 +120,7 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred}:{
     }}>try again</button>.</div>:!detail?<p role="status">Loading program details…</p>:<>
       {multiple&&<label className="federalSelect">
         {canGuide?'Which situation fits best?':'Other options to verify'}
+        <span className="questionHint">Choose a situation to see its own instructions, or keep general guidance.</span>
         <select value={routeId} onChange={e=>{pick(e.target.value);answer('')}}>
           <option value="">Show general guidance</option>
           {family.routes.map(r=><option value={r.id} key={r.id}>{r.name}</option>)}
@@ -127,14 +138,20 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred}:{
         )}</div>
         {choice&&<p role="status">{specific?step.text:'You can still ask the agency or explore other options.'}</p>}
       </fieldset>}
-      <Plan key={routeId+choice} task={task} plan={plan} items={[step.text,...(family.warning?[family.warning]:
-        prepare?[prepare]:[])]}/>
+      <Plan key={[routeId,choice,plan.items.some(t=>taskKey(t)===taskKey(task))].join(':')} task={task} plan={plan}/>
       {!family.warning&&<div className="federalSections">
         {multiple&&<p>Program examples may cover different applicants. Check the rules for your own situation.</p>}
         {sections.map(([key,title])=>detail[key]&&!(timing&&primary&&key==='timing')&&<details key={key}>
           <summary>{title}</summary><p>{detail[key]}</p>
         </details>)}
       </div>}
+      {!!related.length&&<section aria-label="Related programs" className="connections">
+        <h3>Also worth exploring</h3>
+        <p>These programs cover a related need. Ask the agencies about using them together.</p>
+        {related.map(other=><button key={other.id} data-related={other.id} onClick={()=>compare(other,routeId,choice)}>
+          <span>{other.id==='M66'?'PCAFC · ':''}{other.name}</span><ArrowUpRight size={17} aria-hidden/>
+        </button>)}
+      </section>}
       <details className="federalSources">
         <summary>Federal sources · {asOf}</summary>
         {detail.sources.map(s=><Official key={s.url} url={s.url} label={s.title}/>)}

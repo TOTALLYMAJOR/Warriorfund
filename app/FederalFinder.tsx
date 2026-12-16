@@ -33,6 +33,50 @@ const outcomesByNeed:Record<string,{title:string,ids:string[]}>={
   survivor:{title:'What do you need after a loss?',ids:['B01','P12','P02']}
 }
 
+// Comparison links describe shared subjects, never entitlement or compatibility.
+// Both records retain their own guidance and official sources.
+const comparisons=[
+  ['M57','M66','C07'],['M66','M69'],['M59','M60'],['M56','M57'],
+  ['H02','H11'],['H41','H42','H43'],['P12','P02'],['P23','B07','B01'],
+  ['E01','E02','W01'],['E06','E07'],['W12','W10','W20'],['I04','T06']
+]
+function neighbors(f:Family){
+  if(f.warning||f.priority==='Immediate')return []
+  const ids=comparisons.filter(row=>row.includes(f.id)).flat()
+  const related=ids.map(id=>index.get(id)).filter((item):item is Family=>!!item&&item!==f&&!item.warning)
+  return [...new Set(related)].slice(0,3)
+}
+
+const targets:Record<string,Record<string,string>>={
+  caregiver:{M57:'I need a break',M66:'Ongoing support',C07:'Time off work'},
+  survivor:{B01:'Arrange a burial',P12:'Check compensation',P02:'Check a pension'},
+  housing:{H02:'A place tonight',H11:'Help with rent',H41:'Adapt my home'},
+  care:{M01:'Enroll in care',M10:'Manage bills',M59:'Comfort care'},
+  education:{E01:'Tuition',E06:'Help for dependents',W01:'Job retraining'},
+  transition:{W12:'Prepare to leave',W20:'Unemployment',I04:'Keep life insurance'},
+  work:{W01:'Job training',W18:'Federal jobs',W15:'Start a business'},
+  family:{M69:'Health coverage',E06:'Education',C07:'Work leave'},
+  income:{D01:'Disability',P01:'Veterans Pension',M10:'Medical bills'},
+  insurance:{I04:'Life insurance',T06:'After separation',M69:'Family coverage'}
+}
+
+function Reminders({rows,open}:{rows:Match[],open:(m:Match)=>void}){
+  const confirm=rows.find(m=>!!index.get(m.id)?.warning)
+  const timed=rows.find(m=>{
+    const f=index.get(m.id)!
+    return !f.warning&&f.priority==='Time-sensitive'
+  })
+  if(!confirm&&!timed)return null
+  return <div className="reviewPointers">
+    {confirm&&<button data-pointer={confirm.id} onClick={()=>open(confirm)}>
+      <strong>You may need to confirm</strong>{index.get(confirm.id)!.name} · Ask the agency before relying on it.
+    </button>}
+    {timed&&<button data-pointer={timed.id} onClick={()=>open(timed)}>
+      <strong>Keep an eye on</strong>{index.get(timed.id)!.name} · Check timing with the agency.
+    </button>}
+  </div>
+}
+
 function UrgentLinks(){
   return <aside aria-label="Urgent help in the US" className="urgentLinks">
     <a href="tel:911">Emergency · 911</a>
@@ -98,11 +142,20 @@ export default function FederalFinder({query,hits,compact,expand,clearQuery,noti
   const [need,setNeed]=useState('')
   const [guardedOnly,limit]=useState(false)
   const [selected,select]=useState<Match>()
+  const [original,remember]=useState<{match:Match,routeId:string,choice:string}>()
+  const [restored,restore]=useState<{routeId:string,choice:string}>()
+  const [goal,requestGoal]=useState('')
+  const pointer=useRef('')
   const shown=useRef(batch)
   const root=useRef<HTMLElement>(null)
   const topic=needs.find(n=>n.id===need)
   const searching=!!query.trim()
-  const results=need||audience||guardedOnly?matchFamilies(families,{query,need:topic?.id,audience,guardedOnly}):hits
+  const matches=need||audience||guardedOnly?matchFamilies(families,{query,need:topic?.id,audience,guardedOnly}):hits
+  const focusTopic=topic?.id??(searching&&matches.length?topics[matches[0].id]?.needs[0]:'')
+  const options=Object.entries(targets[focusTopic]??{}).filter(([id])=>matches.some(m=>m.id===id&&!index.get(id)?.warning))
+  const priority=options.length>1&&!guardedOnly?options.find(([id])=>id===goal):undefined
+  const results=priority?matches.map(m=>m.id===priority[0]?{...m,reason:'Your priority · '+priority[1]}:m)
+    .sort((a,b)=>Number(isImmediate(b.id))-Number(isImmediate(a.id))||Number(b.id===goal)-Number(a.id===goal)):matches
   const first=searching&&hits.length?index.get(hits[0].id):null
   const sample=searching&&!compact&&!guardedOnly&&first?.priority!=='Immediate'?exampleFor(query):undefined
   const featured=sample&&results[0]?.id===sample.programs[0]&&!index.get(sample.programs[0])?.warning?sample:undefined
@@ -112,6 +165,7 @@ export default function FederalFinder({query,hits,compact,expand,clearQuery,noti
   const group=situation?outcomesByNeed[situation]:undefined
   const ids=work?['C07','M66','M57']:group?.ids??[]
   const choices=ids.flatMap(id=>results.filter(m=>m.id===id&&!index.get(id)?.warning))
+  if(priority)choices.sort((a,b)=>Number(b.id===goal)-Number(a.id===goal))
   const compare=!!group&&choices.length===3&&!guardedOnly
   const adjacent=compare&&situation==='survivor'?results.filter(m=>['P23','B07'].includes(m.id)&&!index.get(m.id)?.warning):[]
   const remaining=compare?results.filter(m=>!choices.includes(m)&&!adjacent.includes(m)):results
@@ -125,14 +179,35 @@ export default function FederalFinder({query,hits,compact,expand,clearQuery,noti
     })
   }
   function choose(need:string){
+    requestGoal('')
     setNeed(need)
     limit(false)
     focus()
   }
   return <section className="federal" ref={root} aria-label="Federal benefits">
-    {selected?<FederalDetail plan={plan} family={index.get(selected.id)!} match={selected} asOf={catalog.asOf}
-      preferred={featured?.id==='care-at-home'&&selected.id==='C07'}
-      back={()=>{select(undefined);focus('[data-program="'+selected.id+'"]')}}/>:
+    {selected?<FederalDetail key={selected.id} plan={plan} family={index.get(selected.id)!} match={selected} asOf={catalog.asOf}
+      preferred={(featured?.id==='care-at-home'&&selected.id==='C07')||selected.id===priority?.[0]}
+      related={original?[]:neighbors(index.get(selected.id)!)} previous={restored}
+      compare={(other,routeId,choice)=>{
+        remember({match:selected,routeId,choice})
+        restore(undefined)
+        select({id:other.id,reason:'Related to '+index.get(selected.id)!.name})
+        focus()
+      }}
+      returnTo={original?()=>{
+        select(original.match)
+        restore(original)
+        remember(undefined)
+        focus()
+      }:undefined}
+      back={()=>{
+        const id=original?.match.id??selected.id
+        select(undefined)
+        remember(undefined)
+        restore(undefined)
+        focus(pointer.current||'[data-program="'+id+'"]')
+        pointer.current=''
+      }}/>:
     !searching&&!need?<ByNeed choose={choose} notice={notice} show={show}/>:<>
       {searching&&first?.priority==='Immediate'&&!compact&&<Contact family={first}/>}
       {(!compact&&!searching)&&<button className="backResults" onClick={()=>choose('')}><ArrowLeft size={17} aria-hidden/> All needs</button>}
@@ -153,7 +228,7 @@ export default function FederalFinder({query,hits,compact,expand,clearQuery,noti
           <summary>Refine results{audience?' · '+audiences.find(a=>a.id===audience)?.label:''}</summary>
           <div className="finderFilters">
           <label className="federalSelect">What do you need?
-            <select value={topic?.id??''} onChange={e=>setNeed(e.target.value||'all')}>
+            <select value={topic?.id??''} onChange={e=>{requestGoal('');setNeed(e.target.value||'all')}}>
               <option value="">All needs</option>
               {needs.map(n=><option key={n.id} value={n.id}>{n.label}</option>)}
             </select>
@@ -165,7 +240,15 @@ export default function FederalFinder({query,hits,compact,expand,clearQuery,noti
             </select>
           </label>
         </div>
-        <p className="federalFine">Your role brings relevant options forward. Only the agency can decide eligibility.</p>
+        <p className="federalFine">The need narrows this list. Your role moves likely options up without hiding others. Only the agency can decide eligibility.</p>
+        {!guardedOnly&&options.length>1&&<fieldset className="visitPriorities">
+          <legend>What should come first? (optional)</legend>
+          <p>Move one goal up the list. You can still compare the other options.</p>
+          <div>{[...options,['','Not sure / skip']].map(([id,label])=>
+            <button key={id} aria-pressed={goal===id} onClick={()=>requestGoal(id)}>{label}</button>
+          )}</div>
+          {priority&&<p role="status">{priority[1]} is your priority. Urgent contacts stay available.</p>}
+        </fieldset>}
         </details>
         <div className="familyCounts">
           <strong role="status">{remaining.length} {compare?'other options':remaining.length===1?'program':'programs'}</strong>
@@ -173,6 +256,12 @@ export default function FederalFinder({query,hits,compact,expand,clearQuery,noti
             {guardedOnly?'Show all results':'Check with agency ('+relevant+')'}
           </button>}
         </div>
+        {!guardedOnly&&!!results.length&&<Reminders rows={results} open={m=>{
+          pointer.current='[data-pointer="'+m.id+'"]'
+          select(m)
+          focus()
+        }}/>}
+        {!!remaining.length&&(compare||featured)&&<h3 className="moreTitle">Also worth exploring</h3>}
         {guardedOnly&&<p className="federalFine">These programs need an agency check. Your role does not change their order.</p>}
       </>}
       {!results.length?<div className="recoverSearch">

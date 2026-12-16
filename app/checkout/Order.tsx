@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import Miniature from '../Miniature'
-import {returnToExample} from '../Metrics'
+import {returnToExample,useLocalDemo} from '../Metrics'
 import {useRef, useState} from 'react'
 import {ArrowLeft, CheckCircle2, CircleDollarSign, Monitor} from 'lucide-react'
 
@@ -16,12 +16,15 @@ const statuses = {
 
 export default function Order({kind}:{kind:'desktop'|'support'}) {
   const support = kind==='support'
-  if(process.env.NEXT_PUBLIC_WF_HOSTED==='1') return <div className="wrap section supporting stack">
-    <p className="eyebrow">Private preview</p>
+  const local=useLocalDemo()
+  const hosted=process.env.NEXT_PUBLIC_WF_HOSTED==='1'
+  if(!local) return <div className="wrap section supporting stack">
+    <p className="eyebrow">{hosted?'Private preview':'Read-only preview'}</p>
     <h1>{support?'Support development':'Desktop checkout'}</h1>
     <p>Payments and test orders are turned off for this review. All tools and examples are free to try.</p>
-    <div className="actions"><Link href="/tools" className="btn">Explore free tools</Link>
-      <Link href="/software">See software examples</Link></div>
+    {/* The read-only gateway serves full pages and strips router headers. */}
+    <div className="actions"><a href="/tools" className="btn">Explore free tools</a>
+      <a href="/software">See software examples</a></div>
   </div>
   return <LocalOrder kind={kind}/>
 }

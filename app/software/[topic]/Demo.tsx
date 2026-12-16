@@ -72,23 +72,29 @@ function useFollowUp(action: string) {
   const [due, setDue] = useState('2026-12-31')
   const [lead, setLead] = useState('3')
   const [task, setTask] = useState<ReturnType<typeof reminder>>(null)
+  const [done, setDone] = useState(false)
   const [error, setError] = useState(false)
   const input = useRef<HTMLInputElement>(null)
   const draft = reminder(due, Number(lead))
   const changed = task && (draft?.due !== task.due || draft.lead !== task.lead)
   const rows: Row[] = [['Task', task ? action : 'No follow-up yet']]
-  if (task) rows.push(['Calendar follow-up', date(task.due)], ['One reminder', date(task.alert)])
-  if (task && task.alert < today) rows.push(['Timing','This sample reminder is in the past on your device.'])
+  if (task) rows.push(['Task status', done ? 'Complete' : 'Open'], ['Calendar follow-up', date(task.due)])
+  if (task && !done) rows.push(['One reminder', date(task.alert)])
+  if (task && !done && task.alert < today) rows.push(['Timing','This sample reminder is in the past on your device.'])
   return {
     rows,
     edit: task && <div className={s.noPrint}>
       {changed && <p role="status">The report keeps the previous date until you update the task.</p>}
+      <Check label="Mark follow-up complete" checked={done} onChange={setDone} />
       <button type="button" className={s.text} onClick={() => input.current?.focus()}>Edit follow-up date</button>
     </div>,
     form: <form className="stack" noValidate onSubmit={event => {
         event.preventDefault()
         setError(!draft)
-        if (draft) setTask(draft)
+        if (draft) {
+          setTask(draft)
+          if (changed) setDone(false)
+        }
         else input.current?.focus()
       }}>
         <h3>{action}</h3>
@@ -100,7 +106,7 @@ function useFollowUp(action: string) {
           {[0,1,3,7,14,30].map(n => <option key={n} value={n}>{n === 0 ? 'On the day' : n === 1 ? '1 day before' : n + ' days before'}</option>)}
         </select></label>
         {error && <p id="date-error" role="alert">Choose a valid date and lead time. Both dates must be on or after {date(reviewDate)}.</p>}
-        <button className="btn" type="submit">{task ? 'Update task' : 'Create task'}</button>
+        <button className="btn" type="submit">{done && changed ? 'Reopen with new date' : task ? 'Update task' : 'Create task'}</button>
       </form>
   }
 }
@@ -164,7 +170,13 @@ function Matter({ grant }: { grant: boolean }) {
   </>
 }
 
+const clinicResponses = { none: 'No contact yet', waiting: 'Waiting for a reply', received: 'Reply logged' }
+
 function Medical() {
+  const [review, setReview] = useState(false)
+  const [notes, linkNotes] = useState(false)
+  const [response, respond] = useState<keyof typeof clinicResponses>('none')
+  const visit = useFollowUp('Review the medication list with the clinic')
   const [letter, linkLetter] = useState(false)
   const follow = useFollowUp('Contact clinic billing')
   const [match, setMatch] = useState(true)
@@ -174,6 +186,24 @@ function Medical() {
   const result = compareBill(bill, share, paid, match)
   return <>
     <RecordPanel title="Clinic visit · Dec 2, 2026">
+      <div role="group" aria-label="What would you like to check?" className={s.switcher}>
+        <button type="button" aria-pressed={!review} onClick={() => setReview(false)}>Compare the bill</button>
+        <button type="button" aria-pressed={review} onClick={() => setReview(true)}>Review medications</button>
+      </div>
+      {review ? <>
+        <p>Jordan brought a medication list to the clinic. Compare it with the visit summary, then record the clinic’s response.</p>
+        <dl>
+          <div className={s.row}><dt>Home list</dt><dd>Example A</dd></div>
+          <div className={s.row}><dt>Visit summary</dt><dd>Example A and Example B</dd></div>
+        </dl>
+        <Check label="Link the sample visit summary" checked={notes} onChange={linkNotes} />
+        <label>Clinic response
+          <select value={response} onChange={event => respond(event.target.value as keyof typeof clinicResponses)}>
+            {Object.entries(clinicResponses).map(([key,label]) => <option key={key} value={key}>{label}</option>)}
+          </select>
+        </label>
+        {visit.form}
+      </> : <>
       <p>Compare the latest provider statement with the insurer’s explanation of benefits (EOB). Enter both amounts before subtracting your payment.</p>
       <Check label="Same service, provider, current version and payment basis" checked={match} onChange={setMatch} />
       <label>Provider request ($)<input inputMode="decimal" value={bill} onChange={e => setBill(e.target.value)} /></label>
@@ -181,8 +211,19 @@ function Medical() {
       <label>Already paid ($)<input inputMode="decimal" value={paid} onChange={e => setPaid(e.target.value)} /></label>
       <Check label="Link the Dec 8 billing letter to accident A-207" checked={letter} onChange={linkLetter} />
       {follow.form}
+      </>}
     </RecordPanel>
-    {result ? <Report title="Clinic billing question" rows={[
+    {review ? <Report title="Medication list review" rows={[
+      ['Clinic visit', 'Dec 2, 2026 · Accident A-207'],
+      ['Visit summary', notes ? 'Linked' : 'Missing'],
+      ['Difference', 'Example B appears only on the visit summary.'],
+      ['Clinic response', clinicResponses[response]],
+      ...visit.rows
+    ]} summary={(notes ? '' : 'Link the visit summary. ') + (response === 'received'
+      ? 'Keep the reply with the visit records.'
+      : response === 'waiting' ? 'Follow up if the clinic has not responded.' : 'Ask the clinic to explain the difference.') +
+      ' This fictional record gives no medication instructions.'}>{visit.edit}</Report>
+    : result ? <Report title="Clinic billing question" rows={[
       ['Provider request', usd(result.provider + Math.round(Number(paid) * 100))],
       ['EOB patient share', usd(result.insurer + Math.round(Number(paid) * 100))],
       ['Payment applied to each', usd(Math.round(Number(paid) * 100))],

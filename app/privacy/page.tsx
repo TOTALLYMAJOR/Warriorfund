@@ -1,5 +1,5 @@
-import Link from 'next/link'
 import Storage from './Storage'
+import {DemoPrivacy} from '../Metrics'
 import Miniature from '../Miniature'
 import styles from '../software/tour.module.css'
 
@@ -24,15 +24,15 @@ export default function Privacy() {
         {process.env.NEXT_PUBLIC_WF_HOSTED==='1' ? <>
           <p>App usage counters and checkout are off. The hosting service may keep technical request logs.</p>
           <p>Use fictional details. Keep medical records and personal identifiers out of your feedback.</p>
-        </> : <>
+        </> : <DemoPrivacy>
         <h3>Anonymous counts</h3>
         <p>A random tab identifier helps estimate sessions and page views. These counts don’t identify individual people. The counter excludes your searches and answers.</p>
         <h3>Test checkout</h3>
         <p>Simulated orders send an order identifier, order type and test actions to the preview server. Voluntary support also sends the chosen amount. Order records are separate from tool inputs. No card details are collected.</p>
-        </>}
+        </DemoPrivacy>}
       </section>
     </div>
     <Storage />
-    <div className="actions"><Link className="btn" href="/tools">Explore free tools</Link><Link className="btn secondary" href="/software">Explore the software preview</Link></div>
+    <div className="actions"><a className="btn" href="/tools">Explore free tools</a><a className="btn secondary" href="/software">Explore the software preview</a></div>
   </div>
 }

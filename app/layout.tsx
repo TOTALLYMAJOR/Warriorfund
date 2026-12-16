@@ -9,6 +9,8 @@ import './supporting.css'
 import './finish.css'
 import './discovery.css'
 import './federal.css'
+import './visit.css'
+import UrgentHelp from './UrgentHelp'
 import { ShieldCheck, ArrowUpRight } from 'lucide-react'
 import Navigation from './Navigation'
 import type { Metadata } from 'next'
@@ -31,7 +33,7 @@ export default function Layout({children}:{children:React.ReactNode}){
    <style>{'@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}'}</style>
  </head><body><Metrics/>
  <a href="#content" className="skip">Skip to content</a>
- <header className="siteHead"><div className="wrap bar"><Brand/><Navigation/></div></header>
+ <header className="siteHead"><div className="wrap bar"><Brand/><div className="quickNav"><UrgentHelp/><Navigation/></div></div></header>
  <main id="content">{children}</main>
  <footer className="siteFoot"><div className="wrap">
   <div className="bar"><Brand/><nav aria-label="Footer"><a href="/resources">Resources</a><a href="/software">Software preview</a><Link href="/support" prefetch={false}>Support development</Link><a href="/privacy">Privacy</a></nav></div>

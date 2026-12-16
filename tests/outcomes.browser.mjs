@@ -112,6 +112,13 @@ try{
   await plan.evaluate(el=>el.scrollIntoView({block:'start'}))
   assert.equal(await plan.locator('a[href="tel:8774243838"]').count(),1)
   assert.equal((await plan.innerText()).split('877-424-3838').length,2)
+  const exportReady=page.waitForEvent('download')
+  await button('Download my plan').click()
+  const exportText=readFileSync(await (await exportReady).path(),'utf8')
+  assert.equal(exportText.split('877-424-3838').length,2)
+  assert.match(exportText,/outreach or a place to stay tonight/)
+  assert.match(exportText,/rent support screening/)
+  assert.ok(!exportText.includes(canary))
   if(lan)assert.equal(await page.evaluate(()=>sessionStorage.getItem('wf-tab')),null)
   await capture('multi-plan')
   await plan.evaluate(el=>el.classList.add('printingPlan'))
@@ -128,7 +135,8 @@ try{
   await enter('My husband died')
   await family('P12').locator('img').waitFor()
   await enter('We are sleeping in our van')
-  await page.locator('a[href="tel:8774243838"]').first().waitFor()
+  // The closed header dialog also has a housing link. Require a visible result in the page.
+  await page.locator('main a[href="tel:8774243838"]').first().waitFor()
   await enter('I got a VA medical bill')
   await page.locator('[data-need="bill"]').waitFor()
   await enter('VA denied my treatment')
@@ -143,6 +151,8 @@ try{
       assert.equal(await page.evaluate(()=>sessionStorage.getItem('wf-tab')),null)
     }
     console.log('All nine tool pages loaded over password-free HTTPS')
+    const {checkReadOnly}=await import('./lan-mode.browser.mjs')
+    await checkReadOnly(page,root)
   }
   assert.deepEqual(issues,[])
   console.log('Nine illustrated outcomes, touch, keyboard, priority, print, clear, official links and narrow layouts passed',lan?'HTTPS LAN':'loopback')

@@ -1,6 +1,6 @@
 'use client'
-import {useState,useRef} from 'react'
-import {ArrowRight, Search, X, BookOpen, Compass} from 'lucide-react'
+import {useState,useRef,useEffect} from 'react'
+import {ArrowRight, Search, X, BookOpen, Compass, Mail, Heart, BriefcaseBusiness, HeartPulse} from 'lucide-react'
 import ActionPlan,{addTask,type Task} from './ActionPlan'
 import Explorer from './Explorer'
 import Miniature from './Miniature'
@@ -21,6 +21,12 @@ const mobilePurpose: Record<string,string> = {
  statement:'Separate savings from estimates.',
  review:'Plan a follow-up.'
 }
+const lifeEvents=[
+  {label:'I received a denial',icon:Mail,query:''},
+  {label:'I lost someone',icon:Heart,query:'after a loss'},
+  {label:'I’m leaving service',icon:BriefcaseBusiness,query:'leaving military service'},
+  {label:'My health changed',icon:HeartPulse,query:'my health has changed'}
+]
 const categories=['All',...new Set(entries.map(t=>t[3]))]
 export default function Directory({home=false}:{home?:boolean}){
  const [q,setQ]=useState(''),[cat,setCat]=useState('All')
@@ -28,6 +34,12 @@ export default function Directory({home=false}:{home?:boolean}){
  const [finding,setFinding]=useState(false)
  const [audience,prioritize]=useState('')
  const [plan,setPlan]=useState<Task[]>([])
+ // Do not restore private choices from the browser's back-forward cache.
+ useEffect(()=>{
+   const restore=(event:PageTransitionEvent)=>{if(event.persisted)window.location.reload()}
+   window.addEventListener('pageshow',restore)
+   return ()=>window.removeEventListener('pageshow',restore)
+ },[])
  const steps={items:plan,save:(task:Task)=>setPlan(current=>addTask(current,task))}
  const [searchId,submit]=useState(0)
  const ref=useRef<HTMLInputElement>(null)
@@ -95,6 +107,16 @@ export default function Directory({home=false}:{home?:boolean}){
  <div className="entryLinks"><a href="/tools">Explore free tools <ArrowRight aria-hidden/></a><a href="/software">Preview the software <ArrowRight aria-hidden/></a></div></>}
  </div>{home&&<Explorer topics={entries.slice(0,4)}/>}</div></section>
  <section className="wrap directory" ref={section}>
+ {popular&&<section className="lifeEvents" aria-labelledby="recent-change">
+   <h2 id="recent-change">Something recently changed</h2>
+   <div>{lifeEvents.map(({label,icon:Icon,query})=>
+     <button key={label} onClick={()=>{
+       if(!query)open('notice')
+       else if(query==='after a loss')open('survivor')
+       else{setQ(query);find()}
+     }}><Icon size={21} aria-hidden/><span>{label}</span><ArrowRight size={17} aria-hidden/></button>
+   )}</div>
+ </section>}
  {!home&&!guided&&!finding&&<div className="actions filters">{categories.map(c=><button key={c} aria-pressed={cat===c} onClick={()=>setCat(c)}>{c}</button>)}</div>}
  <div className="headingRow"><h2 tabIndex={-1} id="results" aria-live="polite">{status}</h2>
  {finding?<button onClick={clear}>Close finder</button>:popular?<a href="/tools">View all 9 tools <ArrowRight/></a>:!guided&&(q||cat!=='All')&&<button onClick={clear}>Clear filters</button>}</div>

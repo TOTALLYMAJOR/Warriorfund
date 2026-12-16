@@ -1,0 +1,145 @@
+// Whole-visit regressions from the two independent reviews. Synthetic inputs only.
+import assert from 'node:assert/strict'
+import {readFile,mkdir} from 'node:fs/promises'
+import {createRequire} from 'node:module'
+import {chromium} from 'playwright'
+
+const root='http://127.0.0.1:3187'
+const path='output/playwright'
+await mkdir(path,{recursive:true})
+const browser=await chromium.launch({channel:'chrome'})
+try{
+  const page=await browser.newPage({viewport:{width:360,height:800},reducedMotion:'reduce'})
+  page.setDefaultTimeout(7000)
+  page.setDefaultNavigationTimeout(30000)
+  const problems=[]
+  const token='visitcanaryZXH'
+  page.on('pageerror',e=>problems.push(e.message))
+  page.on('request',r=>{
+    if([r.url(),r.postData(),JSON.stringify(r.headers())].join('').includes(token))problems.push('Private query in request')
+  })
+  const button=name=>page.getByRole('button',{name,exact:true})
+  const field=page.getByRole('textbox',{name:'Search benefits and tools'})
+  const result=id=>page.locator('[data-program="'+id+'"]')
+  const plan=page.locator('.visitPlan')
+  const detail=page.locator('.federalDetail')
+  const check=async name=>{
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name)
+    await page.screenshot({path:path+'/visit-'+name+'.png'})
+    const issues=await page.evaluate(async()=>(await window.axe.run()).violations.map(v=>[v.id,v.nodes[0].target]))
+    if(issues.length)problems.push([name,issues])
+  }
+  await page.goto(root,{waitUntil:'networkidle'})
+  await page.addScriptTag({path:createRequire(import.meta.url).resolve('axe-core/axe.min.js')})
+  for(const width of [320,390,940,1440]){
+    await page.setViewportSize({width,height:840})
+    assert.ok((await button('Urgent help').boundingBox()).y<100)
+    await button('Urgent help').press('Enter')
+    const dialog=page.getByRole('dialog')
+    assert.deepEqual(await dialog.locator('a[href^="tel:"],a[href^="sms:"]').evaluateAll(links=>links.map(a=>a.getAttribute('href'))),
+      ['tel:911','tel:988','sms:838255','tel:8774243838'])
+    await check('help-'+width)
+    await page.keyboard.press('Escape')
+    assert.ok(await button('Urgent help').evaluate(el=>el===document.activeElement))
+    await check('home-'+width)
+  }
+  await page.setViewportSize({width:390,height:844})
+  await page.locator('.lifeEvents').evaluate(el=>el.scrollIntoView())
+  await check('events')
+  for(const [label,expected] of [['I received a denial','[data-choice]'],['I lost someone','[data-choice]'],
+    ['I’m leaving service','[data-program]'],['My health changed','[data-program="M01"]']]){
+    await button(label).press('Enter')
+    await page.locator(expected).first().waitFor()
+    await button(label==='I received a denial'||label==='I lost someone'?'Close guide':'Close finder').click()
+  }
+  for(const [phrase,id] of [['my wife needs hospice','M60'],['my spouse has terminal cancer','M60'],
+    ['I was diagnosed with cancer','M01'],['going to college','E01'],['military caregiver leave','C07'],
+    ['protect time off work','C07'],['Stay in my home','H11']]){
+    await field.fill(phrase)
+    await field.press('Enter')
+    await result(id).waitFor()
+    assert.equal(await page.locator('[data-program]').first().getAttribute('data-program'),id,phrase)
+  }
+  await button('Clear search').click()
+  await button('Find my benefits').click()
+  await page.locator('[data-topic="caregiver"]').click()
+  await page.locator('.matchFilters summary').click()
+  await page.getByLabel(/Who needs help/).selectOption('caregiver')
+  await page.locator('.visitPriorities').getByRole('button',{name:'Time off work'}).click()
+  assert.equal(await page.locator('.outcomeChoices [data-program]').first().getAttribute('data-program'),'C07')
+  await page.locator('.visitPriorities').scrollIntoViewIfNeeded()
+  await check('priority')
+  await result('M57').press('Enter')
+  const boxes=detail.getByRole('checkbox')
+  await boxes.first().check()
+  await boxes.nth(1).check()
+  await button('Add to my plan').click()
+  assert.ok(await plan.getByRole('checkbox').first().isChecked())
+  assert.match(await plan.innerText(),/1 of 1 done/)
+  await plan.locator('.planPreparation button').click()
+  assert.ok(await plan.getByRole('checkbox').nth(1).isChecked())
+  await plan.getByRole('checkbox').first().uncheck()
+  assert.equal(await boxes.first().isChecked(),false)
+  await detail.locator('.connections').evaluate(el=>el.scrollIntoView({block:'center'}))
+  await check('related')
+  await detail.locator('[data-related="M66"]').press('Enter')
+  await page.locator('[data-family="M66"] h2:focus').waitFor()
+  await detail.locator('.federalSources summary').click()
+  assert.match(await detail.locator('.federalSources a').first().getAttribute('href'),/^https:\/\//)
+  await button('Back to previous program').click()
+  await page.locator('[data-family="M57"] .stepPlan').waitFor()
+  assert.ok(await boxes.nth(1).isChecked())
+  await button('Back to results').click()
+  await page.locator('[data-program="M57"]:focus').waitFor()
+  await field.fill('burial')
+  await field.press('Enter')
+  await result('B01').click()
+  await boxes.first().check()
+  await button('Add to my plan').click()
+  await page.setViewportSize({width:320,height:568})
+  await button('View my plan (2)').click()
+  await page.waitForFunction(()=>document.querySelector('#my-steps').getBoundingClientRect().top<48)
+  assert.ok((await plan.getByRole('checkbox').first().boundingBox()).y<568)
+  await check('mobile-plan')
+  await page.setViewportSize({width:390,height:844})
+  assert.match(await plan.innerText(),/1 of 2 done/)
+  await field.fill(token)
+  await field.press('Enter')
+  await plan.evaluate(el=>el.scrollIntoView({block:'start'}))
+  await check('plan')
+  const promised=page.waitForEvent('download')
+  await button('Download my plan').click()
+  const file=await promised
+  assert.equal(file.suggestedFilename(),'my-next-steps.txt')
+  const body=await readFile(await file.path(),'utf8')
+  assert.ok(!body.includes(token))
+  assert.match(body,/M57/)
+  assert.match(body,/B01/)
+  assert.match(body,/\[x\] Prepare privately/)
+  assert.ok(body.includes('https://'))
+  assert.equal((body.match(/\[x\]/g)||[]).length,2)
+  assert.ok(await page.evaluate(token=>![localStorage,sessionStorage].some(s=>JSON.stringify(s).includes(token)),token))
+  await button('Clear search').click()
+  // Clearing text retains an open finder. Close it to reach the home links.
+  await button('Close finder').click()
+  const link=page.locator('.entryLinks a').first()
+  await link.press('Enter')
+  await page.getByRole('dialog',{name:'Keep your plan open?'}).waitFor()
+  await check('leave')
+  await button('Review my plan first').click()
+  await page.locator('#my-steps:focus').waitFor()
+  await link.click()
+  const popup=page.waitForEvent('popup')
+  await page.getByRole('link',{name:'Open in a new tab'}).click()
+  const tab=await popup
+  await tab.waitForURL(root+'/tools')
+  assert.equal(await tab.locator('.visitPlan').count(),0)
+  await tab.close()
+  assert.match(await plan.innerText(),/1 of 2 done/)
+  await link.click()
+  await page.getByRole('link',{name:'Leave and clear my plan'}).click()
+  await page.waitForURL(root+'/tools')
+  assert.equal(await page.locator('.visitPlan').count(),0)
+  assert.deepEqual(problems,[])
+  console.log('Urgent phones, events, priorities, sourced connections, preparation, download, navigation, privacy, keyboard and axe passed')
+}finally{await browser.close()}

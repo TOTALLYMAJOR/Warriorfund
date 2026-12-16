@@ -1,5 +1,9 @@
 # Web application acceptance backlog
 
+## Full web app review · December 16, 2026
+
+- [FIND] Verified locally from 4798c5b. Both independent reviewers scored 9.625/10 on build ybdoRJdj9qKS1LNryVgup. See the [whole visit evidence](docs/verification.md#whole-visit-review--december-16-2026--local). Urgent help, event search, sourced comparisons, optional priorities, a synchronized private checklist, a text download, navigation protection, fictional medical follow-up and read-only phone routes were exercised. Integration lead owns follow-up on language misses and physical phone testing. Manual screen-reader review, owner and user acceptance and RELEASE remain open.
+
 ## Federal inventory review · December 16, 2026
 
 [RULES] Verified locally. Starting with denials, the [federal research follow-up](docs/benefits/federal/discovery/README.md) reconciled 284 partial fields and 24 cautions at 7a3819c. Four research assignments and independent counterchecks documented 232 additional fields, including 83 review routes. Keep 52 fields and four safeguards open in the [same evidence queue](docs/benefits/federal/discovery/README.md#remaining-evidence-queue). Recheck urgent exceptions and dated guidance first. Do not calculate eligibility, payments or deadlines. Release remains held.

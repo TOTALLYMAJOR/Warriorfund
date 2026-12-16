@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import Examples from './Examples'
+import Examples, { CheckoutLink } from './Examples'
 import styles from './tour.module.css'
 
 export const metadata = { title: 'Desktop software preview' }
@@ -9,18 +9,18 @@ export default function Software() {
     <div className="stack">
       <p className="eyebrow">Desktop software preview</p>
       <h1>What do you need to <em>keep track of?</em></h1>
-      <p>Try a fictional household record. See how a document becomes a next step, a calendar entry or a report. Anyone can try the examples for free.</p>
+      <p>Practice with fictional records for free. Link a document, set a sample reminder and download a report. Only the copy you download stays with you.</p>
     </div>
     <Examples />
     <section className="panel stack">
       <p className="eyebrow">Planned Windows software</p>
       <h2>Keep your records between visits</h2>
-      <p>The proposed desktop app would connect claims, medications, pets and property to a calendar and reports. VA grant tracking and legal matters are planned too.</p>
-      <p>Choose a local folder and a separate backup. Optional mobile sync would start off. This web tour only shows examples. It creates no desktop records or alerts.</p>
+      <p>The planned app would save your records in a folder you choose, with a separate backup and optional mobile sync turned off by default.</p>
+      <p>This web tour resets on reload. It creates no desktop records or real alerts.</p>
       <p><strong>$89.99 one time</strong> is the proposed Windows price. Mobile availability and terms are undecided. No payment or license in this preview.</p>
       <div className="actions">
         <Link className="btn secondary" href="/privacy">Preview storage choices</Link>
-        {process.env.NEXT_PUBLIC_WF_HOSTED!=='1' && <Link className="btn" href="/checkout">Try test checkout</Link>}
+        {process.env.NEXT_PUBLIC_WF_HOSTED!=='1' && <CheckoutLink />}
       </div>
       <Link href="/tools">Return to free tools</Link>
     </section>

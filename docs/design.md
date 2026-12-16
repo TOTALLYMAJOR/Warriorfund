@@ -1,5 +1,13 @@
 # Private web preview
 
+## Whole visit refinement · December 16, 2026
+
+Continue the approved task-first guide and illustrated outcomes. Visitors can open US urgent contacts in one step from any page. Four changes in circumstances lead from the home terrain into existing discovery paths. Need and role still work independently. Where several goals match, an optional question brings one forward. Immediate help stays available. Related links compare reviewed records in pairs or small groups. Each has its own sources. A shared topic does not imply eligibility or permission to combine payments.
+
+The saved action and its preparation have separate marks. One completed action counts once even when displayed in both places. The mark next to preparation records readiness only. Print and plain-text download are explicit. Both carry agency sources, cautions and timing. No search or questionnaire answers enter the export. A same-tab link from a populated directory offers to open a fresh tab or review the plan first. Closing or reloading still clears this page. No profile, cross-tab data sharing, external submission or new storage.
+
+The same typography, artwork and reduced-motion treatment apply. Keep medical visit and medication list examples fictional. On the read-only phone preview, explain which actions only run on loopback. Owner and real-device acceptance remain separate from automated checks.
+
 ## Housing, loss and VA letters · December 16, 2026
 
 Extend the selected caregiver design. The home and tools directories offer the same local artwork. Use three parallel choices for shelter, rent and home access, three for burial, survivor compensation and pension, and three for a decision, copay and debt. Preserve routes for clinical and caregiver decisions, contested claims, Board decisions, open claims and funeral expenses. A letter is a procedure and never adds to the benefit count.

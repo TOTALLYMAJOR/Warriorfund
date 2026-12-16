@@ -23,6 +23,9 @@
 .tour .card { display: grid; gap: .6rem; color: var(--ink); height: 100%; text-decoration: none; border: 1px solid var(--rule); }
 .card:hover { border-color: var(--accent); box-shadow: 0 4px 14px #1335440c; }
 .tour .card svg { color: var(--accent); }
+.switcher { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap: .25rem; padding: .25rem; background: #e5f3ee; border-radius: .85rem; }
+.switcher button { min-height: 44px; color: var(--accent); font-weight: 700; border-radius: .6rem; padding: .45rem; }
+.switcher button[aria-pressed=true] { background: var(--accent); color: white; }
 .card .row { padding: 0; border-bottom: 0; }
 .card h2 { font-size: 1.3rem; }
 .step { color: var(--accent); font-weight: 700; }
