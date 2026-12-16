@@ -4,17 +4,26 @@ import {useState} from 'react'
 import {ArrowRight,ArrowUpRight,Check} from 'lucide-react'
 import {examples} from '../lib/federal-examples.mjs'
 import type {PlanControls} from './ActionPlan'
-import type {Family,Match} from './federal'
+import type {Family} from './federal'
 
 const outcomes:Record<string,{title:string,src:string,hint:string,source:string}>={
   M57:{title:'Take a break',src:'/respite.webp',hint:'Respite care',source:'VA respite care'},
   M66:{title:'Get help with ongoing care',src:'/ongoing-care.webp',hint:'Caregiver assistance',source:'VA caregiver support'},
-  C07:{title:'Protect time off work',src:'/work-leave.webp',hint:'Military caregiver leave',source:'DOL leave rules'}
+  C07:{title:'Protect time off work',src:'/work-leave.webp',hint:'Military caregiver leave',source:'DOL leave rules'},
+  H02:{title:'Find shelter tonight',src:'/shelter.webp',hint:'Emergency housing',source:'VA housing outreach'},
+  H11:{title:'Stay in my home',src:'/rent.webp',hint:'Rent and housing support',source:'VA housing support'},
+  H41:{title:'Adapt my home',src:'/adapt.webp',hint:'Accessibility grants',source:'VA housing grants'},
+  B01:{title:'Arrange a burial',src:'/burial.webp',hint:'National cemetery',source:'VA burial scheduling'},
+  P12:{title:'Check survivor pay',src:'/compensation.webp',hint:'DIC benefits',source:'VA survivor compensation'},
+  P02:{title:'Check a pension',src:'/pension.webp',hint:'Help on a limited income',source:'VA Survivors Pension'},
+  R01:{title:'Review a decision',src:'/decision.webp',hint:'Benefits or unsure',source:'VA representative search'},
+  R14:{title:'Question a bill',src:'/bill.webp',hint:'Medical copay',source:'VA copay disputes'},
+  R13:{title:'Check a debt',src:'/debt.webp',hint:'Benefit overpayment',source:'VA debt disputes'}
 }
 
 export const guidanceLabel=(id:string)=>outcomes[id]?.source??'Official guidance'
 
-// Load the same three small assets on both entry pages regardless of role or selection.
+// Load the same assets on both entry pages regardless of role or selection.
 export function OutcomeAssets(){
   return <div hidden>{Object.values(outcomes).map(o=>
     <img key={o.src} src={o.src} fetchPriority="low" alt=""/>
@@ -37,17 +46,17 @@ export function Examples({show}:{show:(label:string)=>void}){
   </details>
 }
 
-export function OutcomeChoices({matches,select,plan}:{
-  matches:Match[],select:(match:Match)=>void,plan:PlanControls
+export function OutcomeChoices({options,plan}:{
+  options:{id:string,choice?:string,open:()=>void}[],plan:PlanControls
 }){
-  return <section className="outcomeOptions" aria-label="Caregiver choices">
+  return <section className="outcomeOptions" aria-label="Choose a next step">
     <p>Choose what would help today. You can add more than one step.</p>
     <div className="outcomeChoices">
-      {matches.map(m=>{
-        const item=outcomes[m.id]
-        const saved=plan.items.some(t=>t.family.id===m.id)
-        return <button key={m.id} data-program={m.id} onClick={()=>select(m)}>
-          <OutcomeArt id={m.id}/>
+      {options.map(({id,choice,open})=>{
+        const item=outcomes[id]
+        const saved=plan.items.some(t=>t.family.id===id)
+        return <button key={id} data-program={choice?undefined:id} data-choice={choice} onClick={open}>
+          <OutcomeArt id={id}/>
           <strong>{item.title}</strong>
           <span>{item.hint}</span>
           {saved?<span className="outcomeSaved"><Check size={16} aria-hidden/>In plan</span>:<ArrowRight size={18} aria-hidden/>}

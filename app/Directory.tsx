@@ -5,8 +5,9 @@ import ActionPlan,{addTask,type Task} from './ActionPlan'
 import Explorer from './Explorer'
 import Miniature from './Miniature'
 import {Answer, NeedGuide, References, type Topic} from './NeedGuide'
-import {entries,discover} from '../lib/discovery.mjs'
+import {entries,discover,groupOf} from '../lib/discovery.mjs'
 import FederalFinder,{federalSearch,isImmediate} from './FederalFinder'
+import {exampleFor} from '../lib/federal-examples.mjs'
 import {OutcomeAssets} from './FederalExamples'
 
 const mobilePurpose: Record<string,string> = {
@@ -27,6 +28,7 @@ export default function Directory({home=false}:{home?:boolean}){
  const [finding,setFinding]=useState(false)
  const [audience,prioritize]=useState('')
  const [plan,setPlan]=useState<Task[]>([])
+ const steps={items:plan,save:(task:Task)=>setPlan(current=>addTask(current,task))}
  const [searchId,submit]=useState(0)
  const ref=useRef<HTMLInputElement>(null)
  const trigger=useRef<HTMLButtonElement>(null)
@@ -36,7 +38,9 @@ export default function Directory({home=false}:{home?:boolean}){
  const hits=active?federalSearch(q):[]
  const urgent=hits.length>0&&isImmediate(hits[0].id)
  const showFederal=finding||(active&&hits.length>0&&(!filtered||urgent))
- const guided=guide??(showFederal&&(urgent||group!=='notice')?null:group)
+ const broadGuide=group==='notice'||(group==='housing'&&!exampleFor(q))
+ const guided=guide??(showFederal&&(urgent||!broadGuide)?null:group)
+ const direct=answer&&(!finding||!hits.length||groupOf(answer.id)==='notice'||answer.id==='pendingClaim')
  const popular=home&&!active&&!guided&&!finding
  const missed=active&&!showFederal&&!answer&&!group&&!tools.length&&!references.length
  const items=popular?entries.slice(4,8):missed&&!filtered?entries:entries.filter(row=>tools.includes(row[0]))
@@ -94,12 +98,12 @@ export default function Directory({home=false}:{home?:boolean}){
  {!home&&!guided&&!finding&&<div className="actions filters">{categories.map(c=><button key={c} aria-pressed={cat===c} onClick={()=>setCat(c)}>{c}</button>)}</div>}
  <div className="headingRow"><h2 tabIndex={-1} id="results" aria-live="polite">{status}</h2>
  {finding?<button onClick={clear}>Close finder</button>:popular?<a href="/tools">View all 9 tools <ArrowRight/></a>:!guided&&(q||cat!=='All')&&<button onClick={clear}>Clear filters</button>}</div>
- {guided?<NeedGuide key={guide??q} find={find} initial={guided==='start'?undefined:guided} close={()=>{
+ {guided?<NeedGuide plan={steps} key={guide??q} find={find} initial={guided==='start'?undefined:guided} close={()=>{
    if(group)setQ('')
    setGuide(null)
-   requestAnimationFrame(()=>trigger.current?.focus())
+   requestAnimationFrame(()=>{(trigger.current??ref.current)?.focus()})
  }}/>:<>
- {(!finding||!hits.length)&&answer&&<Answer item={answer} open={open}/>}
+ {direct&&answer&&<Answer item={answer} open={open} plan={steps}/>}
  {!showFederal&&!!references.length&&<References ids={references}/>}
  {missed&&<div className="recoverSearch">
    <p>{filtered?'There is help outside the selected topic.':'Try a short phrase like “a safer shower” or “caregiver stipend”. You can also browse the nine tools below.'}</p>
@@ -114,7 +118,7 @@ export default function Directory({home=false}:{home?:boolean}){
  <div><h3>{row[1]}</h3><p><span className="purpose">{row[2]}</span><span className="shortPurpose">{mobilePurpose[row[0]]}</span></p></div><ArrowRight aria-hidden="true" className="go"/></a>
  })}</div>}
  {showFederal&&!(finding&&answer&&!hits.length)&&<FederalFinder key={q+':'+searchId}
-   audience={audience} prioritize={prioritize} plan={{items:plan,save:task=>setPlan(current=>addTask(current,task))}} hits={hits} query={q} compact={!finding&&(!!answer||!!items.length)}
+   audience={audience} prioritize={prioritize} plan={steps} hits={hits} query={q} compact={!!direct||(!finding&&!!items.length)}
    show={label=>{setQ(label);find()}} notice={()=>open('notice')} expand={find} clearQuery={()=>{if(active){setQ('');setFinding(true)}focusResults()}}/>}
  {!finding&&!q.trim()&&<><aside className="strip"><BookOpen size={32}/><div><h2>Helping someone else?</h2><p>Prepare a clean, printable guide for a veteran or family member.</p></div><a className="btn secondary" href="/resources">Explore resources <ArrowRight/></a></aside>
  <div className="after"><Miniature records index={5}/><div><h2>Organize your records and follow-ups</h2><p>Try fictional examples for medical bills, household appointments and property.</p><a href="/software/household">Try a household example <ArrowRight/></a></div></div></>}

@@ -1,5 +1,13 @@
 # Private web preview
 
+## Housing, loss and VA letters · December 16, 2026
+
+Extend the selected caregiver design. The home and tools directories offer the same local artwork. Use three parallel choices for shelter, rent and home access, three for burial, survivor compensation and pension, and three for a decision, copay and debt. Preserve routes for clinical and caregiver decisions, contested claims, Board decisions, open claims and funeral expenses. A letter is a procedure and never adds to the benefit count.
+
+Give urgent contacts priority. Use text and a checkmark to mark saved choices, a named source link and a visible focus indicator. Use compact rows on narrow phones and comparative cards on wider screens. Keep text actions usable with missing images, reduced motion or keyboard navigation. Combine the two immediate housing needs into one call when both are pending, with a distinct question and source for each. Preserve official links and checks in print. Do not save raw searches, role or personal answers.
+
+The approved pre-rendered approach adds nine transparent 512 × 512 WebPs, 306,514 bytes on disk. Load the same low-priority set independent of selections. Use `node scripts/render-outcomes.mjs` for local previews in `output/playwright/outcomes`. Review the image sheet before changing public files. The first live examples are `federal-housing-390.png`, `federal-survivor-390.png`, `federal-letter-390.png` and `federal-multi-plan.png` under `output/playwright`.
+
 ## Federal discovery within FIND · December 16, 2026
 
 Extend the approved illustrated directory. Use the same search box, local artwork, navy text, warm paper and teal actions. Start with a situation. Let visitors narrow results by need and optionally bring a role forward without excluding anyone. Explain matches, show a useful first step before questions, and keep a way back to alternatives. Present unresolved issues in words with a distinct symbol. Urgent contacts take precedence over filters and screening.

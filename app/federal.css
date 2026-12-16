@@ -21,7 +21,7 @@
 .familyResults .timingFlag svg{display:inline;vertical-align:middle}
 .matchFilters summary{cursor:pointer;color:var(--green);font-weight:700;padding:10px 0;min-height:46px}
 .matchFilters[open] .finderFilters{margin-top:6px}
-.federal :is(h2,#my-steps):focus-visible,.directory:has(.federal) #results:focus-visible{
+.federal :is(h2,#my-steps):focus-visible,.needGuide h2:focus-visible,.directory:has(.federal) #results:focus-visible{
   outline:2px solid transparent;text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:6px
 }
 .federal :is(h2,#my-steps):focus-visible{width:fit-content}
@@ -133,9 +133,23 @@
 .outcomeOptions>p{font-size:1rem}
 .outcomeChoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
 .outcomeChoices button{padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--ink);border-radius:18px;border:1px solid var(--edge);background:linear-gradient(155deg,#e0f2ef,#fff 78%);font-size:1rem}
-.outcomeChoices [data-program="M66"]{background:linear-gradient(155deg,#f8ecd4,#fff 78%)}
-.outcomeChoices [data-program="C07"]{background:linear-gradient(155deg,#e2ebf7,#fff 78%)}
-.outcomeChoices strong{font-size:1.15rem;line-height:1.27;letter-spacing:-.025em}
+.outcomeChoices button:nth-child(2){background:linear-gradient(155deg,#f8ecd4,#fff 78%)}
+.outcomeChoices button:nth-child(3){background:linear-gradient(155deg,#e2ebf7,#fff 78%)}
+.outcomeChoices strong{font-size:1.15rem;line-height:1.27;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}
+.housingCall,.otherSteps button,.planCall{display:inline-flex;align-items:center;min-height:44px;gap:6px;font-weight:750;color:var(--green)}
+.housingCall{background:#e5f3ee;padding:10px 14px;border-radius:12px;margin:6px 0 14px}
+.otherSteps{display:flex;gap:0 22px;flex-wrap:wrap}
+.otherSteps p{font-size:.95rem;color:var(--body)}
+.needGuide .outcomeOptions{padding-top:8px}
+.needGuide .outcomeChoices button{min-width:0}
+.needGuide .outcomeChoices button:not(.btn){justify-content:flex-start}
+.nextAction .moreHelp button.btn,.outcomeOptions .btn{background:var(--green);color:white}
+.nextAction .moreHelp button.btn:hover,.outcomeOptions .btn:hover{background:var(--ink)}
+.nextAction .sourceActions+a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+@container(max-width:600px){
+  .outcomeChoices button{overflow-wrap:anywhere}
+  .outcomeChoices strong{hyphens:auto}
+}
 .outcomeChoices button span{color:var(--body);font-size:.92rem;font-weight:550}
 .outcomeChoices button>svg,.outcomeChoices button .outcomeSaved{color:var(--green);margin-top:auto;display:flex;align-items:center;gap:4px;font-weight:750}
 .outcomeChoices button:is(:hover,:focus-visible){text-decoration:none;border-color:var(--green);box-shadow:0 6px 14px #17332e13}
@@ -167,6 +181,9 @@
 .visitPlan .outcomeArt{width:60px}
 .visitPlan .stepPlan:has(.outcomeArt) .eyebrow{margin:0 0 5px}
 .visitPlan .stepPlan .planPreparation+p{margin-top:0}
+.savedStep{display:flex;align-items:center;gap:6px;margin:8px 0;font-weight:750;color:var(--green)}
+.housingPlanCall{display:grid;background:#e5f3ee;border-radius:14px;padding:12px 16px;margin-top:14px}
+.housingPlanCall a{display:flex;align-items:center;font-weight:750;min-height:44px}
 @container(max-width:379px){
   .outcomeChoices{grid-template-columns:1fr;gap:8px}
   .outcomeChoices button{display:grid;grid-template-columns:64px 1fr 20px;gap:3px 9px;text-align:left;padding:8px}

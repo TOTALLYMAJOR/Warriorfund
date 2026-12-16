@@ -64,6 +64,18 @@ test('federal matching respects whole program names and plain requests',()=>{
   assert.deepEqual(search('farm',{need:'care'}),[])
 })
 
+test('everyday needs distinguish housing, pending claims and VA notice types',()=>{
+  for(const [query,id] of [
+    ['We are sleeping in our van','shelter'],['I have no roof over my head','shelter'],
+    ['My wife died with a claim still open','pendingClaim'],['I have to pay VA back','debt'],
+    ['My VA medical bill looks wrong','bill'],['VA denied my treatment','treatment'],
+    ['I received a contested claim decision','contested'],['VA denied my caregiver application','caregiverDecision']
+  ])assert.equal(discover(query).answer?.id,id,query)
+  assert.equal(discover('I got mail from the VA').group,'notice')
+  assert.equal(discover('I need a place to live').group,'housing')
+  assert.equal(search('We are sleeping in our van')[0].id,'H02')
+})
+
 test('urgent searches survive a wrong topic or audience',()=>{
   for(const [query,first] of [
     ['I might hurt myself','M15'],['immediate danger','M15'],['need emergency care','M08'],

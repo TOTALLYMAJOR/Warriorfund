@@ -10,6 +10,19 @@
 
 ## Current iteration · December 16, 2026
 
+- [FIND] Ten actions verified locally from base 2b67dcc for the federal web guide. See the [local evidence](docs/verification.md). Private phone access was tested from the host. Independent physical-device and user acceptance remain open. The integration lead owns correctness and privacy. Parallel contributors verify agency guidance, produce artwork, implement private network access and review rendered journeys. Keep RELEASE held.
+
+1. **Where can I sleep tonight?** Show a working crisis number before questions. Keep a path to emergency housing in the plan.
+2. **Who can help me stay at home?** Separate rent risk and accessibility needs from emergency placement.
+3. **What should I do after a death?** Separate burial arrangements, compensation and pension. Keep unfinished claims and expense help reachable.
+4. **What is this VA letter about?** Distinguish benefit decisions, medical bills and debt. Keep clinical and specialized reviews separate.
+5. **Can I recognize my choice again?** Add nine original illustrations. Repeat the selected image in the next action and plan, with text fallback.
+6. **Can I start with my own words?** Route everyday searches without displacing urgent or specific answers.
+7. **How do I keep track of several things?** Save and revisit steps across needs with official destinations, no duplicates and clear removal.
+8. **Can I take this with me?** Preserve urgent priority, timing and links in private print output. Do not print the original query.
+9. **Can I use this on my phone?** Exercise narrow layout, keyboard, zoom, motion preference, failed images and guarded routes.
+10. **Can I try it over my own network?** Verify an authenticated HTTPS preview on the private subnet without modifying hosted service or exposing owner data.
+
 - [FIND] Verified locally. The [federal finder](docs/benefits/federal/discovery/README.md) connects 12 needs, optional role prioritization and a printable, in-memory plan. All 258 families and 377 routes remain available. 214 support guidance and 44 require verification before action. The integration lead owns privacy and visitor flow with independent need, search, safeguards, illustration and journey reviews. [A31](docs/benefits/federal/gallery.md) maps 42 reference concepts, including six real program examples. Preserve the nine tools, urgent contacts and agency warnings. Keep RELEASE held.
 
   Remaining acceptance includes observing whether veterans and caregivers can choose among respite, ongoing support and work leave, add two actions and explain the next contact. Keep cross-visit storage, automatic estimates, linked household access and reminders outside this checkpoint. Recheck the 52 remaining research fields and four cautions before expanding guidance.

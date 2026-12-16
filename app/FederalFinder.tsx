@@ -27,6 +27,12 @@ function Illustration({id}:{id:string}){
     style={{backgroundPosition:art%3*50+'% '+Math.floor(art/3)*50+'%'}}/>
 }
 
+const outcomesByNeed:Record<string,{title:string,ids:string[]}>={
+  caregiver:{title:'What would help with caregiving?',ids:['M57','M66','C07']},
+  housing:{title:'What would help with housing?',ids:['H02','H11','H41']},
+  survivor:{title:'What do you need after a loss?',ids:['B01','P12','P02']}
+}
+
 function UrgentLinks(){
   return <aside aria-label="Urgent help in the US" className="urgentLinks">
     <a href="tel:911">Emergency · 911</a>
@@ -100,12 +106,15 @@ export default function FederalFinder({query,hits,compact,expand,clearQuery,noti
   const first=searching&&hits.length?index.get(hits[0].id):null
   const sample=searching&&!compact&&!guardedOnly&&first?.priority!=='Immediate'?exampleFor(query):undefined
   const featured=sample&&results[0]?.id===sample.programs[0]&&!index.get(sample.programs[0])?.warning?sample:undefined
-  const caregiving=(!searching&&topic?.id==='caregiver')||featured?.id==='care-at-home'
-  const choices=caregiving?results.filter(m=>['M57','M66','C07'].includes(m.id)&&!index.get(m.id)?.warning):[]
-  // Put leave first for a work-specific question. Keep the general caregiver order otherwise.
-  if(featured?.id==='care-at-home')choices.sort((a,b)=>Number(b.id==='C07')-Number(a.id==='C07'))
-  const compare=choices.length===3
-  const remaining=compare?results.filter(m=>!choices.includes(m)):results
+  const work=featured?.id==='care-at-home'
+  const situation=!searching?topic?.id:work?'caregiver':
+    !compact&&results[0]?.id==='P12'&&results.some(m=>m.id==='B01')?'survivor':undefined
+  const group=situation?outcomesByNeed[situation]:undefined
+  const ids=work?['C07','M66','M57']:group?.ids??[]
+  const choices=ids.flatMap(id=>results.filter(m=>m.id===id&&!index.get(id)?.warning))
+  const compare=!!group&&choices.length===3&&!guardedOnly
+  const adjacent=compare&&situation==='survivor'?results.filter(m=>['P23','B07'].includes(m.id)&&!index.get(m.id)?.warning):[]
+  const remaining=compare?results.filter(m=>!choices.includes(m)&&!adjacent.includes(m)):results
   const relevant=results.filter(m=>!!index.get(m.id)?.warning).length
   function focus(selector='h2'){
     requestAnimationFrame(()=>{
@@ -128,11 +137,18 @@ export default function FederalFinder({query,hits,compact,expand,clearQuery,noti
       {searching&&first?.priority==='Immediate'&&!compact&&<Contact family={first}/>}
       {(!compact&&!searching)&&<button className="backResults" onClick={()=>choose('')}><ArrowLeft size={17} aria-hidden/> All needs</button>}
       {searching&&!compact&&<button className="editSearch" onClick={()=>document.querySelector<HTMLInputElement>('.search input')?.focus()}>Edit search · “{query.trim()}”</button>}
-      <h2 tabIndex={-1}>{compare?'What would help with caregiving?':compact?'Related federal programs':topic?.label??(searching?'Federal results':'All federal programs')}</h2>
+      <h2 tabIndex={-1}>{compare?group.title:compact?'Related federal programs':topic?.label??(searching?'Federal results':'All federal programs')}</h2>
       {!compact&&<>
-        {!searching&&(!topic||['care','housing'].includes(topic.id))&&<UrgentLinks/>}
-        {compare?<OutcomeChoices matches={choices} plan={plan} select={m=>{select(m);focus()}}/>:
+        {!searching&&(!topic||topic.id==='care')&&<UrgentLinks/>}
+        {!searching&&topic?.id==='housing'&&<a className="housingCall" href="tel:8774243838">At risk of losing housing? Call VA now at 877-424-3838</a>}
+        {compare?<OutcomeChoices plan={plan} options={choices.map(m=>({id:m.id,open:()=>{select(m);focus()}}))}/>:
           featured&&<CaseStep item={featured} family={index.get(featured.programs[0])!} plan={plan} asOf={catalog.asOf}/>}
+        {compare&&situation==='survivor'&&<div className="otherSteps">
+          <p>Ask VA to compare Dependency and Indemnity Compensation (DIC) with Survivors Pension before counting on either payment.</p>
+          {adjacent.map(m=>
+            <button key={m.id} data-program={m.id} onClick={()=>{select(m);focus()}}>{m.id==='P23'?'Continue an open claim':'Check funeral expenses'} <ArrowRight size={16} aria-hidden/></button>
+          )}
+        </div>}
         <details className="matchFilters" open={!searching&&!compare}>
           <summary>Refine results{audience?' · '+audiences.find(a=>a.id===audience)?.label:''}</summary>
           <div className="finderFilters">

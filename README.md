@@ -23,6 +23,18 @@ Compare two accessible vehicle quotes, change confirmed assistance to unknown, a
 
 Run `node --test tests/backlog.test.mjs` with Node 22 or later to check the task list. Work inside the Git root containing this README. Its parent is a different repository.
 
+## Phone testing on a private Windows LAN
+
+Use fictional examples on a trusted private network. This read-only preview requires Windows PowerShell Core 7.4 or later, Node 22, one private IPv4 address on a /24 subnet, and the existing local production build. No public tunnel or domain change is involved.
+
+1. From the inner Git root, run `npm run build` after installing the project dependencies. Start the app with `npm start -- -p 3196` and leave that terminal running.
+2. In another PowerShell terminal start `./scripts/lan-preview.ps1 -Address <private IPv4>`. The listener uses only that address on TCP 3197. The launcher creates a new certificate and password on every start. Private keys stay in memory.
+3. On the host, open `.private/lan-access.txt` privately. On the same network open the listed HTTPS URL. The temporary certificate is self-signed. Check its SHA-256 fingerprint against the file before entering the credentials. Do not install a permanent root or share this file. The certificate expires after 30 days.
+4. Run `./scripts/lan-preview.ps1 -Address <private IPv4> -Verify` for host-side certificate, access and denial checks. Run `node tests/outcomes.browser.mjs --lan` to exercise the actual interface in Chrome with the preview key pinned. Confirm phone reachability separately. Client isolation, a changed address, sleep or a firewall can prevent access.
+5. The only inbound exception used in this run was a Windows ActiveStore rule called `Warriorfund-Private-3197` for the listener executable, private adapter, exact IPv4 address, local /24 and TCP port. It is not a permanent firewall configuration. Stop both foreground processes with Ctrl+C. To end that specific exception early use `Remove-NetFirewallRule -PolicyStore ActiveStore -Name Warriorfund-Private-3197` in an elevated session. Recheck the current listener and network if restarting, particularly after changing Node versions or rebooting.
+
+The LAN front end requires browser authentication, allows only selected read-only pages and static assets, and strips request credentials and query strings before forwarding. Owner routes, API writes and payment processing are unavailable. The guide and plan work within the open page. Reloading, leaving or closing clears them. Use Print my plan for a private paper copy.
+
 ## Local preview
 
 Use Node 22.23.5 (tested locally) or a compatible Node 24 installation. Built with Next.js 16.5, React 19, TypeScript and Tailwind CSS 3. The Next server handles the mock endpoints. No external database or provider credentials required.

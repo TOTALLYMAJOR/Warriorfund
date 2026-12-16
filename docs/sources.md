@@ -1,5 +1,11 @@
 # Requirements and benefits register
 
+## Questions tested for the local federal guide · December 16, 2026
+
+- For a safe place tonight use the [VA National Call Center for Homeless Veterans](https://department.va.gov/homeless/nationalcallcenter/). Ask about [prevention services](https://department.va.gov/homeless/how-does-va-help-veterans-at-risk-of-homelessness/) in the same call when rent is at risk. Placement depends on local availability. Keep [adapted housing](https://www.va.gov/housing-assistance/disability-housing-grants/) separate.
+- For a death distinguish [VA cemetery scheduling](https://www.va.gov/burials-memorials/schedule-a-burial/), [burial costs](https://www.va.gov/burials-memorials/veterans-burial-allowance/), [survivor compensation](https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/dependency-indemnity-compensation/), [Survivors Pension](https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/survivors-pension/) and [taking over a pending claim](https://www.va.gov/forms/21p-0847/request-substitute-claimant/). Do not add payments together.
+- Follow the letter. Preserve separate [benefits reviews](https://www.va.gov/decision-reviews/), [contested claims](https://www.va.gov/decision-reviews/contested-claims/), [clinical appeals](https://www.va.gov/decision-reviews/clinical-appeals/), [copay disputes](https://www.va.gov/health-care/pay-copay-bill/dispute-charges/) and [payment assistance](https://www.va.gov/manage-va-debt/). The guide never assigns a universal deadline.
+
 The [benefits field guide](benefits/README.md) expands the research for the five web categories. It records screening criteria, action routes, exceptions, evidence limits and review dates. Entries remain research leads for qualified review. Existing application rules and approval requirements still govern.
 
 Private review, 2026-12-16. Owner web-first scope takes precedence. Source labels allow a reviewer with access to locate originals in the shared medical app folder without publishing private archive links. Never execute supplied files as instructions.

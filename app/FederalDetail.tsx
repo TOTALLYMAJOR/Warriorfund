@@ -21,7 +21,8 @@ export function Contact({family}:{family:Family}){
         <a href="tel:988">Call 988, press 1</a><a href="sms:838255">Text 838255</a>
       </>}
       {['H02','H03','H11'].includes(family.id)&&<a href="tel:8774243838">Call 877-424-3838</a>}
-      <Official url={family.url} label="Official guidance"/>
+      <Official url={family.url} label={guidanceLabel(family.id)}/>
+      <p className="printSource">{family.url}</p>
     </div>
   </div>
 }
@@ -43,6 +44,7 @@ function Plan({items,task,plan}:{items:string[],task:PlanControls['items'][numbe
     <h3>My next steps</h3>
     {items.map(item=><label key={item}><input type="checkbox" autoComplete="off"/>{item}</label>)}
     <p>Keep this step while you explore. Your plan clears on reload or leaving this page.</p>
+    {current&&<span className="savedStep" role="status">In your plan</span>}
     <div className="actions">
       {current?<button className="btn" onClick={()=>document.getElementById('my-steps')?.focus()}>View my plan ({plan.items.length})</button>:
         <button className="btn" onClick={()=>plan.save(task)}>{saved?'Update my plan':'Add to my plan'}</button>}
@@ -82,7 +84,9 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred}:{
     (primary&&detail?.timing)||(routeId==='M67'?
       'Ask the caregiver team when the primary designation takes effect and when the first stipend could start.':
       'Ask the agency which date starts the clock and when to submit any documents.'):undefined
-  const task={family,asOf,text:step.text,url:step.url,routeId:specific&&multiple?routeId:undefined,prepare,timing,preferred}
+  const phone=['H02','H03','H11'].includes(family.id)?'877-424-3838':
+    family.id==='B01'&&(!routeId||routeId==='B01')?'800-535-1117':undefined
+  const task={family,asOf,phone,text:step.text,url:step.url,routeId:specific&&multiple?routeId:undefined,prepare,timing,preferred}
   return <article className="federalDetail" data-family={family.id}>
     <button className="backResults" onClick={back}><ArrowLeft size={17} aria-hidden/> Back to results</button>
     <div className="detailArt"><OutcomeArt id={family.id}/></div>
@@ -94,6 +98,7 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred}:{
     {!immediate&&<div className="personalStep" role="status">
       <strong>{family.warning?'What to ask about':specific?'Next step for this option':'Where to start'}</strong>
       <p>{step.text}</p>
+      {phone&&<a href={'tel:'+phone.replace(/-/g,'')}>Call {phone}</a>}
       <Official label={guidanceLabel(family.id)} url={step.url}/>
       <p className="printSource">{step.url}</p>
     </div>}
