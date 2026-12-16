@@ -2,8 +2,9 @@
 
 import { useState, useRef, type ReactNode } from 'react'
 import { Download, Printer } from 'lucide-react'
-import { reminder, compareBill, inventory } from '../../../lib/tour'
+import { reminder, reviewDate, compareBill, inventory } from '../../../lib/tour'
 import type { Topic } from '../topics'
+import useLocalDay from '../../useLocalDay'
 import s from '../tour.module.css'
 
 type Row = [string, string]
@@ -51,19 +52,51 @@ function Check({ label, checked, onChange }: { label: string, checked: boolean, 
     onChange={e => onChange(e.target.checked)} />{label}</label>
 }
 
-function Claims() {
-  const [invoice, setInvoice] = useState(false)
-  const [receipt, setReceipt] = useState(false)
-  const [reply, setReply] = useState(false)
-  const [call, setCall] = useState(true)
+function useFollowUp(action: string) {
+  const today=useLocalDay()
   const [due, setDue] = useState('2026-12-31')
   const [lead, setLead] = useState('3')
   const [task, setTask] = useState<ReturnType<typeof reminder>>(null)
   const [error, setError] = useState(false)
   const input = useRef<HTMLInputElement>(null)
-  const gaps = [!invoice && 'Link the invoice.', !call && 'Log the call.', !receipt && 'Find proof of delivery.', !reply && 'Request a written reply.'].filter(Boolean)
   const draft = reminder(due, Number(lead))
   const changed = task && (draft?.due !== task.due || draft.lead !== task.lead)
+  const rows: Row[] = [['Task', task ? action : 'No follow-up yet']]
+  if (task) rows.push(['Calendar follow-up', date(task.due)], ['One reminder', date(task.alert)])
+  if (task && task.alert < today) rows.push(['Timing','This sample reminder is in the past on your device.'])
+  return {
+    rows,
+    edit: task && <div className={s.noPrint}>
+      {changed && <p role="status">The report keeps the previous date until you update the task.</p>}
+      <button type="button" className={s.text} onClick={() => input.current?.focus()}>Edit follow-up date</button>
+    </div>,
+    form: <form className="stack" noValidate onSubmit={event => {
+        event.preventDefault()
+        setError(!draft)
+        if (draft) setTask(draft)
+        else input.current?.focus()
+      }}>
+        <h3>{action}</h3>
+        <p>The fictional record starts on {date(reviewDate)}. No official deadline or real notification is created.</p>
+        <label>Follow-up date<input type="date" min={reviewDate} ref={input} value={due} required aria-invalid={error}
+          aria-describedby={error ? 'date-error' : undefined}
+          onChange={event => {setDue(event.target.value); setError(false)}} /></label>
+        <label>Remind me<select value={lead} onChange={event => {setLead(event.target.value); setError(false)}}>
+          {[0,1,3,7,14,30].map(n => <option key={n} value={n}>{n === 0 ? 'On the day' : n === 1 ? '1 day before' : n + ' days before'}</option>)}
+        </select></label>
+        {error && <p id="date-error" role="alert">Choose a valid date and lead time. Both dates must be on or after {date(reviewDate)}.</p>}
+        <button className="btn" type="submit">{task ? 'Update task' : 'Create task'}</button>
+      </form>
+  }
+}
+
+function Claims() {
+  const [invoice, setInvoice] = useState(false)
+  const [receipt, setReceipt] = useState(false)
+  const [reply, setReply] = useState(false)
+  const [call, setCall] = useState(true)
+  const follow = useFollowUp('Check R-104 reimbursement status')
+  const gaps = [!invoice && 'Link the invoice.', !call && 'Log the call.', !receipt && 'Find proof of delivery.', !reply && 'Request a written reply.'].filter(Boolean)
   return <>
     <RecordPanel title="Equipment reimbursement">
       <p>Case R-104 · Invoice mailed to the equipment office on Dec 4, 2026. The caregiver called on Dec 8.</p>
@@ -74,23 +107,7 @@ function Claims() {
         <Check label="Delivery receipt available" checked={receipt} onChange={setReceipt} />
         <Check label="Written reply received" checked={reply} onChange={setReply} />
       </fieldset>
-      <form className="stack" noValidate onSubmit={event => {
-        event.preventDefault()
-        setError(!draft)
-        if (draft) setTask(draft)
-        else input.current?.focus()
-      }}>
-        <h3>Check reimbursement status</h3>
-        <p>This is your own follow-up. No official deadline or real notification is created.</p>
-        <label>Follow-up date<input type="date" ref={input} value={due} required aria-invalid={error}
-          aria-describedby={error ? 'date-error' : undefined}
-          onChange={event => {setDue(event.target.value); setError(false)}} /></label>
-        <label>Remind me<select value={lead} onChange={event => setLead(event.target.value)}>
-          {[0,1,3,7,14,30].map(n => <option key={n} value={n}>{n === 0 ? 'On the day' : n === 1 ? '1 day before' : n + ' days before'}</option>)}
-        </select></label>
-        {error && <p id="date-error" role="alert">Enter a valid date with a four-digit year.</p>}
-        <button className="btn" type="submit">{task ? 'Update task' : 'Create task'}</button>
-      </form>
+      {follow.form}
     </RecordPanel>
     <Report title="Reimbursement follow-up" rows={[
       ['R-104 · Dec 4, 2026', 'Mailed to equipment office'],
@@ -98,18 +115,43 @@ function Claims() {
       ['Dec 8 phone call', call ? 'Logged' : 'Not logged'],
       ['Delivery receipt', receipt ? 'Linked' : 'Missing'],
       ['Written reply', reply ? 'Received' : 'Pending'],
-      ['Task', task ? 'Check R-104 status' : 'No follow-up yet'],
-      ...(task ? [['Calendar follow-up', date(task.due)], ['One reminder', date(task.alert)]] as Row[] : [])
+      ...follow.rows
     ]} summary={gaps.length ? gaps.join(' ') : 'Evidence complete. Review the reply before closing this matter.'}>
-      {task && <div className={s.noPrint}>
-        {changed && <p role="status">The report keeps the previous date until you update the task.</p>}
-        <button type="button" className={s.text} onClick={() => input.current?.focus()}>Edit follow-up date</button>
-      </div>}
+      {follow.edit}
+    </Report>
+  </>
+}
+
+function Matter({ grant }: { grant: boolean }) {
+  const [linked, link] = useState(false)
+  const [reply, receive] = useState(false)
+  const document = grant ? 'project estimate' : 'lease copy'
+  const contact = grant ? 'VA housing office' : 'legal clinic'
+  const title = grant ? 'Home adaptation grant' : 'Lease repair inquiry'
+  const boundary = grant ? 'No grant application, approval or award is implied.' : 'This record is for organization only. It provides no legal advice.'
+  const follow = useFollowUp('Follow up with the ' + contact)
+  return <>
+    <RecordPanel title={title}>
+      <p>{grant ? 'G-205 · Ramp project' : 'L-318 · Apartment repairs'} · Inquiry mailed to the {contact} on Dec 8, 2026.</p>
+      <Check label={'Link sample ' + document} checked={linked} onChange={link} />
+      <Check label="Written reply received" checked={reply} onChange={receive} />
+      {follow.form}
+    </RecordPanel>
+    <Report title={title} rows={[
+      ['Matter', grant ? 'G-205 · Ramp project' : 'L-318 · Apartment repairs'],
+      ['Dec 8, 2026', 'Inquiry mailed to ' + contact],
+      ['Evidence', (linked ? 'Linked ' : 'Missing ') + document],
+      ['Written reply', reply ? 'Received' : 'Pending'],
+      ...follow.rows
+    ]} summary={(linked ? '' : 'Locate the ' + document + '. ') + (reply ? 'Review the reply. ' : 'Check for a response. ') + boundary}>
+      {follow.edit}
     </Report>
   </>
 }
 
 function Medical() {
+  const [letter, linkLetter] = useState(false)
+  const follow = useFollowUp('Contact clinic billing')
   const [match, setMatch] = useState(true)
   const [bill, setBill] = useState('360')
   const [share, setShare] = useState('240')
@@ -122,6 +164,8 @@ function Medical() {
       <label>Provider request ($)<input inputMode="decimal" value={bill} onChange={e => setBill(e.target.value)} /></label>
       <label>EOB patient share ($)<input inputMode="decimal" value={share} onChange={e => setShare(e.target.value)} /></label>
       <label>Already paid ($)<input inputMode="decimal" value={paid} onChange={e => setPaid(e.target.value)} /></label>
+      <Check label="Link the Dec 8 billing letter to accident A-207" checked={letter} onChange={linkLetter} />
+      {follow.form}
     </RecordPanel>
     {result ? <Report title="Clinic billing question" rows={[
       ['Provider request', usd(result.provider + Math.round(Number(paid) * 100))],
@@ -129,10 +173,13 @@ function Medical() {
       ['Payment applied to each', usd(Math.round(Number(paid) * 100))],
       ['Provider after payment', usd(result.provider)],
       ['EOB after payment', usd(result.insurer)],
-      ['Difference to review', usd(result.difference)]
+      ['Difference to review', usd(result.difference)],
+      ['Accident A-207', 'Dec 2, 2026 · Clinic visit'],
+      ['Dec 8 billing letter', letter ? 'Linked' : 'Missing'],
+      ...follow.rows
     ]} summary={(result.credit ? 'Check for a possible credit. ' : '') +
       (result.difference ? 'Ask billing why the two records differ by ' + usd(result.difference) + ' and whether the payment was posted.' : 'Ask billing to confirm the payment was posted.') +
-      ' This example cannot determine the final amount owed.'} />
+      ' This example cannot determine the final amount owed.'}>{follow.edit}</Report>
     : <section className="panel stack" role="status"><h2>Comparison on hold</h2>
       <p>{match ? 'Use nonnegative dollar amounts with up to eight digits and two decimals. Only enter zero if you know the amount is zero.' : 'Match the service, provider, version and payment basis before comparing records.'}</p>
     </section>}
@@ -140,6 +187,7 @@ function Medical() {
 }
 
 function Property() {
+  const follow = useFollowUp('Back up inventory and chair receipt')
   const [linked, setLinked] = useState(false)
   const { items, total, missing } = inventory(linked)
   return <>
@@ -147,12 +195,13 @@ function Property() {
       <p>{linked ? 'The chair has a receipt.' : 'The chair needs a receipt.'} A photo is already linked to the lamp.</p>
       <Check label="Link sample chair receipt" checked={linked} onChange={setLinked} />
       <p>Keep a separate offline copy of your inventory. <a href="/privacy">Try the backup example</a></p>
+      {follow.form}
     </RecordPanel>
     <Report title="Living room inventory" rows={[
       ...items.map(item => [item.name, usd(item.cents) + ' · ' + item.proof] as Row),
-      ['Items missing proof', String(missing)], ['Purchase cost', usd(total)]
+      ['Items missing proof', String(missing)], ['Purchase cost', usd(total)], ...follow.rows
     ]} summary={(missing ? 'Locate the chair receipt.' : 'Each item has supporting evidence.') +
-      ' Purchase cost is separate from replacement quotes and any insurance recovery.'} />
+      ' Purchase cost is separate from replacement quotes and any insurance recovery.'}>{follow.edit}</Report>
   </>
 }
 
@@ -175,7 +224,8 @@ function Household() {
   </>
 }
 
-const demos = { claims: Claims, medical: Medical, property: Property, household: Household }
+const demos = { claims: Claims, medical: Medical, property: Property, household: Household,
+  legal: () => <Matter grant={false} />, grants: () => <Matter grant /> }
 
 export default function Demo({ topic }: { topic: Topic }) {
   const Component = demos[topic]

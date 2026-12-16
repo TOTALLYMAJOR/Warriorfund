@@ -13,6 +13,13 @@ test('CLAIM keeps one calendar task when editing across a year or leap day', () 
   for (const lead of [-1, 31, 0.5, NaN]) assert.equal(reminder('2027-01-02', lead), null)
 })
 
+test('follow-up and lead reminder cannot predate the sample record', () => {
+  assert.equal(reminder('2020-01-01', 3), null)
+  assert.equal(reminder('2026-12-09', 3), null)
+  assert.equal(reminder('2026-12-11', 3).alert, '2026-12-08')
+  assert.equal(reminder('2026-12-08', 0).alert, '2026-12-08')
+})
+
 test('BILL compares the same payment exactly once and flags possible credits', () => {
   assert.deepEqual(compareBill('360', '240', '60', true),
     { provider: 30000, insurer: 18000, difference: 12000, credit: false })

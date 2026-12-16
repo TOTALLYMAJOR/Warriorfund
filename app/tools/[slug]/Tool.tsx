@@ -3,6 +3,7 @@
 import {useEffect, useState} from 'react'
 import {Download, Printer, RotateCcw, ArrowLeft, ArrowDown, ArrowUp, ExternalLink, Check, CalendarDays, CircleDashed, Coins, ClipboardList, Wrench} from 'lucide-react'
 import Miniature from '../../Miniature'
+import useLocalDay from '../../useLocalDay'
 import {guides, topics, type Slug} from '../../../lib/benefitsData'
 import {compare, money, validDate} from '../../../lib/benefits.mjs'
 import {download} from '../../../lib/benefitsDownload'
@@ -15,7 +16,7 @@ const usd = (cents: number) => (cents / 100).toLocaleString('en-US', {
   style:'currency', currency:'USD', minimumFractionDigits:cents % 100 ? 2 : 0
 })
 const reviewTopics = ['care','housing','auto','insurance','adaptive-sports','family'] as const
-const reviewed = 'Guidance reviewed December 16, 2026. No benefit rates applied.'
+const reviewed = 'Guidance reviewed December 16, 2026. No benefit rates applied. The policy period for your situation has not been verified.'
 const statementLabels = ['Recorded savings','Estimated equipment cost']
 const art = {
   housing:[0,'home adaptation'],auto:[1,'vehicle assistance'],insurance:[2,'life insurance'],
@@ -42,8 +43,13 @@ export default function Tool({slug}: {slug: Slug}) {
     return () => document.removeEventListener('click', onClick, true)
   }, [slug, inputs, confirmed])
   const [choice,setChoice] = useState(0)
-  const [checked,setChecked] = useState<number[]>([])
+  const [selections,setSelections] = useState<Record<number,number[]>>({})
+  const checked = selections[choice] ?? []
+  function setChecked(next:number[]) {
+    setSelections(previous=>({...previous,[choice]:next}))
+  }
   const [day,setDay] = useState('2027-01-15')
+  const today=useLocalDay(slug==='review')
   const [title,intro] = topics[slug]
   const [index,accent]=art[slug]
   const [before,after]=title.split(accent)
@@ -94,7 +100,7 @@ export default function Tool({slug}: {slug: Slug}) {
     headline = 'Personal review'
     if (dateValid) {
       rows = [['Review date',new Date(day + 'T12:00:00Z').toLocaleDateString('en-US',{dateStyle:'long',timeZone:'UTC'})]]
-      answer = 'Review ' + source + '. Check for updates and confirm the next step with the agency.'
+      answer = (day<today?'This date has passed. Choose a new date for a future follow-up. ':'')+'Review ' + source + '. Check for updates and confirm the next step with the agency.'
     }
     limitation = 'You chose this date. Check official deadlines now. No alert or calendar entry will be created.'
   } else if (guide) {
@@ -110,7 +116,7 @@ export default function Tool({slug}: {slug: Slug}) {
     setInputs(statement ? ['8500','12500'] : example)
     setConfirmed(true)
     setChoice(0)
-    setChecked([])
+    setSelections({})
     setDay('2027-01-15')
   }
 
@@ -119,7 +125,7 @@ export default function Tool({slug}: {slug: Slug}) {
       <a className="inline-flex items-center gap-2 print:hidden" href="/tools"><ArrowLeft size={17} aria-hidden/>All tools</a>
       <div className="toolArt"><Miniature index={index}/></div>
       <h1>{before}{after!==undefined&&<><em>{accent}</em>{after}</>}</h1>
-      <p>{intro}</p>
+      <p>{intro} Free, no account required.</p>
     </header>
     <div className="split mt-8 items-start">
       <section className="panel stack inputs" id="inputs" tabIndex={-1} aria-label="Planning inputs">
@@ -140,7 +146,9 @@ export default function Tool({slug}: {slug: Slug}) {
                   aria-invalid={errors[i]} aria-describedby={errors[i] ? 'amount-help error-'+i : 'amount-help'}
                   onChange={e => setInputs(inputs.map((value,j) => i===j ? e.target.value : value))}/>
               </div>
-              {errors[i] && <p className="mt-1 text-sm text-red-800" id={'error-'+i}>{purchase && i<2 ? 'Enter a positive price' : 'Enter zero or more'} with up to two decimal places.</p>}
+              {errors[i] && <p className="mt-1 text-sm text-red-800" id={'error-'+i}>{inputs[i].includes(',') ? 'Remove commas. For example, enter 48500 for $48,500.' :
+                Number(inputs[i])>1000000 ? 'Enter $1,000,000 or less, without commas.' :
+                (purchase && i<2 ? 'Enter a positive price' : 'Enter zero or more')+' with up to two decimal places.'}</p>}
             </div>)}
           </div>
           {purchase && <label className="flex items-start gap-3 py-2">
@@ -150,9 +158,10 @@ export default function Tool({slug}: {slug: Slug}) {
         </>}
         {guide && <>
           <label htmlFor="topic" className="font-semibold">{guide.label}</label>
-          <select id="topic" value={choice} onChange={e=>{setChoice(Number(e.target.value));setChecked([])}}>
+          <select id="topic" aria-describedby="scenario-hint" value={choice} onChange={e=>setChoice(Number(e.target.value))}>
             {guide.choices.map(([name],i)=><option key={name} value={i}>{name}</option>)}
           </select>
+          <small id="scenario-hint" className="muted">Each option keeps its own checks here. Reset clears all options.</small>
           <fieldset className="grid gap-3">
             <legend className="mb-2 font-semibold">What have you confirmed?</legend>
             {guide.checks.map(([label],i) => <label key={label} className="flex items-start gap-3 py-2">
@@ -193,8 +202,8 @@ export default function Tool({slug}: {slug: Slug}) {
                 </div>
               })}
             </dl>}
-            <p className={'notice'+(purchase&&!confirmed?' hold':'')} key={answer}>{answer}</p>
-            {actions.length > 0 && <ul className="nextSteps">{actions.map(item=><li key={item}>{missing.length?<CircleDashed aria-hidden size={18}/>:<Check aria-hidden size={18}/>}{item}</li>)}</ul>}
+            <p className={'notice'+((purchase&&!confirmed)||(review&&day<today)?' hold':'')} key={answer}>{answer}</p>
+            {actions.length > 0 && <ul className="nextSteps">{actions.map((item,i)=><li key={item}>{missing.length?<strong aria-hidden>{i+1}.</strong>:<Check aria-hidden size={18}/>}{item}</li>)}</ul>}
           </>}
         </div>
         <p>{limitation}</p>

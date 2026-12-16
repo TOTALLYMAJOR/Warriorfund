@@ -1,8 +1,12 @@
+// All tour examples use the same fictional review date, independent of the device clock.
+export const reviewDate = '2026-12-08'
+
 export function reminder(due: string, lead: number) {
   if (!/^[1-9]\d{3}-\d\d-\d\d$/.test(due) || !Number.isInteger(lead) || lead < 0 || lead > 30) return null
   const time = Date.parse(due + 'T00:00:00Z')
   if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== due) return null
-  return { due, lead, alert: new Date(time - lead * 86400000).toISOString().slice(0, 10) }
+  const alert = new Date(time - lead * 86400000).toISOString().slice(0, 10)
+  return alert < reviewDate ? null : { due, lead, alert }
 }
 
 export function compareBill(bill: string, share: string, paid: string, matched: boolean) {

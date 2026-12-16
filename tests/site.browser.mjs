@@ -7,7 +7,7 @@ const browser=await chromium.launch({channel:'chrome'})
 const path='output/playwright'
 await mkdir(path,{recursive:true})
 const problems=[], links=new Set(), reports=[]
-const urls=['/','/tools',...['housing','auto','purchase','insurance','adaptive-sports','family','care','review','statement'].map(s=>'/tools/'+s),'/privacy','/software','/software/claims','/software/property','/software/medical','/software/household','/resources','/support','/checkout']
+const urls=['/','/tools',...['housing','auto','purchase','insurance','adaptive-sports','family','care','review','statement'].map(s=>'/tools/'+s),'/privacy','/software','/software/claims','/software/property','/software/medical','/software/household','/software/grants','/software/legal','/resources','/support','/checkout']
 try{
  const p=await browser.newPage({reducedMotion:'reduce'})
  p.on('pageerror',e=>problems.push(e.message))
@@ -26,7 +26,7 @@ try{
  await p.keyboard.press('Enter')
  await p.keyboard.press('Tab')
  assert.equal(await field.evaluate(e=>e===document.activeElement),true)
- for(const [q,n] of [['van',2],['rugby',1],['privateCANARY',9]]){
+ for(const [q,n] of [['van',2],['wheelchair',4],['wheelchair van',2],['rugby',1],['privateCANARY',9]]){
    await field.fill(q)
    await p.waitForFunction(n=>document.querySelectorAll('.tile').length===n,n)
    assert.equal(p.url(),base+'/#content')
@@ -35,6 +35,17 @@ try{
  await p.locator('#results:focus').waitFor()
  await p.getByText('Clear filters').click()
  assert.equal(await field.inputValue(),'')
+ await p.setViewportSize({width:390,height:844})
+ await p.evaluate(()=>window.scrollTo(0,0))
+ assert.ok(await p.locator('.routePicker').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight))
+ const pickerY=await p.locator('.routePicker').evaluate(el=>el.getBoundingClientRect().y)
+ for(const topic of ['Insurance','Vehicles','Sports','Housing']){
+   await p.getByRole('button',{name:topic,exact:true}).click()
+   // Wrapped line boxes and 2lh differ by a fraction of a CSS pixel in Chromium.
+   const y=await p.locator('.routePicker').evaluate(el=>el.getBoundingClientRect().y)
+   assert.ok(Math.abs(y-pickerY)<0.5,topic+' moved controls by '+(y-pickerY)+' CSS px')
+ }
+ assert.equal(await p.locator('.entryLinks a').count(),2)
  await p.setViewportSize({width:360,height:800})
  const menu=p.getByRole('button',{name:'Menu'})
  await menu.click()

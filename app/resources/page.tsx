@@ -27,14 +27,15 @@ export default function Resources() {
         <select id="referral" value={slug} onChange={e=>setSlug(e.target.value as keyof typeof options)}>
           {Object.entries(options).map(([id,label])=><option key={id} value={id}>{label}</option>)}
         </select>
-        <p>This draft has no public referral link. Confirm the content owner and correction channel before distributing it.</p>
+        <p>Print the topic and VA source to review together. This private draft has no public link. Keep it for review until a contact for corrections is available.</p>
         <a href={'/tools/'+slug}>Open the free tool</a>
       </section>
       <article className="panel stack" aria-live="polite">
         <p className="eyebrow">Referral draft</p>
         <h2>{title}</h2>
         <p>{intro}</p>
-        <p className="notice">{path}</p>
+        <p className="notice">Private preview only. Check current guidance with VA before making a decision.</p>
+        <span className="hidden print:block">{path}</span>
         <a href={url} rel="noreferrer">VA · {source}</a>
         <span className="hidden print:block break-all">{url}</span>
         <p className="muted">Reviewed December 16, 2026. {disclaimer}</p>

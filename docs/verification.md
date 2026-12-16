@@ -1,5 +1,24 @@
 # Private preview verification
 
+## Independent challenge · December 16, 2026 · baseline 58e1b7c
+
+Final local evidence. Production build, type check, 24 unit checks, 22 route and axe checks, eight tour paths, tool and commerce journeys, zoom, terrain and fallback checks passed. Boundary checks passed on the first integrated build. A concurrent run timed out opening purchase comparison. The final sequential npm run test:browser and npm run test:reveal passed with unchanged navigation timeouts. At 390 × 844 the topic controls measured 724.1875–724.25 CSS px. A fixed December 16 browser clock verified the warning for a December 14 reminder. Captures in output/playwright include challenge-home.png, reminder-check.png and expanded.png.
+
+Three reviewers worked independently against the private preview. The comparison used the A31 build directive and journey strategy in the shared medical app folder, the Journey Studio reference and live MBMApps in Chrome. The underlying ZIP bundles were not independently re-audited. The separate desktop candidate was out of scope.
+
+| Evidence | Finding and correction | Recheck |
+|---|---|---|
+| Visual reviewer, MBMApps and Warriorfund at 390 × 844 and 1440 × 900 | Phone labels started at 845 px. Tightened the introduction, surfaced both entry paths and reserved two lines for the destination prompt. | Labels start at 724 px. A second pass caught a 20 px shift. Final regression permits less than 0.5 CSS px between topics. |
+| FIND and REFER | Wheelchair returned housing alone. Added vehicle timing, quotes and sports, kept query context and removed unrelated promotions during search. Replaced internal referral instructions. | Four matches, two for wheelchair van, practical print guidance. |
+| Six checklists | Switching away and back discarded checks. Keep each option separate for this visit. Reset clears all. | Keyboard round trip restores the original selection without transferring checks to a different option. |
+| Purchase, statement, review | Ambiguous amount errors and past review dates. Added comma and limit messages, and a local-date warning. | Reviewer reproduced corrections. Past review dates remain usable for historical review. |
+| Directive sections 2–3 and journeys 1–2 | Direct tools omitted free access and the distinction between policy applicability and a review date. Legal and grant examples were text only. | Reviewer verified disclosures, linked accident correspondence, legal and grant evidence, a dated task and one reminder. |
+| Claims and linked follow-ups | A 2026 record could generate a 2019 reminder. Validate the task and lead time against the fictional December 8 review date. Preserve the last valid report during invalid edits. | New chronology unit regression, task creation and update tests. Past reminders relative to the device clock get a separate warning. |
+
+The prior 9.625 is a weighted engineering checklist result. It missed scenario loss, invalid chronology and discovery failures. Do not present it as independent design acceptance or a verified whole-product rating. The independent visual review estimated 8/10 for polish and 7/10 for discovery initially, then 8.5/10 together before the final tap stability correction. The other reviewers did not provide numeric ratings. No new composite was inferred.
+
+Open evidence includes physical-device and screen-reader walkthroughs, uncoached veteran, caregiver and advocate sessions, and owner review. The supplement's proposed persistent desktop Today view, actual storage, mobile pairing and production sale remain outside the temporary web examples. No new policy or rate approval. GRAPH_COVERAGE_BLOCKED for structural completeness after the Verify refresh at 08:05:42Z. DIRECT_SOURCE_VERIFIED for the affected files and browser behavior.
+
 ## QA and SCORE · December 16, 2026 · all nine tools
 
 Local production build based on ec84529. First iteration exposed mobile jump links on wide panels and prematurely stacked quote fields. After adjusting the container rules, tests/site.browser.mjs verifies links only on stacked layouts and aligned quotes at 360 px. The tools suite checks all nine illustrations, both keyboard jumps, reduced motion, resets, invalid values and loss of confirmation.

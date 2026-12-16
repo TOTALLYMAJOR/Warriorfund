@@ -1,5 +1,9 @@
 # Private web preview
 
+## Review refinements · December 16, 2026
+
+The independent review supersedes the earlier topic reset behavior. Preserve each scenario's checkmarks in component memory while the tool stays mounted. Reset all scenarios explicitly. Leave the query in the results heading only, never the URL. Keep both entry paths and all four topic controls visible at the tested 390 × 844 size. Treat the fictional record date as the start of a sample timeline and flag dates that have already elapsed on the viewer's device separately.
+
 ## Nine-tool continuity · December 16, 2026
 
 The owner extended WEB-05/06 across the app. Reuse the directory miniature, its background tint, navy Manrope headings and teal Instrument Serif emphasis in each tool. Supporting pages use the same typography and control feedback. Preserve a readable title and direct link even if images or browser view transitions are unavailable.

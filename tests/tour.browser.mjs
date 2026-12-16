@@ -29,7 +29,7 @@ async function visit(route) {
 }
 
 try {
-  const routes = ['/privacy','/software','/software/claims','/software/medical','/software/property','/software/household']
+  const routes = ['/privacy','/software','/software/claims','/software/medical','/software/property','/software/legal','/software/grants','/software/household']
   for (const width of [1440, 768, 360]) {
     await page.setViewportSize({ width, height: 800 })
     for (const route of routes) {
@@ -40,15 +40,30 @@ try {
         if (issues.length) errors.push([route, issues])
       }
     }
-    console.log(width + ' px, six routes')
+    console.log(width + ' px, ' + routes.length + ' routes')
   }
   await main.getByLabel('Responsible adult').selectOption('Jordan')
   assert.equal(await main.getByText(/Maple’s visit/).count(), 1)
   assert.match(await download(), /Maple’s visit at 10 a.m. · Jordan/)
+  const date = main.getByLabel('Follow-up date', { exact: true })
+  for (const [slug, proof] of [['legal','lease copy'],['grants','project estimate']]) {
+    await visit('/software/' + slug)
+    await check('Link sample ' + proof)
+    await check('Written reply received')
+    await date.fill('2026-12-09')
+    await click('Create task')
+    await match(/Both dates must be on or after Dec 8, 2026/)
+    await date.fill('2027-01-02')
+    await click('Create task')
+    const record = await download()
+    assert.ok(record.includes('Linked ' + proof))
+    assert.match(record, /Written reply — Received[\s\S]+One reminder — Dec 30, 2026/)
+  }
   await visit('/software/property')
   await match(/Receipt missing/)
   await check('Link sample chair receipt')
-  assert.match(await download(), /Receipt linked[\s\S]+\$765.00/)
+  await click('Create task')
+  assert.match(await download(), /Receipt linked[\s\S]+\$765.00[\s\S]+Back up inventory/)
   await visit('/software/medical')
   await match(/\$120.00/)
   await main.getByLabel(/Same service/).uncheck()
@@ -57,15 +72,25 @@ try {
   await main.getByLabel(/Already paid/).fill('')
   await match(/Comparison on hold/)
   await main.getByLabel(/Already paid/).fill('304.78')
-  assert.match(await download(), /possible credit/)
+  await check(/Link the Dec 8 billing letter/)
+  await click('Create task')
+  assert.match(await download(), /Accident A-207[\s\S]+billing letter — Linked[\s\S]+Contact clinic billing[\s\S]+possible credit/)
   await visit('/software/claims')
   await check('Link sample invoice')
   await check('Delivery receipt available')
   await match(/Request a written reply/)
+  await date.fill('2020-01-01')
+  await click('Create task')
+  await match(/Both dates must be on or after Dec 8, 2026/)
+  assert.doesNotMatch(await download(), /2019|2020|One reminder/)
+  await date.fill('2026-12-31')
   await click('Create task')
   await click('Edit follow-up date')
-  const date = main.getByLabel('Follow-up date', { exact: true })
   assert.ok(await date.evaluate(el => document.activeElement === el))
+  await date.fill('2020-01-01')
+  await click('Update task')
+  await match(/Both dates must be on or after Dec 8, 2026/)
+  assert.match(await download(), /Calendar follow-up — Dec 31, 2026/)
   await date.fill('2027-01-02')
   await click('Update task')
   const report = await download()
@@ -81,6 +106,9 @@ try {
   await main.locator('summary').focus()
   await page.keyboard.press('Enter')
   await main.getByLabel('Claims', {exact: true}).uncheck()
+  for (const label of ['VA grants','Legal matters']) await main.getByLabel(label, {exact:true}).uncheck()
+  const newLinks = main.locator('a[href="/software/grants"], a[href="/software/legal"]')
+  assert.equal(await newLinks.count(), 0)
   const claimLink = main.locator('a[href="/software/claims"]')
   assert.equal(await claimLink.count(), 0)
   await main.getByRole('link', { name: 'Try test checkout' }).click()
@@ -91,6 +119,7 @@ try {
   await main.getByRole('button', { name: 'Restore all categories' }).waitFor()
   assert.equal(await claimLink.count(), 0)
   await click('Restore all categories')
+  assert.equal(await newLinks.count(), 2)
   assert.equal(await claimLink.count(), 1)
   await visit('/privacy')
   await click('Simulate device loss')

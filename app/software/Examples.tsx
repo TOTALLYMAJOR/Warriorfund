@@ -1,11 +1,11 @@
 'use client'
 import Link from 'next/link'
 import { useState } from 'react'
-import { ArrowRight, ClipboardList, Stethoscope, Armchair, CalendarDays } from 'lucide-react'
+import { ArrowRight, ClipboardList, Stethoscope, Armchair, CalendarDays, Scale, FileBadge } from 'lucide-react'
 import { topics, type Topic } from './topics'
 import styles from './tour.module.css'
 
-const icons = { claims: ClipboardList, medical: Stethoscope, property: Armchair, household: CalendarDays }
+const icons = { claims: ClipboardList, medical: Stethoscope, property: Armchair, household: CalendarDays, legal: Scale, grants: FileBadge }
 const keys = Object.keys(topics) as Topic[]
 // A client-side return from test checkout remounts this view. Keep only the
 // category choices in this tab's memory. A full reload starts a new example.
