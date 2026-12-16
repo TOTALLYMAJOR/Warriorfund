@@ -1,5 +1,33 @@
 # Private web preview
 
+## Federal discovery within FIND · December 16, 2026
+
+Extend the approved illustrated directory. Use the same search box, local artwork, navy text, warm paper and teal actions. Start with a situation. Let visitors narrow results by need and optionally bring a role forward without excluding anyone. Explain matches, show a useful first step before questions, and keep a way back to alternatives. Present unresolved issues in words with a distinct symbol. Urgent contacts take precedence over filters and screening.
+
+Keep choices in component memory. Build a local catalog from the dated federal review and load the same guidance bundle for every detail view. Never put a search, role, answer or program selection in a request, URL or saved profile. Keep the four quick guides, the nine illustrated tools, keyboard navigation, reduced motion and the deployed preview intact.
+
+### One journey across three capabilities
+
+The owner asked to design all three together. Following the closing recommendation in Design Plan v2, the shared reference is a reviewed program and its selected route. A visitor caring for a spouse while working can compare support with respite and leave, read a specific next step and bring it into a checklist alongside another program.
+
+1. **Discover.** Start with a need or a phrase. Prefer the selected audience where the research supports guidance. The role can change order, never access. Keep visible what matched, what to verify and how to change course.
+2. **Understand.** Carry the match explanation and source into the detail. Show contact first. Choosing an option changes the applicable example. A positive answer can reveal a specific action. A skipped or uncertain answer keeps the safer contact. Partial or conflicting records offer verification only.
+3. **Plan.** Add steps explicitly, sort unfinished urgent items first and carry the agency link, review date, preparation and safeguards into print. The current checklist ends at page exit or reload. Opening another agency in a new tab leaves the guide available. Separate the remove control from the official link.
+
+Longer-term design constraint — if return visits are authorized later, use the stable family ID, applicable route ID and review version to recheck the source before resuming an action. Reopen a previously completed step for confirmation if a hold appears, the official action changes or the route is retired. A previous match never establishes eligibility. Future storage, consent, deletion, shared access, reminders and researched relationships require their own decisions and evidence. The current version has no cross-visit profile.
+
+### Illustrated choices by outcome
+
+For the caregiver example, the owner chose three adjacent outcomes, followed by original 3D scenes rendered in advance. A reading chair represents **Take a break** (M57), a house with a heart represents **Get help with ongoing care** (M66) and a briefcase with a calendar represents **Protect time off work** (C07). Keep the same picture when the visitor opens a program, adds its action or returns to the choices. Preserve the outcome label, program description and added state even when art or motion is unavailable.
+
+Use local transparent WebP images, native buttons and optional CSS transitions. The renderer is an authoring tool only. There is no extra GPU scene or animation loop in discovery. Load the same three low-priority assets on either entry page to avoid disclosing the chosen program. The tradeoff is a fixed download and future rendering work when the art changes. No paid service, new hosting or account is required. An unsupported image leaves the text action usable. On narrow screens use compact rows when necessary. Allow keyboard navigation, visible focus and reduced motion. A plan is created by explicit action and stays in page memory.
+
+The three original 512 × 512 assets total 92,336 bytes on disk. First observable proof was the respite scene at 310 and 96 pixels, then all three decoded WebPs. The [gallery crosswalk](benefits/federal/gallery.md) connects the client examples to real federal records.
+
+Review refinement. At 360 pixels the initial three columns split several labels across three lines. Use rows through 379 pixels of available container width and keep the three-way comparison on wider phones and desktop. When the visitor asks about working while providing care, put leave first. Put a direct plan shortcut below the choices once an action is present. Keep timing visible and preparation expandable with the full text available in print. Reproduce via `tests/federal.browser.mjs`, including `federal-choices-390.png`, `federal-saved.png` and `federal-combined.png` under `output/playwright`.
+
+For a work-specific caregiver search, a saved leave step retains its position ahead of other steps with the same urgency. Store this as an ordering preference in memory only. Urgent actions, agency checks and completion state still control the order. The artwork can be regenerated with `node scripts/render-caregiver.mjs`. Inspect `output/playwright/caregiver` before deliberately replacing the three public images.
+
 ## Discovery within the illustrated directory · December 16, 2026
 
 Preserve the selected task-first navy, teal and warm white palette, illustrated landmarks, Three.js terrain and SVG fallback. **Guide me** offers four situations, each with a short list of decisions. A specific search can skip both questions. Keep a single next action, a plain-language limit and an official contact together. The secondary controls let people print or change course. Preserve work in progress when returning to a checklist.

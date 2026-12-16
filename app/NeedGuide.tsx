@@ -3,6 +3,7 @@
 import {useRef,useState} from 'react'
 import {ArrowLeft, ArrowRight, ArrowUpRight, Compass, Phone, Printer, X} from 'lucide-react'
 import {catalog,entries,guides,groupOf} from '../lib/discovery.mjs'
+import federal from '../lib/federal-catalog.generated.json'
 
 export type Topic=keyof typeof guides
 type Advice={id:string,title:string,step:string,summary:string,source:string,link:string,phone?:string,tool?:string}
@@ -24,12 +25,14 @@ export function Answer({item,open,current}:{item:Advice,open?:(topic:Topic)=>voi
   const url=destinations[item.source][1]
   const tool=entries.find(row=>row[0]===item.tool)
   const picture=topic?topics[topic][2]:item.source.startsWith('V')?1:5
+  const warning=federal.families.find(f=>f.warning&&f.routes.some(r=>r.id===item.source))?.warning
   return <article className={'nextAction tone'+picture%4} data-need={item.id}>
     <div>
       <p className="eyebrow">{topic?topics[topic][0]:'Benefits guide'}</p>
       <h3>{item.title}</h3>
       <p>{item.summary}</p>
       <p className="doNext">{item.step}</p>
+      {warning&&<p className="verifyFirst"><span><strong>Confirm with the agency.</strong> {warning}</span></p>}
       <div className="sourceActions">
         {item.phone&&<a href={'tel:'+item.phone.replace(/-/g,'')}><Phone size={17} aria-hidden/> {item.phone}</a>}
         {official(url,item.link)}
@@ -56,7 +59,7 @@ export function References({ids}:{ids:string[]}){
   </div>
 }
 
-export function NeedGuide({initial,close,embedded}:{initial?:Topic,close:()=>void,embedded?:string}){
+export function NeedGuide({initial,close,embedded,find}:{initial?:Topic,close:()=>void,embedded?:string,find?:()=>void}){
   const [topic,setTopic]=useState(initial)
   const [choice,setChoice]=useState<Advice>()
   const title=useRef<HTMLHeadingElement>(null)
@@ -69,6 +72,7 @@ export function NeedGuide({initial,close,embedded}:{initial?:Topic,close:()=>voi
   return <section className="needGuide" aria-label="Guided help">
     <div className="guideBar">
       {topic&&!embedded&&<button onClick={()=>show()}><ArrowLeft aria-hidden size={16}/>All topics</button>}
+      {!topic&&find&&<button onClick={find}>Find my benefits <ArrowRight aria-hidden size={16}/></button>}
       <button onClick={close}>Close guide <X aria-hidden size={16}/></button>
     </div>
     <h2 ref={title} tabIndex={-1}>{choice?'Your next step':group?.question??'What would help you today?'}</h2>

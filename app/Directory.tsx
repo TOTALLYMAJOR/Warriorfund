@@ -1,10 +1,13 @@
 'use client'
 import {useState,useRef} from 'react'
-import {ArrowRight, Search, X, LockKeyhole, BookOpen, Compass} from 'lucide-react'
+import {ArrowRight, Search, X, BookOpen, Compass} from 'lucide-react'
+import ActionPlan,{addTask,type Task} from './ActionPlan'
 import Explorer from './Explorer'
 import Miniature from './Miniature'
 import {Answer, NeedGuide, References, type Topic} from './NeedGuide'
 import {entries,discover} from '../lib/discovery.mjs'
+import FederalFinder,{federalSearch,isImmediate} from './FederalFinder'
+import {OutcomeAssets} from './FederalExamples'
 
 const mobilePurpose: Record<string,string> = {
  housing:'Explore grants for home changes.',
@@ -21,16 +24,23 @@ const categories=['All',...new Set(entries.map(t=>t[3]))]
 export default function Directory({home=false}:{home?:boolean}){
  const [q,setQ]=useState(''),[cat,setCat]=useState('All')
  const [guide,setGuide]=useState<Topic|'start'|null>(null)
+ const [finding,setFinding]=useState(false)
+ const [audience,prioritize]=useState('')
+ const [plan,setPlan]=useState<Task[]>([])
+ const [searchId,submit]=useState(0)
  const ref=useRef<HTMLInputElement>(null)
  const trigger=useRef<HTMLButtonElement>(null)
  const section=useRef<HTMLElement>(null)
  const active=!!q.trim()
  const {tools,answer,group,references,filtered}=discover(q,cat)
- const guided=guide??group
- const popular=home&&!active&&!guided
- const missed=active&&!answer&&!group&&!tools.length&&!references.length
+ const hits=active?federalSearch(q):[]
+ const urgent=hits.length>0&&isImmediate(hits[0].id)
+ const showFederal=finding||(active&&hits.length>0&&(!filtered||urgent))
+ const guided=guide??(showFederal&&(urgent||group!=='notice')?null:group)
+ const popular=home&&!active&&!guided&&!finding
+ const missed=active&&!showFederal&&!answer&&!group&&!tools.length&&!references.length
  const items=popular?entries.slice(4,8):missed&&!filtered?entries:entries.filter(row=>tools.includes(row[0]))
- const status=popular?'More free tools':guided?'Guided help':answer?'Suggested next step':references.length?'Related resources':
+ const status=finding?'Federal benefits':popular?'More free tools':guided?'Guided help':answer?'Suggested next step':showFederal&&!tools.length?'Find a program':references.length?'Related resources':
    missed?filtered?'No matches in this topic':'No matches. Try another phrase.':tools.length+(tools.length===1?' tool':' tools')
  function focusResults(){
    requestAnimationFrame(()=>{
@@ -40,60 +50,77 @@ export default function Directory({home=false}:{home?:boolean}){
    })
  }
  function open(topic:Topic|'start'){
+   setFinding(false)
    setGuide(topic)
    focusResults()
  }
+ function find(){
+   setGuide(null)
+   setFinding(true)
+   setCat('All')
+   focusResults()
+ }
  function clear(){
+   prioritize('')
+   setFinding(false)
    setGuide(null)
    setQ('')
    setCat('All')
    ref.current?.focus()
  }
  return <>
- <section className={(home?'guideHero':'directoryHead')+(active||guided?' exploring':'')}>
+ <OutcomeAssets/>
+ <section className={(home?'guideHero':'directoryHead')+(active||guided||finding?' exploring':'')}>
  <div className="wrap relative"><div className="intro">
  <div className="guideLabel">
-   <div className="eyebrow"><span className="rule"/> Veterans benefits guide</div>
-   {!home&&!guided&&<button ref={trigger} className="chooseGuide" onClick={()=>open('start')}><Compass size={17} aria-hidden/>Guide me</button>}
+   <div className="eyebrow"><span className="rule"/> {finding?'Private · No account needed':'Veterans benefits guide'}</div>
+   {!home&&!guided&&!finding&&<button ref={trigger} className="chooseGuide" onClick={()=>open('start')}><Compass size={17} aria-hidden/>Guide me</button>}
  </div>
- <h1>{home?<>Your benefits,<br/><em>a clearer path.</em></>:<>Explore <em>free tools</em></>}</h1>
- {home&&<p>For veterans, families and caregivers.</p>}
- <form role="search" className="search" onSubmit={e=>{e.preventDefault();focusResults()}}>
+ <h1>{finding?<>Find <em>federal benefits</em></>:home?<>Your benefits,<br/><em>a clearer path.</em></>:<>Explore <em>free tools</em></>}</h1>
+ {home&&!finding&&<p>Free for veterans, families and caregivers.</p>}
+ <form role="search" className="search" onSubmit={e=>{e.preventDefault();submit(n=>n+1);focusResults()}}>
  <Search size={23} aria-hidden="true"/><input type="text" autoComplete="off" spellCheck={false} maxLength={160} ref={ref} value={q}
  onChange={e=>{setGuide(null);setQ(e.target.value)}} aria-label="Search benefits and tools" placeholder="Try respite or a ramp"/>
- {q&&<button type="button" aria-label="Clear search" onClick={clear}><X/></button>}<button type="submit" className="btn">Search</button></form>
- {home&&!guided&&<div className="promises"><span><LockKeyhole/>Free · No account required</span>
+ {q&&<button type="button" aria-label="Clear search" onClick={()=>{setQ('');prioritize('');setGuide(null);ref.current?.focus()}}><X/></button>}<button type="submit" className="btn">Search</button></form>
+ {!!plan.length&&<button className="planShortcut" onClick={()=>document.getElementById('my-steps')?.focus()}>My next steps ({plan.length}) <ArrowRight size={16} aria-hidden/></button>}
+ {home&&!guided&&!finding&&<div className="promises">
+   <button className="chooseGuide findFederal" onClick={find}>Find my benefits <ArrowRight aria-hidden/></button>
    <button ref={trigger} className="chooseGuide" onClick={()=>open('start')}><Compass size={17} aria-hidden/>Guide me</button>
  </div>}
  {popular&&<>
  <div className="entryLinks"><a href="/tools">Explore free tools <ArrowRight aria-hidden/></a><a href="/software">Preview the software <ArrowRight aria-hidden/></a></div></>}
  </div>{home&&<Explorer topics={entries.slice(0,4)}/>}</div></section>
  <section className="wrap directory" ref={section}>
- {!home&&!guided&&<div className="actions filters">{categories.map(c=><button key={c} aria-pressed={cat===c} onClick={()=>setCat(c)}>{c}</button>)}</div>}
+ {!home&&!guided&&!finding&&<div className="actions filters">{categories.map(c=><button key={c} aria-pressed={cat===c} onClick={()=>setCat(c)}>{c}</button>)}</div>}
  <div className="headingRow"><h2 tabIndex={-1} id="results" aria-live="polite">{status}</h2>
- {popular?<a href="/tools">View all 9 tools <ArrowRight/></a>:!guided&&(q||cat!=='All')&&<button onClick={clear}>Clear filters</button>}</div>
- {guided?<NeedGuide key={guide??q} initial={guided==='start'?undefined:guided} close={()=>{
+ {finding?<button onClick={clear}>Close finder</button>:popular?<a href="/tools">View all 9 tools <ArrowRight/></a>:!guided&&(q||cat!=='All')&&<button onClick={clear}>Clear filters</button>}</div>
+ {guided?<NeedGuide key={guide??q} find={find} initial={guided==='start'?undefined:guided} close={()=>{
    if(group)setQ('')
    setGuide(null)
    requestAnimationFrame(()=>trigger.current?.focus())
  }}/>:<>
- {answer&&<Answer item={answer} open={open}/>}
- {!!references.length&&<References ids={references}/>}
+ {(!finding||!hits.length)&&answer&&<Answer item={answer} open={open}/>}
+ {!showFederal&&!!references.length&&<References ids={references}/>}
  {missed&&<div className="recoverSearch">
    <p>{filtered?'There is help outside the selected topic.':'Try a short phrase like “a safer shower” or “caregiver stipend”. You can also browse the nine tools below.'}</p>
    {filtered?<button className="btn" onClick={()=>{setCat('All');focusResults()}}>Search all topics</button>:
      <div className="actions"><button className="btn" onClick={()=>open('start')}>Choose by need <ArrowRight aria-hidden/></button>
        <a href="https://www.va.gov/contact-us/" target="_blank" rel="noopener noreferrer">Find the right VA office<span className="sr-only"> (opens in a new tab)</span></a></div>}
  </div>}
- {!!items.length&&<div className={popular?'cards featured':'cards'}>{items.map(row=>{
+ {!finding&&!!items.length&&<div className={popular?'cards featured':'cards'}>{items.map(row=>{
  const i=entries.indexOf(row)
  return <a key={row[0]} href={'/tools/'+row[0]} className={'tile tone'+i%4}>
  <Miniature index={i}/>
  <div><h3>{row[1]}</h3><p><span className="purpose">{row[2]}</span><span className="shortPurpose">{mobilePurpose[row[0]]}</span></p></div><ArrowRight aria-hidden="true" className="go"/></a>
  })}</div>}
- {!q.trim()&&<><aside className="strip"><BookOpen size={32}/><div><h2>Helping someone else?</h2><p>Prepare a clean, printable guide for a veteran or family member.</p></div><a className="btn secondary" href="/resources">Explore resources <ArrowRight/></a></aside>
+ {showFederal&&!(finding&&answer&&!hits.length)&&<FederalFinder key={q+':'+searchId}
+   audience={audience} prioritize={prioritize} plan={{items:plan,save:task=>setPlan(current=>addTask(current,task))}} hits={hits} query={q} compact={!finding&&(!!answer||!!items.length)}
+   show={label=>{setQ(label);find()}} notice={()=>open('notice')} expand={find} clearQuery={()=>{if(active){setQ('');setFinding(true)}focusResults()}}/>}
+ {!finding&&!q.trim()&&<><aside className="strip"><BookOpen size={32}/><div><h2>Helping someone else?</h2><p>Prepare a clean, printable guide for a veteran or family member.</p></div><a className="btn secondary" href="/resources">Explore resources <ArrowRight/></a></aside>
  <div className="after"><Miniature records index={5}/><div><h2>Organize your records and follow-ups</h2><p>Try fictional examples for medical bills, household appointments and property.</p><a href="/software/household">Try a household example <ArrowRight/></a></div></div></>}
 
  </>}
- </section></>
+ </section>
+ {!!plan.length&&<ActionPlan items={plan} update={setPlan} done={()=>ref.current?.focus()}/>}
+ </>
 }

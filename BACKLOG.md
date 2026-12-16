@@ -10,6 +10,10 @@
 
 ## Current iteration · December 16, 2026
 
+- [FIND] Verified locally. The [federal finder](docs/benefits/federal/discovery/README.md) connects 12 needs, optional role prioritization and a printable, in-memory plan. All 258 families and 377 routes remain available. 214 support guidance and 44 require verification before action. The integration lead owns privacy and visitor flow with independent need, search, safeguards, illustration and journey reviews. [A31](docs/benefits/federal/gallery.md) maps 42 reference concepts, including six real program examples. Preserve the nine tools, urgent contacts and agency warnings. Keep RELEASE held.
+
+  Remaining acceptance includes observing whether veterans and caregivers can choose among respite, ongoing support and work leave, add two actions and explain the next contact. Keep cross-visit storage, automatic estimates, linked household access and reminders outside this checkpoint. Recheck the 52 remaining research fields and four cautions before expanding guidance.
+
 Goal — reach an appropriate official next step from a visitor’s words or a short guided choice. The [local workflow](docs/agile.md) uses one primary backlog ID per checkpoint. FIND owns this iteration. Content, governance and independent browser review supported the implementation.
 
 - [RULES] Verified locally. Enforce a traceable subject, eligible task, verified dependencies, new evidence, clean staging, tests and type checks. Keep RELEASE held.

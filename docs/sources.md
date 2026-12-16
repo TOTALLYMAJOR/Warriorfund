@@ -16,6 +16,10 @@ Task entrances, seven audiences, safe free exits and return after cancellation. 
 
 HTML prototype and QA notes supply fixtures for comparisons, evidence, exports, referrals and order recovery. Their 39 simulated checks are historical. Exclude presenter navigation from customer screens.
 
+## A31 visual design gallery v05, 2026-12-15
+
+The owner supplied this preliminary reference separately. See the [42-concept field crosswalk](benefits/federal/gallery.md). Use the field distinctions, questions and examples. Retain the approved site design and keep unverified values and formulas out of visitor guidance.
+
 ## K — A31 MBMApps private kickoff
 
 v03 starter supplies reference behavior for local metrics and mock orders. Ten reported tests belong to that starter. Gallery v05 contains 42 concepts. v04 preserves TRA reasoning. Gallery coverage does not authorize a calculation. Medical App candidate v037Q_83 is outside engineering scope and has inconsistent version notes.
@@ -50,6 +54,8 @@ The [guided choices](../lib/needGuides.mjs) and [search routes](../lib/discovery
 - REVIEW covers a representative, contested or Board decisions, clinical and caregiver reviews, overpayments and VA copays. Use R01, R08, R09, R11, R12, R13 and R14. The actual notice and issuer govern. No automated filing deadline, new rate, award or eligibility decision is authorized.
 
 ## Review notes · 2026-12-16
+
+- FIND uses the [federal review](benefits/federal/discovery/README.md) for discovery. Build from the current grades, safeguards and cited routes. Confirm urgent contacts with [VA housing](https://department.va.gov/homeless/nationalcallcenter/), [emergency care](https://www.va.gov/resources/getting-emergency-care-at-non-va-facilities/) and the [Veterans Crisis Line](https://www.veteranscrisisline.net/). Search phrases and audience tags are editorial navigation aids. They cannot add a claim, proof requirement or legal entitlement.
 
 - HOUSE. The [House Code compilation, 38 USC 2102A(e)](https://uscode.house.gov/us/usc/t38/partII-chapter21.html) showed December 11, 2026 at review. [H.R. 1520 enrolled text, section 307](https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/xhtml/BILLS-119hr1520enr.html) replaces that date with September 30, 2027. [Signing notice](https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/) dated December 12. Do not assume individual entitlement, treatment during transition, number of uses or remaining dollars from this extension. Test outdated-source suppression and unresolved history.
 - AUTO. The linked VA vehicle guide calls for approval before purchase and itemized seller documentation. A second allowance can involve more than elapsed years. The comparison cannot establish timing, approval or reimbursement. Ask whether the quotes include identical equipment, taxes and fees.
