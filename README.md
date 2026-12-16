@@ -27,4 +27,14 @@ Use Node 22.23.5 (tested locally) or a compatible Node 24 installation. Built wi
 
 Use `npm run check` and `npm test` for types and unit checks. With Chrome installed and the optimized server at port 3187, run `npm run test:browser`. Run `node tests/boundary.mjs` after the browser checks, with no concurrent navigation. It starts temporary servers and verifies exact counter deltas. The tests create local mock orders and page counts. Screenshots and print previews are generated under output/playwright. The ignored .private/commerce.sqlite ledger holds only local event and mock order records. Counts include automation and use a rolling 30-day UTC window.
 
-Checkout defaults to mock. CHECKOUT_MODE=disabled turns orders off. Other values refuse startup. Never tunnel or expose the local process. The future target is warriorfund.mbmapps.com. Vercel builds are explicitly blocked pending release review, a durable nonlocal data design, access controls and authorization. No DNS or hosting changes were made.
+Checkout defaults to mock locally. CHECKOUT_MODE=disabled turns orders off. Other values refuse startup. Never tunnel or expose the local process.
+
+## Invited review
+
+The [private guide](https://warriorfund.mbmapps.com/) uses HTTPS and a shared browser login. Give the login only to invited testers using a private channel. Use fictional examples. Close the private browser window after testing. There is no feedback form. Ask testers what they tried, what they expected, and where they got stuck. Exclude personal and medical details.
+
+The isolated Vercel project mbmapps/warriorfund-private-preview uses its production slot for the private hostname. Public release remains held. Deploy only a clean Git archive of app, lib, public, proxy.ts, next.config.mjs, package.json, package-lock.json, postcss.config.js, tailwind.config.js and tsconfig.json. Exclude app/api, app/owner and lib/commerce.ts. Never upload the checkout, local ledger, credentials or other files. No Git auto-deploy is configured.
+
+Hosted mode requires WF_HOSTED=1 and CHECKOUT_MODE=disabled. WF_PREVIEW_DIGEST is the SHA-256 hex digest of the complete Basic authorization header. Keep the random password outside Git. To revoke access, detach only the Warriorfund hostname from this project. To rotate access, generate a fresh random password, replace the sensitive digest, redeploy and verify the old login fails. Avoid rollback to builds containing revoked credentials.
+
+After each deployment check anonymous and wrong-password denial, authenticated phone navigation, noindex and no-store, blocked owner routes, and no application write requests. Keep payments and app metrics off. Any later stored-data feature needs separate review.

@@ -1,5 +1,13 @@
 # Private preview verification
 
+## Invited phone review · December 16, 2026
+
+[Hosted guide](https://warriorfund.mbmapps.com/) · [Vercel deployment](https://vercel.com/mbmapps/warriorfund-private-preview/33gSqqD224KXDSAUzmPAhUmxc44E) · application revision 6b63f74. Uploaded the filtered archive described in the README. Existing DNS already pointed to Vercel. Only this hostname was added to the isolated project. No Git push, public release or tester invitations.
+
+Local type check and 25 tests passed. Hosted HTTPS checks on 22 visitor routes returned 401 anonymously and 200 with the shared login, with noindex and no-store. Wrong password rejected. Both owner routes returned 404 for testers. A 390 × 844 touch-emulated Chrome session exercised vehicle selection, the nine-tool directory, a $4,200 statement, six example cards, household reassignment and disabled checkout. No app writes, third-party requests or page exceptions observed on the final run. Captures in output/playwright are hosted-home.png and hosted-statement.png.
+
+Initial automation entered a value before the page settled. A retry confirmed the calculation and exposed canceled navigation transitions on 366ef7a. Moving the opt-in rule to the initial document fixed those errors in the final live check. Hosting request logs may still exist. Shared login does not identify individuals. Physical phone, owner and invited user acceptance remain open. See README for revocation and rotation.
+
 ## Mobile hierarchy and responsive usability · December 16, 2026 · baseline 8e1553b
 
 The owner requires each reviewer to reach 9.5/10 independently. The same two reviewers returned to the MBMApps comparison and retained their earlier evidence for unchanged pages. Each overall score is the arithmetic mean of that reviewer's five ratings. No rounding or averaging between reviewers.
