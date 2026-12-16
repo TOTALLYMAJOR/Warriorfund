@@ -25,7 +25,9 @@ function Brand(){
   </svg><span>Warrior<span>fund</span></span></a>
 }
 export default function Layout({children}:{children:React.ReactNode}){
- return <html lang="en"><body><Metrics/>
+ return <html lang="en"><head>
+   <style>{'@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}'}</style>
+ </head><body><Metrics/>
  <a href="#content" className="skip">Skip to content</a>
  <header className="siteHead"><div className="wrap bar"><Brand/><Navigation/></div></header>
  <main id="content">{children}</main>
