@@ -1,0 +1,18 @@
+{
+  "unit": "USD cents for expected results, dollar strings for inputs",
+  "fields": ["quoteA","quoteB","cash","assistance","confirmed"],
+  "cases": [
+    {"inputs":["48500","52750","8500","18000",true],"difference":425000,"gaps":[2200000,2625000]},
+    {"inputs":["48500","52750","8500","18000",false],"difference":425000,"gaps":null},
+    {"inputs":["48500","52750","8500","0",true],"difference":425000,"gaps":[4000000,4425000]},
+    {"inputs":["100.01","99.99","99.99","0.01",true],"difference":2,"gaps":[1,0]},
+    {"inputs":["10","10","20","0",true],"difference":0,"gaps":[0,0]},
+    {"inputs":["10","10","0","",true],"invalid":true},
+    {"inputs":["10","10","0","",false],"difference":0,"gaps":null},
+    {"inputs":["0","1","0","0",true],"invalid":true},
+    {"inputs":["1","2","-1","0",true],"invalid":true},
+    {"inputs":["1.005","2","0","0",true],"invalid":true},
+    {"inputs":["1e3","2","0","0",true],"invalid":true},
+    {"inputs":["1000000.01","2","0","0",true],"invalid":true}
+  ]
+}
