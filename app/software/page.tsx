@@ -20,7 +20,7 @@ export default function Software() {
       <p><strong>$89.99 one time</strong> is the proposed Windows price. Mobile availability and terms are undecided. No payment or license in this preview.</p>
       <div className="actions">
         <Link className="btn secondary" href="/privacy">Preview storage choices</Link>
-        <Link className="btn" href="/checkout">Try test checkout</Link>
+        {process.env.NEXT_PUBLIC_WF_HOSTED!=='1' && <Link className="btn" href="/checkout">Try test checkout</Link>}
       </div>
       <Link href="/tools">Return to free tools</Link>
     </section>

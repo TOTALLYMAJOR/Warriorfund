@@ -16,6 +16,7 @@ export default function Metrics() {
     if(previous.current===path) return
     canReturn = previous.current !== null && previous.current !== '/checkout' && previous.current !== '/support'
     previous.current=path
+    if(process.env.NEXT_PUBLIC_WF_HOSTED==='1') return
     try {
       const saved=sessionStorage.getItem('wf-tab')
       const tab=saved && /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(saved) ? saved : crypto.randomUUID()

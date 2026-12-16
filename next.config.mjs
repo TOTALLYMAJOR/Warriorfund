@@ -1,7 +1,10 @@
-if (!['mock','disabled'].includes(process.env.CHECKOUT_MODE ?? 'mock') || process.env.VERCEL) {
+const hosted = process.env.WF_HOSTED === '1'
+if ((process.env.VERCEL && !hosted) || (hosted && process.env.CHECKOUT_MODE !== 'disabled') ||
+    !['mock','disabled'].includes(process.env.CHECKOUT_MODE ?? 'mock')) {
   throw new Error('Local preview only. Use mock or disabled checkout.')
 }
 export default {
+  env:{NEXT_PUBLIC_WF_HOSTED:hosted?'1':'0'},
   devIndicators: false, poweredByHeader:false,
   experimental:{cpus: 3},
   async headers(){

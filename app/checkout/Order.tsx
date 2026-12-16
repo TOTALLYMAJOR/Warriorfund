@@ -16,6 +16,18 @@ const statuses = {
 
 export default function Order({kind}:{kind:'desktop'|'support'}) {
   const support = kind==='support'
+  if(process.env.NEXT_PUBLIC_WF_HOSTED==='1') return <div className="wrap section supporting stack">
+    <p className="eyebrow">Private preview</p>
+    <h1>{support?'Support development':'Desktop checkout'}</h1>
+    <p>Payments and test orders are turned off for this review. All tools and examples are free to try.</p>
+    <div className="actions"><Link href="/tools" className="btn">Explore free tools</Link>
+      <Link href="/software">See software examples</Link></div>
+  </div>
+  return <LocalOrder kind={kind}/>
+}
+
+function LocalOrder({kind}:{kind:'desktop'|'support'}) {
+  const support=kind==='support'
   const [selection,select] = useState('')
   const [custom,edit] = useState('')
   const [error,setError] = useState('')

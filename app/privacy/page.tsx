@@ -21,10 +21,15 @@ export default function Privacy() {
       </section>
       <section className="panel stack">
         <h2>On the preview server</h2>
+        {process.env.NEXT_PUBLIC_WF_HOSTED==='1' ? <>
+          <p>App usage counters and checkout are off. The hosting service may keep technical request logs.</p>
+          <p>Use fictional details. Keep medical records and personal identifiers out of your feedback.</p>
+        </> : <>
         <h3>Anonymous counts</h3>
         <p>A random tab identifier helps estimate sessions and page views. These counts don’t identify individual people. The counter excludes your searches and answers.</p>
         <h3>Test checkout</h3>
         <p>Simulated orders send an order identifier, order type and test actions to the preview server. Voluntary support also sends the chosen amount. Order records are separate from tool inputs. No card details are collected.</p>
+        </>}
       </section>
     </div>
     <Storage />
