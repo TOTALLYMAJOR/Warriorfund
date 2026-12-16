@@ -1,5 +1,11 @@
 # Private web preview
 
+## Nine-tool continuity · December 16, 2026
+
+The owner extended WEB-05/06 across the app. Reuse the directory miniature, its background tint, navy Manrope headings and teal Instrument Serif emphasis in each tool. Supporting pages use the same typography and control feedback. Preserve a readable title and direct link even if images or browser view transitions are unavailable.
+
+When inputs change, show the new value immediately. Give checklist counts and remaining steps, relative funding gaps, statement categories and personal dates distinct cues. Gaps share a scale based on the larger gap. Hide both bars for uncertain assistance. Empty dates and invalid amounts remove previous results. Topic changes clear checklist progress. Reset returns to the existing sample. Narrow stacked layouts link between input and result with keyboard focus. Reduced motion skips transitions. Print omits art and navigation.
+
 ## Owner choices
 
 The web app comes first. WEB-01 selects a task-first guide with warm white surfaces, deep navy text, teal actions, illustrated shortcuts, prominent search and plain-language questions. A tool opens directly with results beside its inputs, then below on narrow screens. The private score is independent of human acceptance. WEB-02 selects Next.js, React, TypeScript and Tailwind CSS as a standalone app for warriorfund.mbmapps.com. Local Git and parallel Codex agents own development. No DNS changes or publication.

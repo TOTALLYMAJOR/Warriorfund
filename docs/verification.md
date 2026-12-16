@@ -1,5 +1,22 @@
 # Private preview verification
 
+## QA and SCORE · December 16, 2026 · all nine tools
+
+Local production build based on ec84529. First iteration exposed mobile jump links on wide panels and prematurely stacked quote fields. After adjusting the container rules, tests/site.browser.mjs verifies links only on stacked layouts and aligned quotes at 360 px. The tools suite checks all nine illustrations, both keyboard jumps, reduced motion, resets, invalid values and loss of confirmation.
+
+PASS for npm run build, npm run check, npm test, npm run test:browser, npm run test:reveal and node tests/boundary.mjs. Chrome observed 200–320 ms animation durations across edits to nine tools, with zero remaining after completion. These durations do not measure device frame rate. Local output/playwright evidence includes nine.png, supportReview.png, states.png, narrowCompare.png, narrowHousing.png, polishedCompare.png and checklist.gif.
+
+| Private rubric | Points | Basis |
+|---|---:|---|
+| User outcomes | 30/30 | Nine tools, tour journeys, referrals, downloads and simulated checkout recovery |
+| Accuracy | 25/25 | Existing dated source review and policy holds, repeated arithmetic, date, uncertainty and mock-order checks. No new policy audit |
+| Privacy | 20/20 | Canary, URL and storage checks, request restrictions, owner access and live refusal |
+| Accessibility | 11.25/15 | Keyboard, axe on 20 routes, four widths, reduced motion and six zoom paths. Screen-reader walkthrough outstanding |
+| Visual quality | 10/10 | Agent inspection of wide and narrow layouts, illustration continuity, unknown, invalid and completed states |
+| Total | 96.25/100 | 9.625/10 private engineering assessment |
+
+No physical device, owner or user acceptance, deployment or permission for live transactions inferred. Verify generation 2026-12-16T07:50:37Z showed stale metadata after repair. GRAPH_COVERAGE_BLOCKED for structural completeness. DIRECT_SOURCE_VERIFIED for the scoped UI and tests.
+
 
 ## FIND and HOME · WEB-05 and WEB-06 · December 16, 2026
 

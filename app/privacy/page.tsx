@@ -5,9 +5,9 @@ import styles from '../software/tour.module.css'
 export const metadata = { title: 'Privacy and storage choices' }
 
 export default function Privacy() {
-  return <div className={'wrap section stack ' + styles.tour}>
+  return <div className={'wrap section stack supporting privacyGuide ' + styles.tour}>
     <p className="eyebrow">Privacy &amp; storage</p>
-    <h1>Where will my records live?</h1>
+    <h1>Where will my records <em>live?</em></h1>
     <p>Use fictional examples here. No account, medical files or personal identifiers are needed.</p>
     <div className={styles.grid}>
       <section className="panel stack">

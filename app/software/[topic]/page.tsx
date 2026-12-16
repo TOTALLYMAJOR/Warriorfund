@@ -18,11 +18,12 @@ export async function generateMetadata({ params }: Props) {
 export default async function Example({ params }: Props) {
   const key = topicKey((await params).topic)
   const topic = topics[key]
-  return <div className={'wrap section ' + styles.tour}>
+  const accent = topic.title.lastIndexOf(' ') + 1
+  return <div className={'wrap section supporting sampleTour ' + styles.tour}>
     <div className={'stack ' + styles.noPrint}>
       <Link href="/software">← All software examples</Link>
       <p className="eyebrow">{topic.label} · Fictional example</p>
-      <h1>{topic.title}</h1>
+      <h1>{topic.title.slice(0, accent)}<em>{topic.title.slice(accent)}</em></h1>
       <p>{topic.description} Changes stay in this preview. <Link href="/privacy">How storage works</Link></p>
     </div>
     <Demo key={key} topic={key} />

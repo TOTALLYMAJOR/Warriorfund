@@ -62,9 +62,9 @@ export default function Order({kind}:{kind:'desktop'|'support'}) {
     } finally { wait(false) }
   }
 
-  return <div className="wrap section">
+  return <div className="wrap section supporting orderGuide">
     <p className="eyebrow">Private preview · Simulation only</p>
-    <h1>{support?'Support development':'Desktop checkout'}</h1>
+    <h1>{support?'Support ':'Desktop '}<em>{support?'development':'checkout'}</em></h1>
     <p className="muted mb-8">Try a fictional order. No card, charge, receipt or license is involved.</p>
     <div className="split">
       <section className="panel stack">

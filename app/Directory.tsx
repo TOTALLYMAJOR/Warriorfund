@@ -2,6 +2,7 @@
 import {useState,useRef} from 'react'
 import {ArrowRight, Search, X, CheckCircle2, LockKeyhole, BookOpen} from 'lucide-react'
 import Explorer from './Explorer'
+import Miniature from './Miniature'
 const entries=[
  ['housing','Home adaptations','Explore grants for changes to your home.','Housing','house ramps wheelchair accessible living sah sha tra residence'],
  ['auto','Accessible vehicles','Check what to confirm before buying or adapting a vehicle.','Vehicles','car auto van equipment timing allowance truck driving'],
@@ -39,7 +40,7 @@ export default function Directory({home=false}:{home?:boolean}){
  <div className={popular?'cards featured':'cards'}>{items.map(row=>{
  const i=entries.indexOf(row)
  return <a key={row[0]} href={'/tools/'+row[0]} className={'tile tone'+i%4}>
- <span aria-hidden="true" className="miniature" style={{backgroundPosition:(i%3)*50+'% '+Math.floor(i/3)*50+'%'}}/>
+ <Miniature index={i}/>
  <div><h3>{row[1]}</h3><p>{row[2]}</p></div><ArrowRight aria-hidden="true" className="go"/></a>
  })}</div>
  <aside className="strip"><BookOpen size={32}/><div><h2>Helping someone else?</h2><p>Prepare a clean, printable guide for a veteran or family member.</p></div><a className="btn secondary" href="/resources">Explore resources <ArrowRight/></a></aside>

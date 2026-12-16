@@ -56,6 +56,14 @@ try{
      await p.setViewportSize({width,height:width===1440?960:820})
      const wide=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
      if(wide>1)problems.push([route,width,wide])
+     if(route.startsWith('/tools/')){
+       const stacked=await p.locator('.planning .split').evaluate(el=>el.children[1].getBoundingClientRect().top>=el.children[0].getBoundingClientRect().bottom)
+       assert.equal(await p.locator('.inputs .jump').isVisible(),stacked,route+' jump visibility at '+width)
+       if(route==='/tools/purchase'&&width===360){
+         const fields=await p.locator('.amountFields input').evaluateAll(list=>list.map(el=>el.getBoundingClientRect().top))
+         assert.equal(fields[0],fields[1])
+       }
+     }
      if(width!==320)await p.screenshot({path:path+'/'+slug+width+'.png',fullPage:true})
    }
    await p.addScriptTag({content: (await import('node:fs')).readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'),'utf8')})

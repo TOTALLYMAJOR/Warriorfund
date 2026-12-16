@@ -17,9 +17,9 @@ export default function Resources() {
   const disclaimer = 'Independent educational resource. No VA affiliation, endorsement or eligibility decision.'
   const path = 'Proposed path /tools/' + slug + ' • Private preview only'
   const draft = ['Referral draft',options[slug],title,intro,path,disclaimer,'VA reference reviewed December 16, 2026',source,url]
-  return <div className="wrap section">
+  return <div className="wrap section supporting referralGuide">
     <p className="eyebrow">Advocate resources</p>
-    <h1>Prepare a referral</h1>
+    <h1>Prepare a <em>referral</em></h1>
     <p className="muted mt-3">Create a one-page draft without personal details, tracking codes or purchase offers.</p>
     <div className="split mt-8 items-start">
       <section className="panel stack print:hidden" aria-label="Referral options">

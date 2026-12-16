@@ -1,7 +1,8 @@
 'use client'
 
 import {useEffect, useState} from 'react'
-import {Download, Printer, RotateCcw, ArrowLeft, ExternalLink} from 'lucide-react'
+import {Download, Printer, RotateCcw, ArrowLeft, ArrowDown, ArrowUp, ExternalLink, Check, CalendarDays, CircleDashed, Coins, ClipboardList, Wrench} from 'lucide-react'
+import Miniature from '../../Miniature'
 import {guides, topics, type Slug} from '../../../lib/benefitsData'
 import {compare, money, validDate} from '../../../lib/benefits.mjs'
 import {download} from '../../../lib/benefitsDownload'
@@ -16,6 +17,12 @@ const usd = (cents: number) => (cents / 100).toLocaleString('en-US', {
 const reviewTopics = ['care','housing','auto','insurance','adaptive-sports','family'] as const
 const reviewed = 'Guidance reviewed December 16, 2026. No benefit rates applied.'
 const statementLabels = ['Recorded savings','Estimated equipment cost']
+const art = {
+  housing:[0,'home adaptation'],auto:[1,'vehicle assistance'],insurance:[2,'life insurance'],
+  'adaptive-sports':[3,'adaptive sports'],purchase:[4,'accessible vehicle'],care:[5,'VA health care'],
+  family:[6,'caregiver support'],statement:[7,'count on'],review:[8,'follow up']
+} as const
+const statementIcons=[Coins,ClipboardList,CircleDashed,Wrench]
 
 export default function Tool({slug}: {slug: Slug}) {
   const returning = slug === 'purchase' ? supportReturn : undefined
@@ -38,6 +45,8 @@ export default function Tool({slug}: {slug: Slug}) {
   const [checked,setChecked] = useState<number[]>([])
   const [day,setDay] = useState('2027-01-15')
   const [title,intro] = topics[slug]
+  const [index,accent]=art[slug]
+  const [before,after]=title.split(accent)
   const [, ,source, url] = topics[slug === 'review' ? reviewTopics[choice] : slug]
   const [a,b,c,d] = inputs
   const purchase = slug === 'purchase'
@@ -105,13 +114,19 @@ export default function Tool({slug}: {slug: Slug}) {
     setDay('2027-01-15')
   }
 
-  return <div className="wrap section planning">
-    <a className="inline-flex items-center gap-2 print:hidden" href="/tools"><ArrowLeft size={17} aria-hidden/>All tools</a>
-    <h1 className="mt-5 max-w-4xl">{title}</h1>
-    <p className="muted mt-3 max-w-3xl">{intro} Free, no account required.</p>
+  return <div className={'wrap section planning tone'+index%4}>
+    <header className="toolIntro">
+      <a className="inline-flex items-center gap-2 print:hidden" href="/tools"><ArrowLeft size={17} aria-hidden/>All tools</a>
+      <div className="toolArt"><Miniature index={index}/></div>
+      <h1>{before}{after!==undefined&&<><em>{accent}</em>{after}</>}</h1>
+      <p>{intro}</p>
+    </header>
     <div className="split mt-8 items-start">
-      <section className="panel stack" aria-label="Planning inputs">
-        <p className="eyebrow">{guide ? 'Preparation checklist' : 'Editable example'}</p>
+      <section className="panel stack inputs" id="inputs" tabIndex={-1} aria-label="Planning inputs">
+        <div className="stage"><p className="eyebrow">{guide ? 'Preparation checklist' : 'Editable example'}</p>
+          {guide&&<span className="tally">{checked.length} of {guide.checks.length} checked</span>}
+        </div>
+        {guide&&<div className="track" aria-hidden="true">{guide.checks.map((_,i)=><span key={i} className={i<checked.length?'filled':''}/>)}</div>}
         {(purchase || statement) && <>
           <h2>{purchase ? 'Compare quotes' : 'Sample vehicle plan'}</h2>
           <p className="muted" id="amount-help">Enter US dollars up to $1,000,000 without commas. Use 0 for a known zero{purchase ? ' in cash or assistance' : ''}.</p>
@@ -155,22 +170,31 @@ export default function Tool({slug}: {slug: Slug}) {
           <input type="date" id="review-date" min="0001-01-01" max="9999-12-31" autoComplete="off" value={day} onChange={e=>setDay(e.target.value)} aria-invalid={!dateValid}/>
         </>}
         <div className="actions print:hidden">
+          <a href="#result" className="btn jump">View result <ArrowDown size={17} aria-hidden/></a>
           <button type="button" className="btn secondary" onClick={reset}><RotateCcw size={17} aria-hidden/>{guide ? 'Reset checklist' : 'Reset example'}</button>
         </div>
         <p className="muted text-sm">Changes stay in this tab. Reload to clear them. <a href="/privacy">How privacy works</a></p>
       </section>
-      <section className="panel stack" aria-label="Planning result">
-        <p className="eyebrow">Free result</p>
+      <section className="panel stack outcome" id="result" tabIndex={-1} aria-label="Planning result">
+        <div className="stage"><p className="eyebrow">Free result</p>
+          <a href="#inputs" className="jump">Edit <ArrowUp size={16} aria-hidden/></a>
+        </div>
         <h2>{headline}</h2>
         <div aria-live="polite" aria-atomic="true" className="stack">
           {invalid ? <p className="notice">{review ? 'Select a complete, valid calendar date.' : 'Check the highlighted amounts to see your result.'}</p> : <>
-            {rows.length > 0 && <dl className="divide-y divide-slate-200">
-              {rows.map(([label,value])=><div key={label} className="flex items-baseline justify-between gap-2 flex-wrap py-3">
-                <dt>{label}</dt><dd className="font-bold text-xl tabular-nums text-teal-800">{value}</dd>
-              </div>)}
+            {rows.length > 0 && <dl className={review?'dateSheet':'figures'}>
+              {rows.map(([label,value],i)=>{
+                const Icon=review ? CalendarDays : statement ? statementIcons[i] : null
+                const gaps=purchase && comparison.gaps
+                return <div key={label}>
+                  <dt>{Icon&&<Icon size={19} aria-hidden/>}{label}</dt>
+                  <dd key={value}>{value}</dd>
+                  {gaps&&i>0&&<span className="gapBar" aria-hidden="true"><span style={{transform:'scaleX('+gaps[i-1]/Math.max(1,...gaps)+')'}}/></span>}
+                </div>
+              })}
             </dl>}
-            <p className="notice">{answer}</p>
-            {actions.length > 0 && <ul className="list-disc pl-5 space-y-2">{actions.map(item=><li key={item}>{item}</li>)}</ul>}
+            <p className={'notice'+(purchase&&!confirmed?' hold':'')} key={answer}>{answer}</p>
+            {actions.length > 0 && <ul className="nextSteps">{actions.map(item=><li key={item}>{missing.length?<CircleDashed aria-hidden size={18}/>:<Check aria-hidden size={18}/>}{item}</li>)}</ul>}
           </>}
         </div>
         <p>{limitation}</p>

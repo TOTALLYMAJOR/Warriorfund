@@ -5,10 +5,10 @@ import styles from './tour.module.css'
 export const metadata = { title: 'Desktop software preview' }
 
 export default function Software() {
-  return <div className={'wrap section ' + styles.tour}>
+  return <div className={'wrap section supporting softwareTour ' + styles.tour}>
     <div className="stack">
       <p className="eyebrow">Desktop software preview</p>
-      <h1>What do you need to keep track of?</h1>
+      <h1>What do you need to <em>keep track of?</em></h1>
       <p>Try a fictional household record. See how a document becomes a next step, a calendar entry or a report. Anyone can try the examples for free.</p>
     </div>
     <Examples />
