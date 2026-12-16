@@ -1,0 +1,13 @@
+node_modules/
+.env*
+!.env.example
+*.zip
+*.db*
+*.sqlite*
+*.log
+coverage/
+dist/
+.private/
+test-results/
+playwright-report/
+.DS_Store
