@@ -1,5 +1,9 @@
 # Private preview verification
 
+2026-12-16 [BOUNDARY] PASS — From ca410e5, password-free HTTPS served all nine tools and illustrated outcomes on the host’s private LAN address. The pinned certificate check rejected untrusted origins and hosts, owner pages and API writes. Checked with node --test tests/lan-preview.test.mjs, ./scripts/lan-preview.ps1 -Address <private IPv4> -Verify and node tests/outcomes.browser.mjs --lan.
+
+The temporary private firewall rule was verified against the listener executable, address, local /24 and port. This is a host-side check. A second phone and hosted deployment were outside this test.
+
 ## Illustrated outcomes and LAN preview · December 16, 2026 · local
 
 2026-12-16 [FIND] PASS — From base 2b67dcc, verified three new groups of illustrated actions, nine saved steps in one private plan and authenticated HTTPS access from the host. Checked with npm test, npm run check, npm run build, ./scripts/lan-preview.ps1 -Address <private IPv4> -Verify and node tests/outcomes.browser.mjs --lan.

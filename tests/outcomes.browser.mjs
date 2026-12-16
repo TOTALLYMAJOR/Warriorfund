@@ -9,7 +9,6 @@ const lan=process.argv.includes('--lan')
 const folder='output/playwright'
 const args=[]
 let root='http://127.0.0.1:3187'
-let httpCredentials
 if(lan){
   const access=readFileSync(new URL('../.private/lan-access.txt',import.meta.url),'utf8')
   const cert=new X509Certificate(access.slice(access.indexOf('-----BEGIN CERTIFICATE-----')))
@@ -20,12 +19,12 @@ if(lan){
   assert.equal(cert.checkIP(address),address)
   const pin=createHash('sha256').update(cert.publicKey.export({type:'spki',format:'der'})).digest('base64')
   args.push('--ignore-certificate-errors-spki-list='+pin)
-  httpCredentials={origin:root,username:'preview',password:access.match(/^Password: ([\w-]+)$/m)[1]}
+  assert.doesNotMatch(access,/^(Username|Password):/m)
 }
 await mkdir(folder,{recursive:true})
 const browser=await chromium.launch({channel:'chrome',args})
 try{
-  const page=await browser.newPage({httpCredentials,viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true})
+  const page=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',hasTouch:true})
   page.setDefaultTimeout(8500)
   const issues=[]
   const canary='exampleonlyzx'
@@ -34,7 +33,7 @@ try{
     if(!r.url().startsWith(root+'/')||r.url().includes(canary)||r.postData()?.includes(canary))issues.push('unexpected request')
   })
   page.on('response',r=>{
-    if(r.status()>=400&&r.status()!==401)
+    if(r.status()>=400)
       issues.push([r.status(),new URL(r.url()).pathname])
   })
   const button=name=>page.getByRole('button',{name,exact:true})
@@ -143,7 +142,7 @@ try{
       await page.locator('main h1').first().waitFor()
       assert.equal(await page.evaluate(()=>sessionStorage.getItem('wf-tab')),null)
     }
-    console.log('All nine tool pages loaded over authenticated HTTPS')
+    console.log('All nine tool pages loaded over password-free HTTPS')
   }
   assert.deepEqual(issues,[])
   console.log('Nine illustrated outcomes, touch, keyboard, priority, print, clear, official links and narrow layouts passed',lan?'HTTPS LAN':'loopback')

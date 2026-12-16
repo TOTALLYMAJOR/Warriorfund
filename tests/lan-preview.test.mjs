@@ -1,19 +1,15 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {createHash} from 'node:crypto'
 import {status} from '../scripts/lan-preview.mjs'
 
 const address='192.168.7.10'
-const authorization='Basic fixture'
-const expected=createHash('sha256').update(authorization).digest()
 const check=(url,headers={},method='GET',remoteAddress='192.168.7.5')=>status({
-  method,url,socket:{remoteAddress},headers:{host:address+':3197',authorization,...headers}
-},address,expected)
+  method,url,socket:{remoteAddress},headers:{host:address+':3197',...headers}
+},address)
 
-test('LAN preview permits only authenticated requests on the intended local subnet and origin',()=>{
+test('LAN pages need no login and require the intended local subnet and origin',()=>{
   assert.equal(check('/'),200)
-  assert.equal(check('/',{authorization:undefined}),401)
-  assert.equal(check('/',{authorization:'Basic wrong'}),401)
+  assert.equal(check('/',{authorization:'Basic stale'}),200)
   assert.equal(check('/',{host:'127.0.0.1'}),403)
   assert.equal(check('/',{origin:'http://'+address+':3197'}),403)
   assert.equal(check('/',{},'GET','192.168.70.5'),403)

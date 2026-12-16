@@ -10,6 +10,8 @@
 
 ## Current iteration · December 16, 2026
 
+- [BOUNDARY] Owner exception for the local network. Allow anonymous viewing on the Private /24 only. Retain HTTPS, read-only paths, noindex and the owner/API blocks. Hosted login remains required. Verify in a new browser context without credentials.
+
 - [FIND] Ten actions verified locally from base 2b67dcc for the federal web guide. See the [local evidence](docs/verification.md). Private phone access was tested from the host. Independent physical-device and user acceptance remain open. The integration lead owns correctness and privacy. Parallel contributors verify agency guidance, produce artwork, implement private network access and review rendered journeys. Keep RELEASE held.
 
 1. **Where can I sleep tonight?** Show a working crisis number before questions. Keep a path to emergency housing in the plan.

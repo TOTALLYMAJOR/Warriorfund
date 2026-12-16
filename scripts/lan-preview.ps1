@@ -14,7 +14,7 @@ if ($Verify) {
   return
 }
 
-# Establish the file permissions before writing any credentials.
+# Limit the certificate handoff to the Windows account starting the preview.
 $private = [IO.Directory]::CreateDirectory((Join-Path $PSScriptRoot '../.private'))
 if ($private.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Refusing redirected private folder.' }
 $acl = [Security.AccessControl.FileSecurity]::new()
