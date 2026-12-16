@@ -21,3 +21,30 @@ A privacy leak, incorrect benefit determination, real transaction, inaccessible 
 2026-12-16 · [RULES] Six topics linked to official guidance in sources.md. No policy rate approved. Private preview verification pending.
 
 2026-12-16 · [BASE] Node 22.23.5 passed both backlog checks for the initial 28 tasks and relative documentation links. These checks validate structure only.
+
+## 2026-12-16 · Private preview iteration 2 · b3785ca
+
+Local Windows build using Node 22.23.5, Next.js 16.5.2 with webpack and installed Chrome. The tested app tree is in b3785ca. The final package script joins the browser checks and the manifest pins the already installed Lucide version range. No human sign-off or hosted result is inferred. No private inputs were needed.
+
+- [HOME] [FIND] tests/site.browser.mjs exercises skip navigation, search and keyboard focus, category reset, van, rugby, no match, mobile Escape, direct links and noindex. Twenty page routes loaded. No horizontal overflow at 320, 360, 768 and 1440 CSS pixels. Replaced an unsupported popularity claim with Featured tools and increased contrast behind the heading.
+- [QUOTE] [EXIT] tests/benefits.test.mjs and tests/tools.browser.mjs cover the twelve money fixtures, zero and unknown, gaps, summary contents, print action, reload, reset and private request/storage marker. Chrome PDF output was generated in tests/site.browser.mjs. No physical printer test.
+- [HOUSE] [AUTO] [LIFE] [SPORT] [CARE] [FAMILY] reviewed six guided checklists against the source register. Changed paths, completed checks, exported summaries and reset in Chrome. Rates, eligibility, history reconciliation and official filing remain outside the tools. Source review dates are not effective dates for monetary rules.
+- [STATEMENT] [REVIEW] [REFER] tests/tools.browser.mjs verifies distinct amounts and services, leap day handling and three topic-only referral downloads. No live referral, ID or endorsement.
+- [PRIVACY] [TOUR] [CLAIM] [BILL] [ITEMS] [ASSIGN] tests/tour.browser.mjs verifies storage-loss examples, filtering and four downloads. A changed date across New Year leaves one reminder. Unmatched bills and possible credits are flagged. Proof status remains separate from $765 inventory cost. Assignment replaces the prior adult. First run lost hidden categories on cancellation. In-memory restoration passed the second run.
+- [ORDER] [SUPPORT] tests/commerce.test.mjs and tests/commerce.browser.mjs cover server price, amount bounds, no preselection, duplicate prevention, failure, retry, pending reconciliation, cancellations, completion and separate business support. First run reset an edited $44,321 quote. Client-side navigation and transient state now preserve it on cancel and restore $48,500 on refresh. No payments or receipts.
+- [OWNER] [BOUNDARY] tests/boundary.mjs verifies Basic access to HTML, bearer access to JSON, unauthorized denial, no-store, invalid origin and forwarded host rejection, live startup refusal, disabled orders, two unique events plus a duplicate yielding two views and one tab, and a rejected data marker absent from sampled server logs and SQLite. Metrics failure leaves free use available. Bind to loopback only. This is not a hosted security assessment.
+- [QA] npm run check and 23 automated tests passed. Chrome checked 20 internal routes, axe reported zero violations in the default desktop states and six mobile tour main regions. Keyboard controls, focus restoration, accessible result snapshots and reduced motion were exercised. tests/zoom.browser.mjs exercised 200% CSS zoom on six routes with metrics offline. No native browser zoom, physical device, other browser engine or live screen-reader walkthrough claimed. Screenshot inspection included desktop and mobile home and comparison, tablet home, mobile medical, referral and commerce flows, unknown, invalid, no-match and completion states. Local captures include output/playwright/home1440.png, home360.png, purchase1440.png, purchase360.png, overview.png, complete.png and purchase.pdf. Supplementary inspection captures are local only.
+- [SCORE] Evidence-based private self-assessment below. No critical failure observed in the tested flows. This estimates the scoped preview and excludes production readiness, visual acceptance, clinical advice, legal verification and conversion validation.
+
+| Area | Checks credited | Points | Basis |
+|---|---:|---:|---|
+| User outcomes | 4/4 | 30 | Nine interactive tools, seven scenario paths, exports, error recovery and mock orders |
+| Accuracy | 4/4 | 25 | Integer arithmetic, distinct uncertainty, guidance and holds, fictional and pending labels |
+| Privacy | 4/4 | 20 | Canary checks, authenticated dashboard and deduplication, host and mode controls, network inspection |
+| Accessibility | 3/4 | 11.25 | Keyboard, labels and result semantics, responsive and zoom checks. Screen-reader walkthrough open |
+| Visual quality | 4/4 | 10 | Agent review of both widths, hierarchy, illustration, controls and edge states |
+| Total | 19/20 | 96.25 | 9.625 out of 10 without rounding up |
+
+[RELEASE] Held by owner authority. No remote staging, DNS, real checkout, policy estimates or publication. Final brand, correction channel, current rules, commercial and charitable terms, desktop/mobile readiness and release decisions remain external. A screen-reader walkthrough and observed veteran, caregiver and advocate sessions are recommended before wider use.
+
+Graph note. The refreshed Verify index reported metadata_changed for the checked configuration paths. GRAPH_COVERAGE_BLOCKED for structural completeness. DIRECT_SOURCE_VERIFIED for the scoped authored files, Git revision and runnable behavior above.
