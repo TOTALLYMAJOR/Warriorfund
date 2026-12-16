@@ -1,5 +1,9 @@
 # Private preview verification
 
+## Federal adverse decisions and documentation · December 16, 2026 · local research
+
+2026-12-16 [RULES] PASS — All 14 federal checks passed for the audit, discovery and [review](benefits/federal/discovery/README.md) exports. Matched each of 284 partial fields and 24 cautions from 7a3819c exactly once. Verified 1,886 documented fields of 1,938, 52 partials, four retained cautions, 258 families and 377 routes. Confirmed the saved JSON matched a fresh build and tested duplicate, missing, unsafe and mismatched evidence, urgent fallback, review exceptions and historical grade separation. Checked with node --test tests/federal-audit.test.mjs tests/federal-discovery.test.mjs tests/federal-review.test.mjs and node scripts/federal-review.mjs. This checks the local data and safeguards. Agency determinations, continuing URL availability, user acceptance and deployment remain outside this evidence.
+
 ## Federal discovery records · December 16, 2026 · local research
 
 2026-12-16 [RULES] PASS — The export preserves 258 families and 377 distinct screening routes, handles unanswered questions, separates survivor pathways and redirects urgent or disputed cases to a safer first action. Checked with node --test tests/federal-audit.test.mjs tests/federal-discovery.test.mjs, a fresh comparison of the saved JSON with buildDiscovery() and a separate workbook read-back.

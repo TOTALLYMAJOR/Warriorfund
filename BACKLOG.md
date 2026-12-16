@@ -2,9 +2,11 @@
 
 ## Federal inventory review · December 16, 2026
 
+[RULES] Verified locally. Starting with denials, the [federal research follow-up](docs/benefits/federal/discovery/README.md) reconciled 284 partial fields and 24 cautions at 7a3819c. Four research assignments and independent counterchecks documented 232 additional fields, including 83 review routes. Keep 52 fields and four safeguards open in the [same evidence queue](docs/benefits/federal/discovery/README.md#remaining-evidence-queue). Recheck urgent exceptions and dated guidance first. Do not calculate eligibility, payments or deadlines. Release remains held.
+
 [RULES] Verified locally against BASE. The [federal audit](docs/benefits/federal/README.md) accounts for 370 original records, maps 258 federal benefit and service families and measures eight fields per family. The audit lead consolidated the records with independent military and civilian agency checks and a separate workbook review. Use the documented exceptions and review gaps to prioritize further research. Release remains held.
 
-[RULES] Verified locally. The [federal discovery guide](docs/benefits/federal/discovery/README.md) covers 258 families and 377 distinct routes. The audit lead integrated health, income, work and military research, with separate high-risk and workbook checks. All families have an uncertain-answer path. Keep 24 cautions and 284 partial fields open, starting with time-sensitive agency updates and decision-specific review evidence. No automated eligibility, payment or deadline calculation. Release remains held.
+[RULES] First enrichment at 7a3819c. All 258 families have an uncertain-answer path and preserve 377 routes. The 284 partial fields and 24 cautions from this version form the baseline for the follow-up above.
 
 ## Current iteration · December 16, 2026
 

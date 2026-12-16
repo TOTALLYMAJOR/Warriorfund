@@ -55,7 +55,7 @@ function count(strings){
   return Object.fromEntries([...marks,'-'].map(c=>[c,grades.split(c).length-1]))
 }
 
-function measure(rows){
+export function measure(rows){
   const before=count(rows.map(r=>r.baseline)), after=count(rows.map(r=>r.grades))
   const applicable=after.D+after.G+after.P
   const byField=Object.fromEntries(fields.map((field,i)=>[field,{
