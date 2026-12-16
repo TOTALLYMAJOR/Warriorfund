@@ -37,6 +37,18 @@ Purchase comparison is household arithmetic in integer cents. Subtract available
 
 Before enabling any policy calculation add a version, approving reviewer, jurisdiction, effective start and end or documented open end, source section, affected tool and limitations. Test immediately before, on and after boundaries, unknowns and expired rules. On unresolved conflicts disable affected output and leave source and next steps available.
 
+## Discovery guidance · 2026-12-16
+
+The [six research chapters](benefits/README.md) supply stable row IDs, titles and official destinations or provider references. Run `node scripts/benefit-index.mjs` after reviewing chapter edits. The [generated lookup](../lib/benefitIndex.json) is checked against those rows in the unit suite. Reference matches may include closed or historical programs. Inclusion does not establish current availability.
+
+The [guided choices](../lib/needGuides.mjs) and [search routes](../lib/discovery.mjs) use separate, hand-reviewed summaries and next steps. Follow each source ID back to the chapter for the underlying criteria and exceptions. Recheck the destination and wording when the contact, legal authority, provider eligibility or filing procedure changes. Update the displayed review date only after review. A matching link in a test does not establish current policy.
+
+- FAMILY covers respite, general training, comprehensive assistance and distinct family and caregiver health coverage routes. Use M57, M65, M66, M68 and M69.
+- HOUSE covers urgent help, eviction prevention, medically necessary changes, portable equipment and long-term or temporary grants. Use H01, H11, H46, H47, H41 and H43.
+- FIND covers loss and survivor needs through B01, B07–B10 (shared [VA burial expenses guide](https://www.va.gov/burials-memorials/veterans-burial-allowance/)), P12, P02, I19 and P26. Separate arranging a burial, filing a claim and taking over a pending matter.
+- Immediate help takes priority over a filter. M08 and M15 cover emergency and crisis resources. H01 covers an [eviction notice or loss of housing](https://www.va.gov/resources/homeless-help/). An unknown request offers [VA contacts](https://www.va.gov/contact-us/) without transmitting the search.
+- REVIEW covers a representative, contested or Board decisions, clinical and caregiver reviews, overpayments and VA copays. Use R01, R08, R09, R11, R12, R13 and R14. The actual notice and issuer govern. No automated filing deadline, new rate, award or eligibility decision is authorized.
+
 ## Review notes · 2026-12-16
 
 - HOUSE. The [House Code compilation, 38 USC 2102A(e)](https://uscode.house.gov/us/usc/t38/partII-chapter21.html) showed December 11, 2026 at review. [H.R. 1520 enrolled text, section 307](https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/xhtml/BILLS-119hr1520enr.html) replaces that date with September 30, 2027. [Signing notice](https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-1520-signed-into-law/) dated December 12. Do not assume individual entitlement, treatment during transition, number of uses or remaining dollars from this extension. Test outdated-source suppression and unresolved history.

@@ -1,5 +1,17 @@
 # Web application acceptance backlog
 
+## Current iteration · December 16, 2026
+
+Goal — reach an appropriate official next step from a visitor’s words or a short guided choice. The [local workflow](docs/agile.md) uses one primary backlog ID per checkpoint. FIND owns this iteration. Content, governance and independent browser review supported the implementation.
+
+- [RULES] Verified locally. Enforce a traceable subject, eligible task, verified dependencies, new evidence, clean staging, tests and type checks. Keep RELEASE held.
+- [FIND] [FAMILY] [HOUSE] [REVIEW] Verified locally against the [49 discovery probes](docs/benefits/observations.md). Require an appropriate first destination on each page and separate DIC and TRA from substring collisions. Recover from a wrong filter or unfamiliar phrase. Reach respite, adaptations, housing risk, survivor options or notice-specific help without entering personal records.
+- [QA] Verified locally on simulated phone sizes and keyboard paths. Check guidance against its source and next step. Keep typed searches out of URLs, storage and requests. Never use a reminder as an official deadline. See the [iteration evidence](docs/verification.md).
+
+Next review — use the [fictional tasks](docs/benefits/audit.md) to measure unaided completion and misunderstandings. Ask an accredited reviewer to inspect the source wording. Human acceptance, a refreshed visual score and release remain open.
+
+## Baseline
+
 Read in dependency order. IDs in the source column refer to [the source register](docs/sources.md). Status values are ready, pending, verified and held. Pending requires all dependencies to be verified. Held items need explicit approval. Verified requires dated evidence in [verification](docs/verification.md). Desktop development is excluded.
 
 | ID | Source | Needs | State | Outcome | Acceptance criteria |

@@ -3,6 +3,7 @@
 import {useEffect, useState} from 'react'
 import {Download, Printer, RotateCcw, ArrowLeft, ArrowDown, ArrowUp, ExternalLink, Check, CalendarDays, CircleDashed, Coins, ClipboardList, Wrench} from 'lucide-react'
 import Miniature from '../../Miniature'
+import {ToolGuide} from '../../NeedGuide'
 import useLocalDay from '../../useLocalDay'
 import {guides, topics, type Slug} from '../../../lib/benefitsData'
 import {compare, money, validDate} from '../../../lib/benefits.mjs'
@@ -127,6 +128,7 @@ export default function Tool({slug}: {slug: Slug}) {
       <h1>{before}{after!==undefined&&<><em className={statement?'whitespace-nowrap':undefined}>{accent}</em>{after}</>}</h1>
       <p>{intro} Free, no account required.</p>
     </header>
+    <ToolGuide slug={slug}/>
     <div className="split mt-8 items-start">
       <section className="panel stack inputs" id="inputs" tabIndex={-1} aria-label="Planning inputs">
         <div className="stage"><p className="eyebrow">{guide ? 'Preparation checklist' : 'Editable example'}</p>

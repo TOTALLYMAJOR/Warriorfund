@@ -1,5 +1,29 @@
 # Private preview verification
 
+## Needs-first discovery · December 16, 2026 · local engineering review
+
+Based on main at 2907788 in the inner Warriorfund repository. The FIND implementer owned search, integration and review. Parallel contributors prepared the guided content, the Git gate and an independent phone-width challenge. The initial local DIC check failed to find a survivor answer. Before this iteration, the [search audit](benefits/observations.md) found 30 misses in 40 challenge phrases and two harmful substring matches.
+
+2026-12-16 [FIND] PASS — All 49 benchmark phrases reached the expected first answer or tool from both the home page and the directory. Checked with the shared audit fixture, independent expected IDs and Chrome against the local optimized server at 127.0.0.1:3187.
+
+2026-12-16 [FAMILY] PASS — A break from care, training, caregiver payments and both kinds of health coverage reached distinct guidance. Checked with all five caregiver choices, source assertions and a keyboard path to respite.
+
+2026-12-16 [HOUSE] PASS — Rent help, urgent housing, portable equipment, permanent work and disability grants each had their own action. Checked with all six housing choices and a phone-width eviction notice search.
+
+2026-12-16 [REVIEW] PASS — Seven kinds of letter or bill led to distinct next steps without calculating a filing date. Checked with the notice guide, treatment and copay queries, embedded return to the reminder tool and the personal date regression suite.
+
+2026-12-16 [RULES] PASS — The index matched all 370 research rows and the 24 choices referenced their expected source IDs. Checked with the chapter projection and contact mapping tests. The 45 short answers include 21 additional search routes. Other matching titles provide reference links only.
+
+2026-12-16 [QA] PASS — The guided paths and reset worked in local Chrome with synthetic inputs. Checked with all 24 branches, embedded links on family, housing and review, print media, keyboard, reduced motion, accessibility scans on selected states, filter recovery and the search canary.
+
+**Review findings.** Independent testing found that bereavement masked a rent request, “bill from VA” missed the copay route and a treatment denial suggested a general appeal. Failure reproduction also separated an eviction notice from a benefits decision and funeral costs from cemetery scheduling. Added browser and unit regressions. The new cost choice uses the shared VA guidance in B07–B10. Emergency and crisis contacts take precedence over filters.
+
+**Reproduction.** Build and start locally as in the [README](../README.md). Run `npm test`, `npm run check`, `npm run test:browser` and `npm run test:reveal`, then `node tests/boundary.mjs` with navigation idle. The separate 320 px touch run exercised 98 searches, 24 guided choices, three embedded shortcuts and four telephone targets without calling. At 360 px the standard discovery suite compared link destinations to the source index. The synthetic search marker did not appear in the inspected requests, URL or web storage. Captures in the ignored output/playwright directory include new-start, new-choose, new-answer, new-eviction, new-burial and new-recover.
+
+**Governance.** Installed the local commit-msg hook. It rejected a missing task prefix in this checkout. The disposable Git integration tests exercised missing evidence, unstaged or untracked files, disabled test commands and installer conflict handling. See [local workflow](agile.md) for the enforcement boundary. Browser checks are separate. The [source register](sources.md) identifies the policy limits.
+
+**Evidence limits.** GRAPH_COVERAGE_BLOCKED for structural claims. After the bounded refresh, the selected main graph still showed nine changed and thirteen untracked paths in the final scope check. Revision equivalence was unavailable. DIRECT_SOURCE_VERIFIED for the scoped changes. Synthetic browser checks establish routing and the rendered controls only. They cannot establish benefit eligibility, comprehension, real phone performance or continued availability of an external page. No private preview change, remote push, new visual score, owner sign-off or participant acceptance. Next review uses the [six fictional tasks](benefits/audit.md) and records wrong turns and harmful misunderstandings separately.
+
 ## Benefit discovery walkthrough · December 16, 2026
 
 [RULES] [FIND] [QA] Research and diagnostic work only. The [inventory](benefits/README.md) maps the nine web tools to federal and selected supplemental pathways. The [flow audit](benefits/audit.md) records proposed improvements and human acceptance tasks. The [preview observations](benefits/observations.md) include synthetic search results and recovery checks against the hosted alias, compared with local main at 021cfbf. Nine familiar tool searches returned results. Thirty of forty challenge terms had no match. The DIC query led only to Health care. Existing task statuses remain historical. This did not change the app, approve a policy or establish user acceptance.

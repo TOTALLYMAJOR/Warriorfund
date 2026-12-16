@@ -2,12 +2,14 @@
   "name": "warriorfund",
   "private": true,
   "scripts": {
+    "agile:install": "node scripts/governance.mjs install",
+    "agile:check": "node scripts/governance.mjs check",
     "dev": "next dev --webpack -H 127.0.0.1",
     "build": "next build --webpack",
     "start": "next start -H 127.0.0.1",
     "test": "node --test tests/*.test.mjs",
     "check": "tsc --noEmit",
-    "test:browser": "node tests/site.browser.mjs && node tests/tools.browser.mjs && node tests/tour.browser.mjs && node tests/commerce.browser.mjs && node tests/zoom.browser.mjs",
+    "test:browser": "node tests/site.browser.mjs && node tests/discovery.browser.mjs && node tests/tools.browser.mjs && node tests/tour.browser.mjs && node tests/commerce.browser.mjs && node tests/zoom.browser.mjs",
     "test:reveal": "node tests/reveal.browser.mjs"
   },
   "dependencies": {

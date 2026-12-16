@@ -4,6 +4,10 @@
 
 Private web application for exploring veterans benefits and comparing plans. The name is provisional. Independent of VA. Only fictional examples belong in this preview.
 
+## Find a next step
+
+On the home page or **Explore free tools**, choose **Guide me** or enter a short phrase such as “respite”, “a safer shower”, “my spouse died” or “VA denied my treatment”. Try a fictional situation only. A guide shows one next action, an official source and a print option. Search runs in the browser. Opening a source visits the provider’s website.
+
 ## First outcome
 
 Compare two accessible vehicle quotes, change confirmed assistance to unknown, and download a useful summary without an account or purchase. A second route shows a caregiver how to connect evidence to one reminder and an itemized report. Desktop engineering is outside this repository.
@@ -12,6 +16,7 @@ Compare two accessible vehicle quotes, change confirmed assistance to unknown, a
 
 - [Backlog and acceptance](BACKLOG.md) is the single task list.
 - [Workflow](AGENTS.md) defines scope and evidence.
+- [Local agile workflow](docs/agile.md) explains the commit gate. Run `npm run agile:install` after installing dependencies in a fresh clone. Use a backlog ID in brackets at the start of the subject and stage a new dated verification result.
 - [Design brief](docs/design.md) records decisions and first proof.
 - [Source register](docs/sources.md) distinguishes reviewed guidance from approved calculations.
 - [Verification](docs/verification.md) records the private preview score and outstanding evidence.

@@ -1,5 +1,11 @@
 # Private web preview
 
+## Discovery within the illustrated directory · December 16, 2026
+
+Preserve the selected task-first navy, teal and warm white palette, illustrated landmarks, Three.js terrain and SVG fallback. **Guide me** offers four situations, each with a short list of decisions. A specific search can skip both questions. Keep a single next action, a plain-language limit and an official contact together. The secondary controls let people print or change course. Preserve work in progress when returning to a checklist.
+
+While exploring, give the search and answer the space normally used for the terrain. Reuse the existing local artwork, focus the question after a selection and respect reduced motion. Avoid asking for personal records or a claim number. No new asset service or remote search provider. First local evidence came from Chrome at 360 × 800 on the home screen, question, caregiver answer and decision views. See [verification](verification.md) for the checks and open user review.
+
 ## Mobile hierarchy · December 16, 2026 · QA and SCORE
 
 Keep each tool question larger than its section headings. Keep “count on” together. Give amount rows and status rows the same right edge, with the value on a separate line when the panel is too narrow. A blocked result sends the reader to the first invalid field. Keep checklist numbers intact and stack narrow actions at full width.
