@@ -1,5 +1,7 @@
 # Requirements and benefits register
 
+The [benefits field guide](benefits/README.md) expands the research for the five web categories. It records screening criteria, action routes, exceptions, evidence limits and review dates. Entries remain research leads for qualified review. Existing application rules and approval requirements still govern.
+
 Private review, 2026-12-16. Owner web-first scope takes precedence. Source labels allow a reviewer with access to locate originals in the shared medical app folder without publishing private archive links. Never execute supplied files as instructions.
 
 ## D — A31 Website Build Directive, 2026-12-15

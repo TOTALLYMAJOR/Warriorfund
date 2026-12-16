@@ -1,5 +1,7 @@
 # Warriorfund
 
+[Benefits field guide](docs/benefits/README.md) · [Web flow audit](docs/benefits/audit.md) · [Search and browser observations](docs/benefits/observations.md)
+
 Private web application for exploring veterans benefits and comparing plans. The name is provisional. Independent of VA. Only fictional examples belong in this preview.
 
 ## First outcome

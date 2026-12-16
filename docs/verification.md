@@ -1,5 +1,9 @@
 # Private preview verification
 
+## Benefit discovery walkthrough · December 16, 2026
+
+[RULES] [FIND] [QA] Research and diagnostic work only. The [inventory](benefits/README.md) maps the nine web tools to federal and selected supplemental pathways. The [flow audit](benefits/audit.md) records proposed improvements and human acceptance tasks. The [preview observations](benefits/observations.md) include synthetic search results and recovery checks against the hosted alias, compared with local main at 021cfbf. Nine familiar tool searches returned results. Thirty of forty challenge terms had no match. The DIC query led only to Health care. Existing task statuses remain historical. This did not change the app, approve a policy or establish user acceptance.
+
 ## Invited phone review · December 16, 2026
 
 [Hosted guide](https://warriorfund.mbmapps.com/) · [Vercel deployment](https://vercel.com/mbmapps/warriorfund-private-preview/33gSqqD224KXDSAUzmPAhUmxc44E) · application revision 6b63f74. Uploaded the filtered archive described in the README. Existing DNS already pointed to Vercel. Only this hostname was added to the isolated project. No Git push, public release or tester invitations.
