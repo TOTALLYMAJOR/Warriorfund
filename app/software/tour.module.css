@@ -1,0 +1,36 @@
+.tour {
+  --ink: #12314a;
+  --accent: #06645e;
+  --rule: #d4e1df;
+  color: var(--ink);
+}
+.tour :is(h1,h2,h3) { text-wrap: balance; }
+.tour :is(h2,h3) { line-height: 1.22; }
+.tour h2 { font-size: clamp(1.4rem,3vw,1.85rem); }
+.tour h3 { font-size: 1.15rem; font-weight: 700; }
+.tour p { max-width: 67ch; }
+.tour :is(label,legend,summary) { font-weight: 600; }
+.tour label:not(.check) { display: grid; gap: .35rem; }
+.tour summary { cursor: pointer; color: var(--accent); padding-block: .65rem; }
+.tour :is(input:not([type="checkbox"]),select) { width: 100%; min-width: 0; padding: .7rem; border: 1px solid #718790; border-radius: .55rem; background: white; }
+.tour :global(.panel) { min-width: 0; }
+.tour label.check { display: flex; min-height: 44px; gap: .7rem; align-items: center; cursor: pointer; }
+.check input[type="checkbox"] { width: 1.35rem; height: 1.35rem; min-height: 0; margin: 0; flex: none; accent-color: var(--accent); }
+.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem 1rem; border-bottom: 1px solid var(--rule); padding-block: .75rem; }
+.row strong { font-variant-numeric: tabular-nums; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,25rem),1fr)); gap: 1.2rem; align-items: start; margin-block: 1.5rem; }
+.grid > * { min-width: 0; }
+.tour .card { display: grid; gap: .6rem; color: var(--ink); height: 100%; text-decoration: none; border: 1px solid var(--rule); }
+.card:hover { border-color: var(--accent); box-shadow: 0 4px 14px #1335440c; }
+.tour .card svg { color: var(--accent); }
+.card .row { padding: 0; border-bottom: 0; }
+.card h2 { font-size: 1.3rem; }
+.step { color: var(--accent); font-weight: 700; }
+.tour .report { border-top: 4px solid var(--accent); overflow-wrap: anywhere; }
+.total { color: var(--accent); font-size: clamp(1.65rem,4vw,2.2rem); font-weight: 700; line-height: 1.2; }
+.tour button.text { color: var(--accent); min-height: 44px; text-decoration: underline; background: none; font-weight: 600; text-underline-offset: .25rem; }
+@media print {
+  .tour :is(.noPrint,button,nav) { display: none !important; }
+  .tour .grid { display: block; }
+  .tour .report { box-shadow: none; border: 0; }
+}

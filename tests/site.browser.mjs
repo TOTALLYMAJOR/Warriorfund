@@ -1,0 +1,78 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import {createRequire} from 'node:module'
+import {mkdir} from 'node:fs/promises'
+const base='http://127.0.0.1:3187'
+const browser=await chromium.launch({channel:'chrome'})
+const path='output/playwright'
+await mkdir(path,{recursive:true})
+const problems=[], links=new Set(), reports=[]
+const urls=['/','/tools',...['housing','auto','purchase','insurance','adaptive-sports','family','care','review','statement'].map(s=>'/tools/'+s),'/privacy','/software','/software/claims','/software/property','/software/medical','/software/household','/resources','/support','/checkout']
+try{
+ const p=await browser.newPage({reducedMotion:'reduce'})
+ p.on('pageerror',e=>problems.push(e.message))
+ p.on('request',r=>{if(!r.url().startsWith(base+'/')||[r.url(),r.postData()].join().includes('privateCANARY'))problems.push('unexpected network')})
+ const field=p.getByRole('searchbox').or(p.getByRole('textbox',{name:'Search benefits and tools'}))
+ const open=async route=>{
+   const res=await p.goto(base+route)
+   assert.equal(res.status(),200,route)
+   assert.match(res.headers()['x-robots-tag'],/noindex/)
+   assert.equal(await p.locator('h1').count(),1)
+   await p.waitForLoadState('networkidle')
+ }
+ await open('/')
+ await p.keyboard.press('Tab')
+ assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Skip to content')
+ await p.keyboard.press('Enter')
+ await p.keyboard.press('Tab')
+ assert.equal(await field.evaluate(e=>e===document.activeElement),true)
+ for(const [q,n] of [['van',2],['rugby',1],['privateCANARY',9]]){
+   await field.fill(q)
+   await p.waitForFunction(n=>document.querySelectorAll('.tile').length===n,n)
+   assert.equal(p.url(),base+'/#content')
+ }
+ await field.press('Enter')
+ await p.locator('#results:focus').waitFor()
+ await p.getByText('Clear filters').click()
+ assert.equal(await field.inputValue(),'')
+ await p.setViewportSize({width:360,height:800})
+ const menu=p.getByRole('button',{name:'Menu'})
+ await menu.click()
+ await p.keyboard.press('Escape')
+ assert.equal(await menu.getAttribute('aria-expanded'),'false')
+ await open('/tools')
+ await p.getByRole('button',{name:'Vehicles'}).click()
+ assert.equal(await p.locator('.tile').count(),2)
+ await p.getByRole('button',{name:'All',exact:true}).click()
+ for(const route of urls){
+   await open(route)
+   for(const href of await p.locator('a[href^="/"]').evaluateAll(els=>els.map(e=>e.pathname))) links.add(href)
+   const slug=route==='/'?'home':route.split('/').pop()
+   for(const width of [320,360,768,1440]){
+     await p.setViewportSize({width,height:width===1440?960:820})
+     const wide=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
+     if(wide>1)problems.push([route,width,wide])
+     if(width!==320)await p.screenshot({path:path+'/'+slug+width+'.png',fullPage:true})
+   }
+   await p.addScriptTag({content: (await import('node:fs')).readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'),'utf8')})
+   const data=await p.evaluate(async()=>(await window.axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>n.target.join()).slice(0,3)]))
+   if(data.length)problems.push([route,data])
+   reports.push(route)
+   console.log(route,JSON.stringify(data))
+ }
+ for(const link of links) if(!urls.includes(link))problems.push('unrecognized route '+link)
+ await open('/tools/purchase')
+ await p.getByRole('checkbox').uncheck()
+ await p.screenshot({path:path+'/unknown.png',fullPage:true})
+ await p.getByLabel('Quote A',{exact:true}).fill('-2')
+ await p.screenshot({path:path+'/invalid.png',fullPage:true})
+ await p.getByRole('button',{name:'Reset example'}).click()
+ const pdf=await p.pdf({path:path+'/purchase.pdf',format:'Letter'})
+ assert.ok(pdf.length>1000)
+ const tree=await p.locator('main').ariaSnapshot()
+ assert.match(tree,/checkbox.*confirmed.*checked/)
+ assert.match(tree,/22,000/)
+ for(const route of ['/owner','/api/owner'])assert.ok([401,403].includes((await p.request.get(base+route)).status()))
+ console.log('screens',reports.length,'internal links',links.size)
+ assert.deepEqual(problems,[])
+} finally{await browser.close()}

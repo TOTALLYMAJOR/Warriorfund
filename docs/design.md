@@ -2,7 +2,7 @@
 
 ## Owner choices
 
-The web app comes first. WEB-01 selects a task-first guide with warm white surfaces, deep navy text, teal actions, illustrated shortcuts, prominent search and plain-language questions. A tool opens directly with results beside its inputs, then below on narrow screens. The private score is independent of human acceptance. WEB-02 awaits technology selection.
+The web app comes first. WEB-01 selects a task-first guide with warm white surfaces, deep navy text, teal actions, illustrated shortcuts, prominent search and plain-language questions. A tool opens directly with results beside its inputs, then below on narrow screens. The private score is independent of human acceptance. WEB-02 selects Next.js, React, TypeScript and Tailwind CSS as a standalone app for warriorfund.mbmapps.com. Local Git and parallel Codex agents own development. No DNS changes or publication.
 
 ## Journey and constraints
 

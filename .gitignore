@@ -11,3 +11,9 @@ dist/
 test-results/
 playwright-report/
 .DS_Store
+
+.next/
+*.tsbuildinfo
+next-env.d.ts
+.playwright-cli/
+output/playwright/

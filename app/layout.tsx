@@ -1,0 +1,30 @@
+import Link from 'next/link'
+import Metrics from './Metrics'
+import './globals.css'
+import { ShieldCheck, ArrowUpRight } from 'lucide-react'
+import Navigation from './Navigation'
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+ title: { default:'Warriorfund | Veterans Benefits Guide', template:'%s | Warriorfund' },
+ description:'Explore free, independent planning tools for veterans, families and caregivers.',
+ robots:{index:false,follow:false}
+}
+function Brand(){
+ return <a className="brand" href="/" aria-label="Warriorfund home">
+  <svg width="39" height="44" viewBox="0 0 40 44" aria-hidden="true">
+   <path fill="#102e43" d="M2 3h36v18Q38 34 20 43 2 34 2 21Z"/>
+   <path fill="#79c8b0" d="M2 18l18 10 18-10v6L20 34 2 24Z"/>
+   <path fill="#fff" d="m20 6 2.2 6 6.4.2-5.1 4 1.8 6.2-5.3-3.6-5.3 3.6 1.8-6.2-5.1-4 6.4-.2Z"/>
+  </svg><span>Warrior<span>fund</span></span></a>
+}
+export default function Layout({children}:{children:React.ReactNode}){
+ return <html lang="en"><body><Metrics/>
+ <a href="#content" className="skip">Skip to content</a>
+ <header className="siteHead"><div className="wrap bar"><Brand/><Navigation/></div></header>
+ <main id="content">{children}</main>
+ <footer className="siteFoot"><div className="wrap">
+  <div className="bar"><Brand/><nav aria-label="Footer"><a href="/resources">Resources</a><a href="/software">Software preview</a><Link href="/support" prefetch={false}>Support development</Link><a href="/privacy">Privacy</a></nav></div>
+  <div className="fine"><span><ShieldCheck size={19}/> Independent guide. No VA affiliation. Confirm eligibility and awards with the relevant agency.</span><a href="https://www.va.gov/">Visit VA.gov <ArrowUpRight size={16}/></a></div>
+ </div></footer></body></html>
+}

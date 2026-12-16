@@ -1,0 +1,187 @@
+'use client'
+
+import { useState, useRef, type ReactNode } from 'react'
+import { Download, Printer } from 'lucide-react'
+import { reminder, compareBill, inventory } from '../../../lib/tour'
+import type { Topic } from '../topics'
+import s from '../tour.module.css'
+
+type Row = [string, string]
+const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' })
+const usd = (cents: number) => dollars.format(cents / 100)
+const date = (iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US',
+  { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+
+function Report({ title, rows, summary, children }: {
+  title: string, rows: Row[], summary: string, children?: ReactNode
+}) {
+  function download() {
+    const text = ['Fictional example', title, '', ...rows.map(row => row.join(' — ')), '', summary].join('\n')
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = title.toLowerCase().replaceAll(' ', '-') + '.txt'
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+
+  return <section className={'panel stack ' + s.report}>
+    <p className="eyebrow">Sample report</p>
+    <h2>{title}</h2>
+    <div aria-live="polite" aria-atomic="true">
+      <dl>{rows.map(([label, value]) =>
+        <div className={s.row} key={label}><dt>{label}</dt><dd><strong>{value}</strong></dd></div>
+      )}</dl>
+      <p className="notice mt-4">{summary}</p>
+    </div>
+    {children}
+    <div className="actions">
+      <button type="button" className="btn" onClick={download}><Download size={18} aria-hidden /> Download report</button>
+      <button type="button" className="btn secondary" onClick={() => window.print()}><Printer size={18} aria-hidden /> Print</button>
+    </div>
+  </section>
+}
+
+function RecordPanel({ title, children }: { title: string, children: ReactNode }) {
+  return <section className={'panel stack ' + s.noPrint}><h2>{title}</h2>{children}</section>
+}
+
+function Check({ label, checked, onChange }: { label: string, checked: boolean, onChange: (checked: boolean) => void }) {
+  return <label className={s.check}><input type="checkbox" checked={checked}
+    onChange={e => onChange(e.target.checked)} />{label}</label>
+}
+
+function Claims() {
+  const [invoice, setInvoice] = useState(false)
+  const [receipt, setReceipt] = useState(false)
+  const [reply, setReply] = useState(false)
+  const [call, setCall] = useState(true)
+  const [due, setDue] = useState('2026-12-31')
+  const [lead, setLead] = useState('3')
+  const [task, setTask] = useState<ReturnType<typeof reminder>>(null)
+  const [error, setError] = useState(false)
+  const input = useRef<HTMLInputElement>(null)
+  const gaps = [!invoice && 'Link the invoice.', !call && 'Log the call.', !receipt && 'Find proof of delivery.', !reply && 'Request a written reply.'].filter(Boolean)
+  const draft = reminder(due, Number(lead))
+  const changed = task && (draft?.due !== task.due || draft.lead !== task.lead)
+  return <>
+    <RecordPanel title="Equipment reimbursement">
+      <p>Case R-104 · Invoice mailed to the equipment office on Dec 4, 2026. The caregiver called on Dec 8.</p>
+      <fieldset>
+        <legend>What evidence do you have?</legend>
+        <Check label="Link sample invoice" checked={invoice} onChange={setInvoice} />
+        <Check label="Call logged" checked={call} onChange={setCall} />
+        <Check label="Delivery receipt available" checked={receipt} onChange={setReceipt} />
+        <Check label="Written reply received" checked={reply} onChange={setReply} />
+      </fieldset>
+      <form className="stack" noValidate onSubmit={event => {
+        event.preventDefault()
+        setError(!draft)
+        if (draft) setTask(draft)
+        else input.current?.focus()
+      }}>
+        <h3>Check reimbursement status</h3>
+        <p>This is your own follow-up. No official deadline or real notification is created.</p>
+        <label>Follow-up date<input type="date" ref={input} value={due} required aria-invalid={error}
+          aria-describedby={error ? 'date-error' : undefined}
+          onChange={event => {setDue(event.target.value); setError(false)}} /></label>
+        <label>Remind me<select value={lead} onChange={event => setLead(event.target.value)}>
+          {[0,1,3,7,14,30].map(n => <option key={n} value={n}>{n === 0 ? 'On the day' : n === 1 ? '1 day before' : n + ' days before'}</option>)}
+        </select></label>
+        {error && <p id="date-error" role="alert">Enter a valid date with a four-digit year.</p>}
+        <button className="btn" type="submit">{task ? 'Update task' : 'Create task'}</button>
+      </form>
+    </RecordPanel>
+    <Report title="Reimbursement follow-up" rows={[
+      ['R-104 · Dec 4, 2026', 'Mailed to equipment office'],
+      ['Invoice', invoice ? 'Linked' : 'Missing attachment'],
+      ['Dec 8 phone call', call ? 'Logged' : 'Not logged'],
+      ['Delivery receipt', receipt ? 'Linked' : 'Missing'],
+      ['Written reply', reply ? 'Received' : 'Pending'],
+      ['Task', task ? 'Check R-104 status' : 'No follow-up yet'],
+      ...(task ? [['Calendar follow-up', date(task.due)], ['One reminder', date(task.alert)]] as Row[] : [])
+    ]} summary={gaps.length ? gaps.join(' ') : 'Evidence complete. Review the reply before closing this matter.'}>
+      {task && <div className={s.noPrint}>
+        {changed && <p role="status">The report keeps the previous date until you update the task.</p>}
+        <button type="button" className={s.text} onClick={() => input.current?.focus()}>Edit follow-up date</button>
+      </div>}
+    </Report>
+  </>
+}
+
+function Medical() {
+  const [match, setMatch] = useState(true)
+  const [bill, setBill] = useState('360')
+  const [share, setShare] = useState('240')
+  const [paid, setPaid] = useState('60')
+  const result = compareBill(bill, share, paid, match)
+  return <>
+    <RecordPanel title="Clinic visit · Dec 2, 2026">
+      <p>Compare the latest provider statement with the insurer’s explanation of benefits (EOB). Enter both amounts before subtracting your payment.</p>
+      <Check label="Same service, provider, current version and payment basis" checked={match} onChange={setMatch} />
+      <label>Provider request ($)<input inputMode="decimal" value={bill} onChange={e => setBill(e.target.value)} /></label>
+      <label>EOB patient share ($)<input inputMode="decimal" value={share} onChange={e => setShare(e.target.value)} /></label>
+      <label>Already paid ($)<input inputMode="decimal" value={paid} onChange={e => setPaid(e.target.value)} /></label>
+    </RecordPanel>
+    {result ? <Report title="Clinic billing question" rows={[
+      ['Provider request', usd(result.provider + Math.round(Number(paid) * 100))],
+      ['EOB patient share', usd(result.insurer + Math.round(Number(paid) * 100))],
+      ['Payment applied to each', usd(Math.round(Number(paid) * 100))],
+      ['Provider after payment', usd(result.provider)],
+      ['EOB after payment', usd(result.insurer)],
+      ['Difference to review', usd(result.difference)]
+    ]} summary={(result.credit ? 'Check for a possible credit. ' : '') +
+      (result.difference ? 'Ask billing why the two records differ by ' + usd(result.difference) + ' and whether the payment was posted.' : 'Ask billing to confirm the payment was posted.') +
+      ' This example cannot determine the final amount owed.'} />
+    : <section className="panel stack" role="status"><h2>Comparison on hold</h2>
+      <p>{match ? 'Use nonnegative dollar amounts with up to eight digits and two decimals. Only enter zero if you know the amount is zero.' : 'Match the service, provider, version and payment basis before comparing records.'}</p>
+    </section>}
+  </>
+}
+
+function Property() {
+  const [linked, setLinked] = useState(false)
+  const { items, total, missing } = inventory(linked)
+  return <>
+    <RecordPanel title="Living room inventory">
+      <p>{linked ? 'The chair has a receipt.' : 'The chair needs a receipt.'} A photo is already linked to the lamp.</p>
+      <Check label="Link sample chair receipt" checked={linked} onChange={setLinked} />
+      <p>Keep a separate offline copy of your inventory. <a href="/privacy">Try the backup example</a></p>
+    </RecordPanel>
+    <Report title="Living room inventory" rows={[
+      ...items.map(item => [item.name, usd(item.cents) + ' · ' + item.proof] as Row),
+      ['Items missing proof', String(missing)], ['Purchase cost', usd(total)]
+    ]} summary={(missing ? 'Locate the chair receipt.' : 'Each item has supporting evidence.') +
+      ' Purchase cost is separate from replacement quotes and any insurance recovery.'} />
+  </>
+}
+
+function Household() {
+  const [adult, setAdult] = useState('Alex')
+  return <>
+    <RecordPanel title="Service dog appointment">
+      <p>Maple has one visit scheduled under Pets. Choose who will take Maple to the clinic.</p>
+      <label>Responsible adult<select value={adult} onChange={e => setAdult(e.target.value)}>
+        <option>Alex</option><option>Jordan</option>
+      </select></label>
+      <p>The medication review, property task and follow-up keep their original assignments.</p>
+    </RecordPanel>
+    <Report title="Household calendar" rows={[
+      ['Mon, Dec 14 · Health', 'Medication list review · Jordan'],
+      ['Tue, Dec 15 · Pets', 'Maple’s visit at 10 a.m. · ' + adult],
+      ['Thu, Dec 17 · Property', 'Back up inventory · Alex'],
+      ['Fri, Dec 18 · Follow-up', 'Call the clinic · Jordan']
+    ]} summary="Week of December 14, 2026. Reassigning the visit updates one calendar entry. No invitations are sent." />
+  </>
+}
+
+const demos = { claims: Claims, medical: Medical, property: Property, household: Household }
+
+export default function Demo({ topic }: { topic: Topic }) {
+  const Component = demos[topic]
+  const [version, reset] = useState(0)
+  return <>
+    <div className={s.grid}><Component key={version} /></div>
+    <button className={s.text + ' ' + s.noPrint + ' mb-6'} onClick={() => reset(version + 1)}>Reset example</button>
+  </>
+}

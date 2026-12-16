@@ -1,0 +1,31 @@
+import Link from 'next/link'
+import Storage from './Storage'
+import styles from '../software/tour.module.css'
+
+export const metadata = { title: 'Privacy and storage choices' }
+
+export default function Privacy() {
+  return <div className={'wrap section stack ' + styles.tour}>
+    <p className="eyebrow">Privacy &amp; storage</p>
+    <h1>Where will my records live?</h1>
+    <p>Use fictional examples here. No account, medical files or personal identifiers are needed.</p>
+    <div className={styles.grid}>
+      <section className="panel stack">
+        <h2>On this website</h2>
+        <h3>Temporary examples</h3>
+        <p>Tool answers stay in this browser. They aren’t sent to the desktop software. Refresh to start again. Your browser may preserve a page when you go back.</p>
+        <h3>Copies you choose to make</h3>
+        <p>A download creates a file in your chosen location or Downloads folder. Printing may save a PDF or send a copy to a printer. Delete copies you no longer need on shared devices.</p>
+      </section>
+      <section className="panel stack">
+        <h2>On the preview server</h2>
+        <h3>Anonymous counts</h3>
+        <p>A random tab identifier helps estimate sessions and page views. These counts don’t identify individual people. The counter excludes your searches and answers.</p>
+        <h3>Test checkout</h3>
+        <p>Simulated orders send an order identifier, order type and test actions to the preview server. Voluntary support also sends the chosen amount. Order records are separate from tool inputs. No card details are collected.</p>
+      </section>
+    </div>
+    <Storage />
+    <div className="actions"><Link className="btn" href="/tools">Explore free tools</Link><Link className="btn secondary" href="/software">Explore the software preview</Link></div>
+  </div>
+}

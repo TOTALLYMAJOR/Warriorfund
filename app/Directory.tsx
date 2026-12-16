@@ -1,0 +1,49 @@
+'use client'
+import {useState,useRef} from 'react'
+import {ArrowRight, Search, X, House, Van, ShieldCheck, Medal, Calculator, HeartPulse, Users, ClipboardList, CalendarDays, CheckCircle2, LockKeyhole, BookOpen} from 'lucide-react'
+import Landscape from './Landscape'
+const entries=[
+ ['housing','Home adaptations','Explore grants for changes to your home.','Housing','house ramps wheelchair accessible living sah sha tra residence'],
+ ['auto','Accessible vehicles','Check what to confirm before buying or adapting a vehicle.','Vehicles','car auto van equipment timing allowance truck driving'],
+ ['insurance','Life insurance','Understand your VGLI coverage options after service.','Insurance','sgli premiums separation'],
+ ['adaptive-sports','Adaptive sports','Explore training support for competitive athletes.','Health & family','rugby cycling basketball olympics stipend'],
+ ['purchase','Compare vehicle quotes','Compare two prices and see how much funding you may need.','Vehicles','car van auto buy purchase cost calculator budget cash'],
+ ['care','Health care','Get ready to apply for VA health care.','Health & family','medical healthcare clinic treatment'],
+ ['family','Caregiver support','Find resources for family members and caregivers.','Health & family','caregivers family help'],
+ ['statement','Benefits statement','Separate amounts, estimates and services in a sample statement.','Planning','money income records report overview'],
+ ['review','Review dates','Plan a follow-up without creating an official deadline.','Planning','calendar reminder future date review']
+]
+const icons=[House,Van,ShieldCheck,Medal,Calculator,HeartPulse,Users,ClipboardList,CalendarDays]
+const categories=['All',...new Set(entries.map(t=>t[3]))]
+export default function Directory({home=false}:{home?:boolean}){
+ const [q,setQ]=useState(''),[cat,setCat]=useState('All')
+ const ref=useRef<HTMLInputElement>(null)
+ const matches=entries.filter(row=>(cat==='All'||row[3]===cat)&&q.trim().toLowerCase().split(/\s+/).every(w=>row.join(' ').toLowerCase().includes(w)))
+ const popular=home&&!q.trim()
+ const items=popular?entries.slice(0,4):matches.length?matches:entries
+ function clear(){setQ('');setCat('All');ref.current?.focus()}
+ return <>
+ <section className={home?'hero':'directoryHead'}>
+ {home&&<Landscape/>}
+ <div className="wrap relative">
+ <div className="eyebrow"><span className="rule"/> Veterans benefits guide</div>
+ <h1>{home?<>What are you trying<br/>to <em>figure out</em> today?</>:'Explore all free tools'}</h1>
+ <p>{home?'Explore benefits, compare options and plan your next step.':'Choose a topic or search the nine planning tools.'}</p>
+ <form role="search" className="search" onSubmit={e=>{e.preventDefault();const results=document.getElementById('results');results?.focus();results?.scrollIntoView({block:'start'})}}>
+ <Search size={23} aria-hidden="true"/><input type="text" autoComplete="off" spellCheck={false} ref={ref} value={q} onChange={e=>setQ(e.target.value)} aria-label="Search benefits and tools" placeholder="Search benefits and tools"/>
+ {q&&<button type="button" aria-label="Clear search" onClick={clear}><X/></button>}<button type="submit" className="btn">Search</button></form>
+ {home&&<div className="promises"><span><CheckCircle2/>Free to use</span><span><LockKeyhole/>No account required</span></div>}
+ </div></section>
+ <section className="wrap directory">
+ {!home&&<div className="actions filters">{categories.map(c=><button key={c} aria-pressed={cat===c} onClick={()=>setCat(c)}>{c}</button>)}</div>}
+ <div className="headingRow"><h2 tabIndex={-1} id="results" aria-live="polite">{popular?'Featured tools':matches.length?(matches.length===1?'1 tool':matches.length+' tools'):'No matches. Showing all tools.'}</h2>
+ {popular?<a href="/tools">View all 9 tools <ArrowRight/></a>:<button onClick={clear}>Clear filters</button>}</div>
+ <div className="cards">{items.map(row=>{
+ const i=entries.indexOf(row), Icon=icons[i]
+ return <a key={row[0]} href={'/tools/'+row[0]} className={'tile tone'+i%4}>
+ <span className="symbol"><Icon strokeWidth={1.65}/></span><h3>{row[1]}</h3><p>{row[2]}</p><ArrowRight className="go"/></a>
+ })}</div>
+ <aside className="strip"><BookOpen size={32}/><div><h2>Helping someone else?</h2><p>Prepare a clean, printable guide for a veteran or family member.</p></div><a className="btn secondary" href="/resources">Explore resources <ArrowRight/></a></aside>
+ <div className="after"><h2>Organize your records and follow-ups</h2><p>Try a fictional household example, from a missing receipt to a dated reminder.</p><a href="/software">Preview the software <ArrowRight/></a></div>
+ </section></>
+}
