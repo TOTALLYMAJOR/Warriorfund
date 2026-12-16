@@ -124,7 +124,7 @@ export default function Tool({slug}: {slug: Slug}) {
     <header className="toolIntro">
       <a className="inline-flex items-center gap-2 print:hidden" href="/tools"><ArrowLeft size={17} aria-hidden/>All tools</a>
       <div className="toolArt"><Miniature index={index}/></div>
-      <h1>{before}{after!==undefined&&<><em>{accent}</em>{after}</>}</h1>
+      <h1>{before}{after!==undefined&&<><em className={statement?'whitespace-nowrap':undefined}>{accent}</em>{after}</>}</h1>
       <p>{intro} Free, no account required.</p>
     </header>
     <div className="split mt-8 items-start">
@@ -179,7 +179,14 @@ export default function Tool({slug}: {slug: Slug}) {
           <input type="date" id="review-date" min="0001-01-01" max="9999-12-31" autoComplete="off" value={day} onChange={e=>setDay(e.target.value)} aria-invalid={!dateValid}/>
         </>}
         <div className="actions print:hidden">
-          <a href="#result" className="btn jump">View result <ArrowDown size={17} aria-hidden/></a>
+          <a href="#result" className="btn jump" onClick={event=>{
+            const field=event.currentTarget.closest('section')?.querySelector<HTMLInputElement>('input[aria-invalid=true]')
+            if(field){
+              event.preventDefault()
+              field.focus({preventScroll:true})
+              field.scrollIntoView({block:'center'})
+            }
+          }}>{invalid?<>Fix entry <ArrowUp size={17} aria-hidden/></>:<>View result <ArrowDown size={17} aria-hidden/></>}</a>
           <button type="button" className="btn secondary" onClick={reset}><RotateCcw size={17} aria-hidden/>{guide ? 'Reset checklist' : 'Reset example'}</button>
         </div>
         <p className="muted text-sm">Changes stay in this tab. Reload to clear them. <a href="/privacy">How privacy works</a></p>
@@ -191,7 +198,7 @@ export default function Tool({slug}: {slug: Slug}) {
         <h2>{headline}</h2>
         <div aria-live="polite" aria-atomic="true" className="stack">
           {invalid ? <p className="notice">{review ? 'Select a complete, valid calendar date.' : 'Check the highlighted amounts to see your result.'}</p> : <>
-            {rows.length > 0 && <dl className={review?'dateSheet':'figures'}>
+            {rows.length > 0 && <dl className={review?'dateSheet':statement?'figures statement':'figures'}>
               {rows.map(([label,value],i)=>{
                 const Icon=review ? CalendarDays : statement ? statementIcons[i] : null
                 const gaps=purchase && comparison.gaps

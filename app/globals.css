@@ -132,6 +132,7 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--green);width:21px;heig
 .miniature{width:min(56%,158px);aspect-ratio:1;background:url(/landmarks.webp) 0 0/300% 300% no-repeat;filter:drop-shadow(0 9px 6px #16383527);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .tile h3{margin:11px 0 4px;font-size:1.29rem;letter-spacing:-.035em;font-weight:800}
 .tile p{font-size:.95rem;line-height:1.45;max-width:32ch}
+.shortPurpose{display:none}
 .go{position:absolute;top:16px;right:16px;width:30px;height:30px;background:#ffffffab;border-radius:50%;padding:6px;transition:transform .3s}
 .tile:is(:hover,:focus-visible){box-shadow:0 12px 23px #143e4512;border-color:var(--green);text-decoration:none}
 @media(prefers-reduced-motion:no-preference){
@@ -149,7 +150,7 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--green);width:21px;heig
 .directoryHead .search{margin:17px 0 0;max-width:none}
 .directoryHead+.directory{padding-top:0}
 .directoryHead+.directory .filters{margin-bottom:12px;gap:6px}
-.filters button{font-size:.82rem;min-height:38px;padding:6px 11px}
+.filters button{font-size:.86rem;min-height:44px;padding:6px 11px}
 .tile{padding:14px 8px}
 .miniature{width:min(78%,130px)}
 .go{top:5px;right:5px;width:22px;height:22px;padding:3px}
@@ -157,8 +158,17 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--green);width:21px;heig
 .tile p{font-size:.88rem;margin-top:5px}
 }
 @container (max-width:520px){
-.tile p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.tile{justify-content:flex-start}
+.directoryHead .wrap{padding:16px 0 12px}
+.directoryHead .search{margin-top:12px}
+.directoryHead+.directory .filters{display:grid;grid-template-columns:1fr 1.3fr 1fr}
+.filters button{padding-inline:2px}
+.directoryHead+.directory .headingRow button{min-height:44px}
+.tile p{text-wrap:pretty;line-height:1.35}
+.tile .purpose{display:none}
+.tile .shortPurpose{display:inline}
+.tile .miniature{width:min(68%,94px)}
+.tile{padding:11px 8px;justify-content:flex-start}
+.tile h3{margin-top:6px}
 }
 
 @media print{.siteHead,.siteFoot,.skip,.actions,.btn,button,.landscape{display:none!important}.wrap{width:100%}.section{padding:0}.panel{break-inside:avoid}body{background:white;color:black;font-size:11pt}}

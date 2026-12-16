@@ -14,6 +14,17 @@ const entries=[
  ['statement','Benefits statement','Separate amounts, estimates and services in a sample statement.','Planning','money income records report overview'],
  ['review','Review dates','Plan a follow-up without creating an official deadline.','Planning','calendar reminder future date review']
 ]
+const mobilePurpose: Record<string,string> = {
+ housing:'Explore grants for home changes.',
+ auto:'Check before you buy or adapt.',
+ insurance:'Review VGLI options.',
+ 'adaptive-sports':'Explore training support.',
+ purchase:'See the funding gap.',
+ care:'Prepare to apply.',
+ family:'Find family resources.',
+ statement:'Separate savings from estimates.',
+ review:'Plan a follow-up.'
+}
 const categories=['All',...new Set(entries.map(t=>t[3]))]
 export default function Directory({home=false}:{home?:boolean}){
  const [q,setQ]=useState(''),[cat,setCat]=useState('All')
@@ -42,7 +53,7 @@ export default function Directory({home=false}:{home?:boolean}){
  const i=entries.indexOf(row)
  return <a key={row[0]} href={'/tools/'+row[0]} className={'tile tone'+i%4}>
  <Miniature index={i}/>
- <div><h3>{row[1]}</h3><p>{row[2]}</p></div><ArrowRight aria-hidden="true" className="go"/></a>
+ <div><h3>{row[1]}</h3><p><span className="purpose">{row[2]}</span><span className="shortPurpose">{mobilePurpose[row[0]]}</span></p></div><ArrowRight aria-hidden="true" className="go"/></a>
  })}</div>
  {!q.trim()&&<><aside className="strip"><BookOpen size={32}/><div><h2>Helping someone else?</h2><p>Prepare a clean, printable guide for a veteran or family member.</p></div><a className="btn secondary" href="/resources">Explore resources <ArrowRight/></a></aside>
  <div className="after"><Miniature records index={5}/><div><h2>Organize your records and follow-ups</h2><p>Try fictional examples for medical bills, household appointments and property.</p><a href="/software/household">Try a household example <ArrowRight/></a></div></div></>}

@@ -1,5 +1,11 @@
 # Private web preview
 
+## Mobile hierarchy · December 16, 2026 · QA and SCORE
+
+Keep each tool question larger than its section headings. Keep “count on” together. Give amount rows and status rows the same right edge, with the value on a separate line when the panel is too narrow. A blocked result sends the reader to the first invalid field. Keep checklist numbers intact and stack narrow actions at full width.
+
+Show a short purpose on each phone card, preserve two rows of filters and keep the fourth card visible at 360 × 800. Give the four terrain topics enough room for single-line labels. Scale the stacked tablet hero to keep those controls within 1024 px in portrait. Keep the selected palette, type, artwork, desktop navigation and reduced motion behavior.
+
 ## Visual continuity · December 16, 2026 · SCORE
 
 Keep the selected task-first palette, local fonts, terrain and illustrated directory. Take the strong action hierarchy and generous space around the focal object from [MBMApps](https://mbmapps.com/). Keep search prominent. Give the selected tool and download action the same navy emphasis. On small screens center the height-limited map, keep its pins within the same coordinate system, and reserve 44 px for each arrow.

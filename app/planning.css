@@ -1,6 +1,7 @@
 .planning.section{padding-top:26px;container:planner / inline-size}
 .toolIntro{display:grid;grid-template-columns:minmax(0,1fr) 24%;column-gap:3%;align-items:center;margin-bottom:24px}
-.toolIntro>a{width:fit-content;font-size:.94rem}
+.toolIntro>a{width:fit-content;font-size:.94rem;min-height:44px}
+.toolIntro h1{text-wrap:balance}
 .toolIntro h1{max-width:29ch;font-size:clamp(2.1rem,3.7cqi,3.35rem);letter-spacing:-.052em;line-height:1.07;margin:13px 0 0}
 .toolIntro em{font:italic 400 1.18em/.95 'Instrument Serif',Georgia,serif;color:var(--green);letter-spacing:-.015em;margin-inline:.045em}
 .toolIntro p{max-width:68ch;line-height:1.5}
@@ -9,7 +10,7 @@
 .toolArt .miniature{width:clamp(130px,14cqi,188px)}
 .planning .panel{border-radius:21px;box-shadow:0 5px 18px #11394906}
 .planning .panel.outcome[aria-label]{background:linear-gradient(155deg,var(--wash),#fff 55%);border-color:#163b4926}
-.planning .panel h2{font-size:clamp(1.5rem,7cqi,2.05rem)}
+.planning .panel h2{font-size:clamp(1.3rem,6.2cqi,1.75rem)}
 .stage,.tally,.track,.figures dt,.dateSheet dt,.nextSteps li{display:flex;align-items:center;gap:9px}
 .stage{justify-content:space-between;flex-wrap:wrap}
 .stage .eyebrow{font-size:.75rem;letter-spacing:.12em}
@@ -40,6 +41,20 @@
 .planning .nextSteps{padding:0;list-style:none}
 .nextSteps li{align-items:flex-start}
 .nextSteps svg{margin-top:4px}
+.nextSteps :is(strong,svg),.figures dt svg{flex:none;white-space:nowrap}
+.statement dd{text-align:right}
+@container (max-width:25rem){
+ .planning .statement>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px}
+ .statement dt{line-height:1.35}
+ .planning .statement dd{font-size:clamp(1rem,5.4cqi,1.25rem);line-height:1.35}
+ .planning .statement>div:nth-child(n+3) dd{font-size:1rem;font-weight:700}
+ .planning .actions>.btn{flex-grow:1}
+}
+@container (max-width:17rem){
+ .planning .statement>div{grid-template-columns:1fr;gap:4px}
+ .planning .statement dd{justify-self:end}
+ .planning .actions>.btn{flex-basis:100%}
+}
 .planning .btn{border-radius:11px}
 .planning .jump{display:none}
 .planning .panel:focus{outline:3px solid var(--green);outline-offset:4px}
@@ -47,12 +62,19 @@
  .toolIntro{grid-template-columns:1fr 86px;margin-bottom:16px}
  .toolArt{grid-area:1/2/3}
  .toolArt .miniature{width:82px}
- .toolIntro h1{font-size:clamp(1.48rem,6.6cqi,2rem);line-height:1.12}
+ .planning .toolIntro{margin-top:-10px}
+ .toolIntro h1{font-size:clamp(1.7rem,8cqi,2.45rem);line-height:1.1;margin-top:6px}
+ .toolIntro p{margin-top:14px}
+ .planning .outcome .jump{min-height:44px;min-width:60px;justify-content:end}
  .toolIntro p{grid-column:1/-1;font-size:.97rem}
  .planning .jump{display:inline-flex;align-items:center;gap:5px}
  .planning .actions{gap:8px}
  .planning .btn{padding:10px;gap:5px;font-size:.9rem}
  .planning .panel{scroll-margin-top:12px}
+}
+@container planner (max-width:315px){
+ .toolIntro{grid-template-columns:1fr 64px}
+ .toolArt .miniature{width:64px}
 }
 @container (max-width:16rem){
  .planning .amountFields{grid-template-columns:1fr}

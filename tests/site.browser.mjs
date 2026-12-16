@@ -51,7 +51,37 @@ try{
    const atlas=await p.locator('.atlas').boundingBox()
    assert.ok(Math.abs(atlas.x+atlas.width/2-width/2)<1)
    assert.ok(await p.locator('.routePicker>button').evaluateAll(buttons=>buttons.every(b=>b.offsetWidth>=44)))
+   assert.ok(await p.locator('.routeStops button').evaluateAll(buttons=>buttons.every(b=>{
+     const label=document.createRange()
+     label.selectNodeContents(b.lastChild)
+     return label.getClientRects().length===1 && parseFloat(getComputedStyle(b).fontSize)>=12
+   })),'legible single-line topic names')
  }
+ await p.setViewportSize({width:360,height:800})
+ for(const width of [768,900]){
+   await p.setViewportSize({width,height:1024})
+   assert.ok(await p.locator('.routePicker').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),'tablet topics '+width)
+ }
+ await open('/tools/statement')
+ for(const width of [320,390,768]){
+   await p.setViewportSize({width,height:800})
+   const title=await p.locator('h1').evaluate(el=>parseFloat(getComputedStyle(el).fontSize))
+   assert.ok(await p.locator('.planning h2').evaluateAll((els,title)=>els.every(el=>parseFloat(getComputedStyle(el).fontSize)<title),title))
+   for(const target of ['.toolIntro a','.outcome .jump']){
+     assert.ok((await p.locator(target).first().boundingBox()).height>=44,target)
+   }
+   await p.getByLabel('Recorded savings').fill('999999.99')
+   await p.getByLabel('Estimated equipment cost').fill('1000000')
+   const edges=await p.locator('.figures dd').evaluateAll(els=>els.map(el=>el.getBoundingClientRect().right))
+   assert.equal(edges.length,4)
+   assert.ok(Math.max(...edges)-Math.min(...edges)<1,'consistent amounts and statuses')
+ }
+ await p.setViewportSize({width:390,height:844})
+ const cost=p.getByLabel('Estimated equipment cost')
+ await cost.fill('')
+ await p.locator('.inputs .jump').click()
+ assert.ok(await cost.evaluate(e=>e===document.activeElement),'focus the invalid amount')
+ await open('/')
  await p.setViewportSize({width:360,height:800})
  const menu=p.getByRole('button',{name:'Menu'})
  await menu.click()
@@ -62,6 +92,10 @@ try{
  assert.equal(await menu.getAttribute('aria-expanded'),'false')
  assert.equal(await field.evaluate(e=>e===document.activeElement),true)
  await open('/tools')
+ await p.setViewportSize({width:320,height:568})
+ const filters=await p.locator('.filters button').evaluateAll(els=>els.map(el=>[el.offsetTop,el.offsetHeight]))
+ assert.equal(new Set(filters.map(([y])=>y)).size,2)
+ assert.ok(filters.every(([,height])=>height>=44))
  await p.getByRole('button',{name:'Vehicles'}).click()
  assert.equal(await p.locator('.tile').count(),2)
  await p.getByRole('button',{name:'All',exact:true}).click()

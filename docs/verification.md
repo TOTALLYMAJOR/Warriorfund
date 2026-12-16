@@ -1,5 +1,18 @@
 # Private preview verification
 
+## Mobile hierarchy and responsive usability · December 16, 2026 · baseline 8e1553b
+
+The owner requires each reviewer to reach 9.5/10 independently. The same two reviewers returned to the MBMApps comparison and retained their earlier evidence for unchanged pages. Each overall score is the arithmetic mean of that reviewer's five ratings. No rounding or averaging between reviewers.
+
+| Reviewer | Baseline | First pass | Hierarchy | Craft | Feedback | Responsive | Consistency | Final |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Studio | 9.52 | 9.54 | 9.6 | 9.5 | 9.6 | 9.5 | 9.6 | 9.56 |
+| Mobile journey | 9.48 | 9.56 | 9.5 | 9.6 | 9.6 | 9.6 | 9.6 | 9.58 |
+
+The baseline failed the new 768 × 1024 topic visibility check. Mobile review reproduced a clipped list marker, inconsistent statement alignment and lost invalid-field focus. The first revision exposed a regression in the existing 360 × 800 fourth-card test. Keep that test unchanged. With shorter card spacing and smaller artwork the fourth card ended at 762.77 CSS px. The tablet topic selector ended at about 994 px. Checked $999,999.99 and $1,000,000, invalid input recovery, 44 px controls and single-line topic labels. Final local build and Chrome tests passed for terrain, site (22 routes with axe checks), tools and zoom. Captures under output/playwright include studiomob3.png (baseline), studiophone0.png, studiophone1.png and studiolabels.png.
+
+The visual review target is met. Small phones can require scrolling. One reviewer saw a brief initial card fade at 320 px. Chrome viewport emulation does not establish physical device, screen reader, owner or user acceptance. No deployment. GRAPH_COVERAGE_BLOCKED for complete impact after one refresh (generation 2026-12-16T09:00:34Z, revision equivalence unverified). DIRECT_SOURCE_VERIFIED for the scoped UI, tests and review records.
+
 ## Independent visual review · December 16, 2026 · baseline 54e14db
 
 Two reviewers compared the private guide to live [MBMApps](https://mbmapps.com/) in Chrome. Each considered all 22 visitor pages, then revisited changed screens. Five equally weighted 10-point judgments cover hierarchy, craft, interaction feedback, responsive usability and consistency. A 9.5 requires only trivial visual issues remaining. Keep this judgment separate from the historical engineering checklist, benefits accuracy review and owner or user acceptance.

@@ -67,11 +67,13 @@
 .routePicker button[aria-pressed=true]{color:white;background:var(--green)}
 @keyframes arrive{from{opacity:.3;transform:translateY(6px)}}
 @container (max-width:960px){
-.guideHero .wrap{grid-template-columns:100%;gap:12px;max-width:580px;padding:35px 0 22px}
-.guideHero h1{font-size:clamp(2.52rem,11.4cqi,4.8rem);margin:15px 0}
+.guideHero .wrap{grid-template-columns:100%;gap:18px;max-width:520px;padding:24px 0 22px}
+.guideHero .search{max-width:100%;margin-top:18px}
+.guideHero .entryLinks{margin-top:10px}
+.guideHero h1{font-size:clamp(2.52rem,8cqi,3.65rem);margin:12px 0}
 .guideHero p{max-width:none}
 .topography{transform:none}
-.atlas{aspect-ratio:1.42}
+.atlas{aspect-ratio:1.42;max-height:31svh;margin-inline:auto}
 .destination{padding:12px;gap:10px}
 .destination>span{font-size:.82rem}
 .destination strong{font-size:1.08rem}
@@ -92,7 +94,8 @@
  .routePicker{margin-inline:-12px}
  .routePicker>button{flex:0 0 44px}
  .routePicker{margin-top:6px}
- .routePicker :is(button,a){font-size:clamp(.68rem,3.15cqi,.88rem)}
+ .routePicker :is(button,a){font-size:clamp(.75rem,3.15cqi,.88rem)}
+ .routeStops{display:grid;grid-template-columns:1fr 1fr 1.2fr 1fr}
  .destination{padding:9px 12px}
 }
 @media print{.explore{display:none}.guideHero .wrap{display:block}}
