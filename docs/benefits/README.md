@@ -1,5 +1,7 @@
 # Warriorfund benefits field guide
 
+**For federal-only work use the [federal completeness audit and coverage matrix](federal/README.md).** It preserves the original routes below for traceability, consolidates overlapping benefits and separates independent providers. Use its family count for this review. The application index still uses the original route set.
+
 **United States · Reviewed December 16, 2026 · research for a private web preview**
 
 Start with the need below. Open the chapter and find the ID. Each row gives the core conditions, important exceptions, next step and a source. The guide covers **370 screening and action routes** with **300 distinct cited URLs** in the rows. Several routes belong to the same program. Some describe review rights, legacy coverage, an application method or a closed intake. They cannot be added together as cash or counted as separate open benefits.

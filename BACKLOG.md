@@ -1,5 +1,9 @@
 # Web application acceptance backlog
 
+## Federal inventory review · December 16, 2026
+
+[RULES] Verified locally against BASE. The [federal audit](docs/benefits/federal/README.md) accounts for 370 original records, maps 258 federal benefit and service families and measures eight fields per family. The audit lead consolidated the records with independent military and civilian agency checks and a separate workbook review. Use the documented exceptions and review gaps to prioritize further research. Release remains held.
+
 ## Current iteration · December 16, 2026
 
 Goal — reach an appropriate official next step from a visitor’s words or a short guided choice. The [local workflow](docs/agile.md) uses one primary backlog ID per checkpoint. FIND owns this iteration. Content, governance and independent browser review supported the implementation.

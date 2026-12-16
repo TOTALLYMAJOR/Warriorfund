@@ -1,5 +1,15 @@
 # Private preview verification
 
+## Federal inventory audit · December 16, 2026 · local research
+
+2026-12-16 [RULES] PASS — All 370 source IDs have a disposition, all 258 family scores reconcile and each of the 81 agency comparisons has a recorded outcome. Checked with node --test tests/federal-audit.test.mjs, the documentation export and a separate recount of the workbook data.
+
+The [federal audit](benefits/federal/README.md) starts at main 03e9b59. The initial index listed mortgage life insurance and clothing assistance twice and had no family identifiers. Six duplicate benefit records now map to a family in the research matrix. D05 also repeats procedure R05. R15 counts benefit debt only. R17 and medical repayment guidance map to M10. The original web index remains untouched.
+
+The workbook cross-check compared the eight grades and exported formulas with the source rows, including 969 documented fields of 1,938 applicable. Formula totals, a changed grade, a blank and an inapplicable value, all 792 link targets, filters, frozen panes and rendered views were checked. Excel desktop behavior and continued availability of every URL remain unverified. The dated observations are research evidence, separate from policy approval, user acceptance or deployment.
+
+Auditor tier. The MCP transport closed. The local graph CLI returned one exact main checkout among 83 projects, with no more pages. A bounded refresh produced the 18:57:25 UTC generation for C-Users-Administrator-Documents-Codex-warriorfund-Warriorfund-main. Revision equivalence was unavailable. GRAPH_COVERAGE_BLOCKED for structural claims because 14 selected source paths retained changed metadata and new audit files were outside the indexed snapshot. DIRECT_SOURCE_VERIFIED for the six research chapters, application index, task documents and the generated research records. Scope and path coverage responses had no additional pages.
+
 ## Needs-first discovery · December 16, 2026 · local engineering review
 
 Based on main at 2907788 in the inner Warriorfund repository. The FIND implementer owned search, integration and review. Parallel contributors prepared the guided content, the Git gate and an independent phone-width challenge. The initial local DIC check failed to find a survivor answer. Before this iteration, the [search audit](benefits/observations.md) found 30 misses in 40 challenge phrases and two harmful substring matches.
