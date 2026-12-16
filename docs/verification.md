@@ -48,3 +48,11 @@ Local Windows build using Node 22.23.5, Next.js 16.5.2 with webpack and installe
 [RELEASE] Held by owner authority. No remote staging, DNS, real checkout, policy estimates or publication. Final brand, correction channel, current rules, commercial and charitable terms, desktop/mobile readiness and release decisions remain external. A screen-reader walkthrough and observed veteran, caregiver and advocate sessions are recommended before wider use.
 
 Graph note. The refreshed Verify index reported metadata_changed for the checked configuration paths. GRAPH_COVERAGE_BLOCKED for structural completeness. DIRECT_SOURCE_VERIFIED for the scoped authored files, Git revision and runnable behavior above.
+
+## HOME and QA · December 16, 2026
+
+Local changes based on 22722ac, identified by the WEB-03/04 captures in [the design brief](design.md). Compared the live MBMApps sculpture, keyboard and phone reveal in Chrome with the private guide. Fixed mobile menu focus, quote field alignment, a drag hint overlapping the compass, and broken words at 200% zoom. The zoom test now checks the collapsed menu and heading height as well as overflow.
+
+PASS on the local production build. npm run check, npm test (23 including backlog), npm run test:browser (20 pages, 320/360/768/1440 widths, axe, tools, tour, simulated checkout and six zoom paths), npm run test:reveal and node tests/boundary.mjs. Chrome recorded zero additional WebGL draws over the sampled 350 ms idle intervals. Tested rapid keyboard changes, mouse drag, emulated touch taps, reduced motion, simulated context loss and recovery, and a vehicle link with WebGL unavailable. The two large additional scripts observed on / compared with /tools measured 143,568 encoded bytes combined in Chrome. This excludes other assets and does not predict real mobile performance.
+
+Private rubric retained at 96.25/100 using the prior source review and the repeated workflow, visual, privacy and accessibility checks. Screen-reader testing remains unearned. No fresh benefits policy audit, physical phone test, owner approval, user acceptance, visual parity sign-off or deployment. GRAPH_COVERAGE_BLOCKED for graph-wide impact after stale metadata. DIRECT_SOURCE_VERIFIED for the scoped implementation and tests.

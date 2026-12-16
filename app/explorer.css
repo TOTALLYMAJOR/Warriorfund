@@ -1,0 +1,56 @@
+.guideHero{background:radial-gradient(ellipse at 78% 48%,#e2eee5,transparent 55%),#faf9f3;border-bottom:1px solid var(--edge)}
+.guideHero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;padding:25px 0 38px}
+.intro,.explore{min-width:0}
+.guideHero h1{font-size:clamp(3.15rem,5.65cqi,5.25rem);line-height:1.03;letter-spacing:-.065em;margin:24px 0}
+.guideHero em{font:italic 400 1.22em/.93 'Instrument Serif',Georgia,serif;letter-spacing:-.018em;word-spacing:.055em;color:var(--green)}
+.guideHero p{font-size:clamp(1rem,1.35cqi,1.22rem);max-width:26em}
+.guideHero .rule{background:#af722b}
+.atlas{position:relative;aspect-ratio:1.32;touch-action:pan-y pinch-zoom;cursor:grab;user-select:none}
+.atlas:active{cursor:grabbing}
+.atlas canvas,.backup,.topography{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.atlas canvas{filter:drop-shadow(0 18px 12px #0c35332b)}
+.atlas[data-renderer=svg] canvas{visibility:hidden}
+.topography{background:repeating-radial-gradient(ellipse at center,#547b711f 0 1px,transparent 1.5px 16px);mask-image:radial-gradient(ellipse,#000 40%,transparent 71%);transform:scale(1.17) rotate(-12deg)}
+.backup{overflow:hidden;mask-image:radial-gradient(ellipse,#000 42%,transparent 73%)}
+.backup .landscape{height:100%;width:100%;object-fit:contain}
+.backup>svg:last-child{position:absolute;top:36%;left:40%;background:var(--ink);border:3px solid #e6bc72;padding:11px;border-radius:50%;color:white;width:62px;height:62px;transition:left .35s}
+.backup[data-stop="1"]>svg:last-child{left:27%}
+.backup[data-stop="2"]>svg:last-child{left:56%}
+.backup[data-stop="3"]>svg:last-child{left:66%}
+.mapHint{position:absolute;top:100%;display:flex;align-items:center;gap:6px;color:#304f53;font-weight:700;font-size:.81rem;left:50%;transform:translateX(-50%);white-space:nowrap}
+.atlas{margin-bottom:34px}
+.guideHero{overflow:clip}
+.guideHero h1{word-spacing:.04em}
+.guideHero .promises{min-height:24px}
+.routeStops button[aria-pressed=true] svg{stroke-width:2.8}
+.destination,.routePicker,.routeStops,.routePicker button{display:flex;align-items:center;justify-content:center}
+.destination{position:relative;background:var(--ink);color:white;gap:15px;border-radius:15px;padding:14px 20px;text-decoration:none;transition:background .25s}
+.destination>span{flex:1;font-size:.89rem;color:#dbe9ed;font-weight:500;animation:arrive .36s ease-out}
+.destination strong{display:block;font-size:1.22rem;color:white}
+.destination>svg:first-child{color:#ffce80;width:30px;height:30px}
+.destination>svg:last-child{transition:transform .26s}
+.destination:hover{color:white;background:#064f50;text-decoration:none}
+.destination:hover>svg:last-child{transform:translate(3px,-3px)}
+.routePicker{margin-top:12px;gap:5px}
+.routeStops{flex:1}
+.routePicker button{flex-direction:column;font-size:.78rem;font-weight:700;gap:3px;min-height:46px;color:var(--body);border-radius:10px;padding:6px 0;transition:background .25s,color .25s}
+.routeStops button{flex:1}
+.routePicker>button{width:44px;border-radius:50%;border:1px solid #b9ceca}
+.routePicker button:hover{background:#dfede7}
+.routePicker button[aria-pressed=true]{color:white;background:var(--green)}
+@keyframes arrive{from{opacity:.3;transform:translateY(6px)}}
+@container (max-width:960px){
+.guideHero .wrap{grid-template-columns:100%;gap:12px;max-width:580px;padding:35px 0 22px}
+.guideHero h1{font-size:clamp(2.52rem,11.4cqi,4.8rem);margin:15px 0}
+.guideHero p{max-width:none}
+.topography{transform:none}
+.atlas{aspect-ratio:1.42}
+.destination{padding:12px;gap:10px}
+.destination>span{font-size:.82rem}
+.destination strong{font-size:1.08rem}
+.routePicker>button{width:34px;border:none}
+.routePicker{gap:0}
+.routePicker button{font-size:clamp(.65rem,2.9cqi,.8rem)}
+}
+@container (max-width:370px){.routePicker>button{width:26px}.destination>svg:first-child{display:none}}
+@media print{.explore{display:none}.guideHero .wrap{display:block}}

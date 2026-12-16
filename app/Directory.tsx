@@ -1,7 +1,7 @@
 'use client'
 import {useState,useRef} from 'react'
 import {ArrowRight, Search, X, House, Van, ShieldCheck, Medal, Calculator, HeartPulse, Users, ClipboardList, CalendarDays, CheckCircle2, LockKeyhole, BookOpen} from 'lucide-react'
-import Landscape from './Landscape'
+import Explorer from './Explorer'
 const entries=[
  ['housing','Home adaptations','Explore grants for changes to your home.','Housing','house ramps wheelchair accessible living sah sha tra residence'],
  ['auto','Accessible vehicles','Check what to confirm before buying or adapting a vehicle.','Vehicles','car auto van equipment timing allowance truck driving'],
@@ -20,23 +20,22 @@ export default function Directory({home=false}:{home?:boolean}){
  const ref=useRef<HTMLInputElement>(null)
  const matches=entries.filter(row=>(cat==='All'||row[3]===cat)&&q.trim().toLowerCase().split(/\s+/).every(w=>row.join(' ').toLowerCase().includes(w)))
  const popular=home&&!q.trim()
- const items=popular?entries.slice(0,4):matches.length?matches:entries
+ const items=popular?entries.slice(4,8):matches.length?matches:entries
  function clear(){setQ('');setCat('All');ref.current?.focus()}
  return <>
- <section className={home?'hero':'directoryHead'}>
- {home&&<Landscape/>}
- <div className="wrap relative">
+ <section className={home?'guideHero':'directoryHead'}>
+ <div className="wrap relative"><div className="intro">
  <div className="eyebrow"><span className="rule"/> Veterans benefits guide</div>
- <h1>{home?<>What are you trying<br/>to <em>figure out</em> today?</>:'Explore all free tools'}</h1>
- <p>{home?'Explore benefits, compare options and plan your next step.':'Choose a topic or search the nine planning tools.'}</p>
+ <h1>{home?<>Your benefits,<br/><em>a clearer path.</em></>:'Explore all free tools'}</h1>
+ <p>{home?'Explore nine free tools for veterans, families and caregivers. Compare options and plan your next step.':'Choose a topic or search the nine planning tools.'}</p>
  <form role="search" className="search" onSubmit={e=>{e.preventDefault();const results=document.getElementById('results');results?.focus();results?.scrollIntoView({block:'start'})}}>
  <Search size={23} aria-hidden="true"/><input type="text" autoComplete="off" spellCheck={false} ref={ref} value={q} onChange={e=>setQ(e.target.value)} aria-label="Search benefits and tools" placeholder="Search benefits and tools"/>
  {q&&<button type="button" aria-label="Clear search" onClick={clear}><X/></button>}<button type="submit" className="btn">Search</button></form>
- {home&&<div className="promises"><span><CheckCircle2/>Free to use</span><span><LockKeyhole/>No account required</span></div>}
- </div></section>
+ {home&&<div className="promises">{popular?<><span><CheckCircle2/>Free to use</span><span><LockKeyhole/>No account required</span></>:<a href="#results">{matches.length?'View results ('+matches.length+')':'No matches. Browse all tools'} ↓</a>}</div>}
+ </div>{home&&<Explorer topics={entries.slice(0,4)}/>}</div></section>
  <section className="wrap directory">
  {!home&&<div className="actions filters">{categories.map(c=><button key={c} aria-pressed={cat===c} onClick={()=>setCat(c)}>{c}</button>)}</div>}
- <div className="headingRow"><h2 tabIndex={-1} id="results" aria-live="polite">{popular?'Featured tools':matches.length?(matches.length===1?'1 tool':matches.length+' tools'):'No matches. Showing all tools.'}</h2>
+ <div className="headingRow"><h2 tabIndex={-1} id="results" aria-live="polite">{popular?'More free tools':matches.length?(matches.length===1?'1 tool':matches.length+' tools'):'No matches. Showing all tools.'}</h2>
  {popular?<a href="/tools">View all 9 tools <ArrowRight/></a>:<button onClick={clear}>Clear filters</button>}</div>
  <div className="cards">{items.map(row=>{
  const i=entries.indexOf(row), Icon=icons[i]

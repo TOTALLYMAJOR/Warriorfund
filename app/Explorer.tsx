@@ -1,0 +1,132 @@
+'use client'
+import {useEffect,useRef,useState} from 'react'
+import {ArrowUpRight,ArrowLeft,ArrowRight,MoveHorizontal,House,Van,ShieldCheck,Medal} from 'lucide-react'
+import Landscape from './Landscape'
+import type {createTerrain} from './terrain'
+const icons=[House,Van,ShieldCheck,Medal]
+const prompts=['Which home adaptations could a grant cover?','What should I confirm before buying a vehicle?','What changes when I leave service?','How do I check training support?']
+type Renderer=ReturnType<typeof createTerrain>
+export default function Explorer({topics}:{topics:string[][]}){
+ const canvas=useRef<HTMLCanvasElement>(null)
+ const [selected,select]=useState(0)
+ const [ready,setReady]=useState(false)
+ const position=useRef(0)
+ const animate=useRef<(stop:number,tilt?:number,scrub?:boolean)=>void>(()=>{})
+ const drag=useRef<{x:number,from:number}|null>(null)
+ useEffect(()=>{
+   const el=canvas.current!
+   const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+   let live=true,renderer:Renderer|undefined,frame=0,tilt=0,visible=true
+   let goal=position.current
+   function cancel(){cancelAnimationFrame(frame);frame=0}
+   function move(stop:number,lean=0,scrub=false){
+     goal=Math.round(stop)
+     cancel()
+     if(!renderer||reduce.matches||!visible||document.hidden){
+       position.current=goal
+       tilt=0
+       if(visible&&!document.hidden)renderer?.draw(goal,0)
+       return
+     }
+     if(scrub){
+       frame=requestAnimationFrame(()=>{position.current=stop;renderer?.draw(stop,0);frame=0})
+       return
+     }
+     const start=performance.now(),from=position.current,base=tilt
+     const duration=from===goal?220:Math.min(970,520+Math.abs(from-goal)*155)
+     function tick(now:number){
+       const t=Math.min(1,Math.max(0,(now-start)/duration))
+       const ease=t*t*(3-2*t)
+       position.current=from+(stop-from)*ease
+       tilt=base+(lean-base)*ease
+       renderer?.draw(position.current,tilt)
+       frame=t<1?requestAnimationFrame(tick):0
+     }
+     frame=requestAnimationFrame(tick)
+   }
+   animate.current=move
+   function settle(){
+     cancel()
+     position.current=goal
+     tilt=0
+     if(visible&&!document.hidden)renderer?.draw(goal,0)
+   }
+   function lost(e:Event){
+     e.preventDefault()
+     cancel()
+     setReady(false)
+   }
+   function restored(){queueMicrotask(()=>{if(live&&renderer){settle();setReady(true)}})}
+   const visibility=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;settle()})
+   visibility.observe(el)
+   document.addEventListener('visibilitychange',settle)
+   reduce.addEventListener('change',settle)
+   el.addEventListener('webglcontextlost',lost)
+   el.addEventListener('webglcontextrestored',restored)
+   import('./terrain').then(({createTerrain})=>{
+     if(!live)return
+     renderer=createTerrain(el,position.current)
+     setReady(true)
+   }).catch(()=>{if(live)setReady(false)})
+   return ()=>{
+     live=false
+     cancel()
+     visibility.disconnect()
+     document.removeEventListener('visibilitychange',settle)
+     reduce.removeEventListener('change',settle)
+     el.removeEventListener('webglcontextlost',lost)
+     el.removeEventListener('webglcontextrestored',restored)
+     renderer?.dispose()
+   }
+ },[])
+ const change=(i:number)=>{
+    const next=(i+4)%4
+    select(next)
+    animate.current(next)
+ }
+ const [slug,title]=topics[selected]
+ const Icon=icons[selected]
+ return <section className="explore" aria-label="Featured tools">
+   <div className="atlas" data-renderer={ready?'webgl':'svg'}
+    onPointerDown={e=>{if(e.button!==0)return;drag.current={x:e.clientX,from:selected};e.currentTarget.setPointerCapture(e.pointerId)}}
+    onPointerMove={e=>{
+     const d=drag.current
+     if(!d)return
+     const delta=(d.x-e.clientX)/e.currentTarget.clientWidth
+     const next=Math.max(0,Math.min(3,d.from+delta*3))
+     if(Math.round(next)!==selected)select(Math.round(next))
+     animate.current(next,0,true)
+    }}
+    onLostPointerCapture={()=>{drag.current=null;animate.current(selected)}}
+    onPointerEnter={e=>{if(e.pointerType==='mouse')animate.current(selected,.46)}}
+    onPointerLeave={()=>{if(!drag.current)animate.current(selected)}}>
+     <div className="topography" aria-hidden="true"/>
+     {!ready&&<div className="backup" data-stop={selected}><Landscape/><Icon size={42}/></div>}
+     <canvas ref={canvas} aria-hidden="true"/>
+     <span className="mapHint"><MoveHorizontal size={17}/> Drag to explore</span>
+   </div>
+   <a href={'/tools/'+slug} className="destination" key={slug}>
+    <Icon aria-hidden="true"/><span aria-live="polite"><strong>{title}</strong><span>{prompts[selected]}</span></span>
+    <ArrowUpRight aria-hidden="true"/>
+   </a>
+   <div className="routePicker">
+     <button type="button" onClick={()=>change(selected-1)} aria-label="Previous topic"><ArrowLeft size={20}/></button>
+     <div className="routeStops">
+     {topics.map((topic,i)=>{
+       const Symbol=icons[i]
+       return <button type="button" key={topic[0]} onClick={()=>change(i)} aria-pressed={i===selected}
+         onKeyDown={e=>{
+          const to=({'ArrowRight':i+1,'ArrowLeft':i+3,Home:0,End:3} as Record<string,number>)[e.key]
+          if(to===undefined)return
+          e.preventDefault()
+          change(to)
+          e.currentTarget.parentElement?.querySelectorAll('button')[to%4].focus()
+         }}>
+         <Symbol aria-hidden="true" size={21}/>{['Housing','Vehicles','Insurance','Sports'][i]}
+       </button>
+     })}
+     </div>
+     <button type="button" onClick={()=>change(selected+1)} aria-label="Next topic"><ArrowRight size={20}/></button>
+   </div>
+ </section>
+}

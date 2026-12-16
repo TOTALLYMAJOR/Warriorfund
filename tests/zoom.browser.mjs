@@ -8,6 +8,11 @@ try{
    await p.goto('http://127.0.0.1:3187'+route,{waitUntil:'networkidle'})
    await p.evaluate(()=>document.documentElement.style.zoom='200%')
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),route+' overflows at 200% CSS zoom')
+   if(route==='/'){
+     assert.ok(await p.getByRole('button',{name:'Menu'}).isVisible())
+     assert.ok(await p.locator('h1').evaluate(el=>el.clientHeight<parseFloat(getComputedStyle(el).fontSize)*3))
+     await p.screenshot({path:'output/playwright/homeZoom.png'})
+   }
    if(route==='/tools/purchase'){
      await p.getByRole('checkbox').uncheck()
      const summary=await p.locator('main').ariaSnapshot()

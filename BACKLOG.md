@@ -6,7 +6,7 @@ Read in dependency order. IDs in the source column refer to [the source register
 |---|---|---|---|---|---|
 | BASE | D | - | verified | Repository foundation | Check the inner Git root, validate this ordered task list and source links, and commit only intended files. |
 | RULES | D K | BASE | verified | Source governance | Register each topic, its authority, review date, limits and allowed output. Require version, jurisdiction, effective interval, approval and boundary tests before applying any rate. |
-| HOME | D J | BASE | verified | Task-first entry | Show four illustrated shortcuts, search, free and software paths, independent status, privacy and unobtrusive support. Reach each by keyboard on phone and desktop. |
+| HOME | D J | BASE | verified | Task-first entry | Show four illustrated shortcuts, search, free and software paths, independent status, privacy and unobtrusive support. Reach each by keyboard on phone and desktop. WEB-03/04 require touch, drag, arrow keys, reduced motion, idle rendering and working links during WebGL loss. |
 | FIND | J | HOME | verified | Nine-tool directory | Browse by category and clean deep links. Van returns two choices, rugby finds sports, nonsense shows clear and full list. No search or input in URLs. |
 | QUOTE | J S | FIND RULES | verified | Veteran purchase comparison | Verify $22,000 and $26,250 gaps and $4,250 difference. Unknown assistance hides gaps, zero is valid. Reject blank, negative, malformed, excessive and fractional-cent inputs. Never count future aid. |
 | EXIT | J S | QUOTE | verified | Finish free | Edit, print, reset or download the current summary with missing facts and questions about fees and equipment. No sign-in or sales step. Fresh navigation restores only sample data. |

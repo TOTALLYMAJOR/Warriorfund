@@ -105,7 +105,7 @@ export default function Tool({slug}: {slug: Slug}) {
     setDay('2027-01-15')
   }
 
-  return <div className="wrap section">
+  return <div className="wrap section planning">
     <a className="inline-flex items-center gap-2 print:hidden" href="/tools"><ArrowLeft size={17} aria-hidden/>All tools</a>
     <h1 className="mt-5 max-w-4xl">{title}</h1>
     <p className="muted mt-3 max-w-3xl">{intro} Free, no account required.</p>
@@ -115,7 +115,7 @@ export default function Tool({slug}: {slug: Slug}) {
         {(purchase || statement) && <>
           <h2>{purchase ? 'Compare quotes' : 'Sample vehicle plan'}</h2>
           <p className="muted" id="amount-help">Enter US dollars up to $1,000,000 without commas. Use 0 for a known zero{purchase ? ' in cash or assistance' : ''}.</p>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="amountFields">
             {fieldLabels.map((label,i) => <div key={label} className="min-w-0">
               <label htmlFor={'amount-'+i} className="block font-semibold">{label}</label>
               <div className="relative mt-2">
