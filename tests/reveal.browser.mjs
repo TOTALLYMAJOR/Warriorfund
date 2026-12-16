@@ -57,6 +57,30 @@ try {
  await p.evaluate(()=>window.ext.restoreContext())
  await ready()
  await target('adaptive-sports')
+ const slugs=['housing','auto','insurance','adaptive-sports','purchase','care','family','statement','review']
+ const pins=p.locator('.pin')
+ assert.deepEqual(await pins.evaluateAll(list=>list.map(a=>a.pathname)),slugs.slice(0,4).map(s=>'/tools/'+s))
+ for(const width of [320,390,1440]){
+   await p.setViewportSize({width,height:900})
+   for(const name of ['Housing','Vehicles','Insurance','Sports']){
+     await stop(name).click()
+     await p.locator('.atlas').scrollIntoViewIfNeeded()
+     await p.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true)))))
+     assert.ok(await pins.evaluateAll(nodes=>nodes.every(a=>{
+       const r=a.getBoundingClientRect()
+       return document.elementFromPoint(r.x+22,r.y+22)===a
+     })),width+' '+name)
+   }
+ }
+ await pins.nth(2).tap()
+ await p.waitForURL(base+'tools/insurance')
+ await p.goto(base+'tools',{waitUntil:'networkidle'})
+ assert.deepEqual(await p.locator('.tile').evaluateAll(list=>list.map(a=>a.pathname)),slugs.map(s=>'/tools/'+s))
+ assert.equal(await p.locator('.miniature').evaluateAll(list=>new Set(list.map(e=>getComputedStyle(e).backgroundPosition)).size),9)
+ await p.setViewportSize({width:360,height:800})
+ assert.ok(await p.locator('.tile').nth(3).evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight))
+ await p.locator('.miniature').nth(4).tap()
+ await p.waitForURL(base+'tools/purchase')
  const fallback=await browser.newPage({viewport:{width:390,height:900}})
  fallback.on('pageerror',e=>errors.push(e.message))
  await fallback.addInitScript(()=>{

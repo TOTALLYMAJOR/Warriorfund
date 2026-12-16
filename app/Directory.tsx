@@ -1,6 +1,6 @@
 'use client'
 import {useState,useRef} from 'react'
-import {ArrowRight, Search, X, House, Van, ShieldCheck, Medal, Calculator, HeartPulse, Users, ClipboardList, CalendarDays, CheckCircle2, LockKeyhole, BookOpen} from 'lucide-react'
+import {ArrowRight, Search, X, CheckCircle2, LockKeyhole, BookOpen} from 'lucide-react'
 import Explorer from './Explorer'
 const entries=[
  ['housing','Home adaptations','Explore grants for changes to your home.','Housing','house ramps wheelchair accessible living sah sha tra residence'],
@@ -13,7 +13,6 @@ const entries=[
  ['statement','Benefits statement','Separate amounts, estimates and services in a sample statement.','Planning','money income records report overview'],
  ['review','Review dates','Plan a follow-up without creating an official deadline.','Planning','calendar reminder future date review']
 ]
-const icons=[House,Van,ShieldCheck,Medal,Calculator,HeartPulse,Users,ClipboardList,CalendarDays]
 const categories=['All',...new Set(entries.map(t=>t[3]))]
 export default function Directory({home=false}:{home?:boolean}){
  const [q,setQ]=useState(''),[cat,setCat]=useState('All')
@@ -26,8 +25,8 @@ export default function Directory({home=false}:{home?:boolean}){
  <section className={home?'guideHero':'directoryHead'}>
  <div className="wrap relative"><div className="intro">
  <div className="eyebrow"><span className="rule"/> Veterans benefits guide</div>
- <h1>{home?<>Your benefits,<br/><em>a clearer path.</em></>:'Explore all free tools'}</h1>
- <p>{home?'Explore nine free tools for veterans, families and caregivers. Compare options and plan your next step.':'Choose a topic or search the nine planning tools.'}</p>
+ <h1>{home?<>Your benefits,<br/><em>a clearer path.</em></>:<>Explore <em>free tools</em></>}</h1>
+ {home&&<p>Explore nine free tools for veterans, families and caregivers. Compare options and plan your next step.</p>}
  <form role="search" className="search" onSubmit={e=>{e.preventDefault();const results=document.getElementById('results');results?.focus();results?.scrollIntoView({block:'start'})}}>
  <Search size={23} aria-hidden="true"/><input type="text" autoComplete="off" spellCheck={false} ref={ref} value={q} onChange={e=>setQ(e.target.value)} aria-label="Search benefits and tools" placeholder="Search benefits and tools"/>
  {q&&<button type="button" aria-label="Clear search" onClick={clear}><X/></button>}<button type="submit" className="btn">Search</button></form>
@@ -36,11 +35,12 @@ export default function Directory({home=false}:{home?:boolean}){
  <section className="wrap directory">
  {!home&&<div className="actions filters">{categories.map(c=><button key={c} aria-pressed={cat===c} onClick={()=>setCat(c)}>{c}</button>)}</div>}
  <div className="headingRow"><h2 tabIndex={-1} id="results" aria-live="polite">{popular?'More free tools':matches.length?(matches.length===1?'1 tool':matches.length+' tools'):'No matches. Showing all tools.'}</h2>
- {popular?<a href="/tools">View all 9 tools <ArrowRight/></a>:<button onClick={clear}>Clear filters</button>}</div>
- <div className="cards">{items.map(row=>{
- const i=entries.indexOf(row), Icon=icons[i]
+ {popular?<a href="/tools">View all 9 tools <ArrowRight/></a>:(q||cat!=='All')&&<button onClick={clear}>Clear filters</button>}</div>
+ <div className={popular?'cards featured':'cards'}>{items.map(row=>{
+ const i=entries.indexOf(row)
  return <a key={row[0]} href={'/tools/'+row[0]} className={'tile tone'+i%4}>
- <span className="symbol"><Icon strokeWidth={1.65}/></span><h3>{row[1]}</h3><p>{row[2]}</p><ArrowRight className="go"/></a>
+ <span aria-hidden="true" className="miniature" style={{backgroundPosition:(i%3)*50+'% '+Math.floor(i/3)*50+'%'}}/>
+ <div><h3>{row[1]}</h3><p>{row[2]}</p></div><ArrowRight aria-hidden="true" className="go"/></a>
  })}</div>
  <aside className="strip"><BookOpen size={32}/><div><h2>Helping someone else?</h2><p>Prepare a clean, printable guide for a veteran or family member.</p></div><a className="btn secondary" href="/resources">Explore resources <ArrowRight/></a></aside>
  <div className="after"><h2>Organize your records and follow-ups</h2><p>Try a fictional household example, from a missing receipt to a dated reminder.</p><a href="/software">Preview the software <ArrowRight/></a></div>

@@ -65,7 +65,7 @@ export default function Explorer({topics}:{topics:string[][]}){
    el.addEventListener('webglcontextrestored',restored)
    import('./terrain').then(({createTerrain})=>{
      if(!live)return
-     renderer=createTerrain(el,position.current)
+     renderer=createTerrain(el,position.current,el.parentElement!.querySelectorAll<HTMLAnchorElement>('.pin'))
      setReady(true)
    }).catch(()=>{if(live)setReady(false)})
    return ()=>{
@@ -88,7 +88,7 @@ export default function Explorer({topics}:{topics:string[][]}){
  const Icon=icons[selected]
  return <section className="explore" aria-label="Featured tools">
    <div className="atlas" data-renderer={ready?'webgl':'svg'}
-    onPointerDown={e=>{if(e.button!==0)return;drag.current={x:e.clientX,from:selected};e.currentTarget.setPointerCapture(e.pointerId)}}
+    onPointerDown={e=>{if(e.button!==0||e.target instanceof HTMLAnchorElement)return;drag.current={x:e.clientX,from:selected};e.currentTarget.setPointerCapture(e.pointerId)}}
     onPointerMove={e=>{
      const d=drag.current
      if(!d)return
@@ -103,7 +103,8 @@ export default function Explorer({topics}:{topics:string[][]}){
      <div className="topography" aria-hidden="true"/>
      {!ready&&<div className="backup" data-stop={selected}><Landscape/><Icon size={42}/></div>}
      <canvas ref={canvas} aria-hidden="true"/>
-     <span className="mapHint"><MoveHorizontal size={17}/> Drag to explore</span>
+     {topics.map(([id,name],i)=><a key={id} className="pin" draggable={false} href={'/tools/'+id} aria-label={name} title={name} data-selected={selected===i}/>)}
+     <span className="mapHint"><MoveHorizontal size={17}/> {ready?'Drag or select a landmark':'Drag to explore'}</span>
    </div>
    <a href={'/tools/'+slug} className="destination" key={slug}>
     <Icon aria-hidden="true"/><span aria-live="polite"><strong>{title}</strong><span>{prompts[selected]}</span></span>

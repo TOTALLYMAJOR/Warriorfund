@@ -2,7 +2,7 @@ import * as T from 'three'
 import {mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
 // Y is up. One model unit equals one fifth of the compass radius.
-export function createTerrain(canvas:HTMLCanvasElement, start:number) {
+export function createTerrain(canvas:HTMLCanvasElement, start:number, links:NodeListOf<HTMLAnchorElement>) {
  const scene=new T.Scene()
  const camera=new T.OrthographicCamera(-6,6,4.5,-4.5,.1,70)
  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'})
@@ -122,6 +122,7 @@ export function createTerrain(canvas:HTMLCanvasElement, start:number) {
  }
  batches.clear()
  const stops=[[-1.85,1.82,1.43],[.08,1.14,2.56],[1.87,2.34,1.26],[.19,4.84,-1.93]]
+ const screen=new T.Vector3()
  const marker=new T.Group()
  const bead=new T.Mesh(new T.SphereGeometry(.125,20,16),new T.MeshBasicMaterial({color:0xffaf24}))
  const ring=new T.Mesh(new T.TorusGeometry(.211,.034,8,40),new T.MeshBasicMaterial({color:0xffffff}))
@@ -140,6 +141,10 @@ export function createTerrain(canvas:HTMLCanvasElement, start:number) {
    marker.position.set(p[0]*(1-t)+q[0]*t,p[1]*(1-t)+q[1]*t+Math.sin(t*Math.PI)*.8,p[2]*(1-t)+q[2]*t)
    marker.quaternion.copy(camera.quaternion)
    renderer.render(scene,camera)
+   links.forEach((link,i)=>{
+     screen.fromArray(stops[i]).project(camera)
+     link.style.transform='translate('+((1+screen.x)*width/2-22)+'px,'+((1-screen.y)*height/2-22)+'px)'
+   })
  }
  function resize(){
    width=canvas.clientWidth

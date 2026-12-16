@@ -1,5 +1,13 @@
 # Private preview verification
 
+
+## FIND and HOME · WEB-05 and WEB-06 · December 16, 2026
+
+Local preview based on bc1c0b1. In Chrome at 360 × 800 the first directory link moved from about 695 px to 387 px down the page. Four complete illustrated links fit before scrolling. Local output/playwright captures include navtools360.png, navtools1440.png, gallery.png and vehiclePair.png. Keyboard Enter on the cabin opened housing. Selecting Vehicles and tapping the calculator opened quote comparison.
+
+PASS for production build, TypeScript, 23 unit tests, backlog and link validation, npm run test:browser and npm run test:reveal. The latter checks all nine links and sprite positions, four projected targets at each camera stop at 320, 390 and 1440 px, touch emulation, keyboard, drag, idle, reduced motion and graphics recovery. No physical phone, screen reader, owner or user acceptance inferred. Prior score not reassessed. No publication.
+
+Verify graph generation 2026-12-16T07:39:33Z had metadata changes and a partial terrain parse. GRAPH_COVERAGE_BLOCKED for structural completeness. DIRECT_SOURCE_VERIFIED for scoped navigation, rendering, styles and checks.
 ## Scoring agreement
 
 Owner selected evidence-based scoring with human acceptance separate. Proposed rubric below. Each row contains four checks of equal value within its weight. Award a check only with reproducible results tied to a revision or named artifact. Missing evidence earns zero. Report points divided by ten, without rounding up. Score remains unassessed until a preview exists.
