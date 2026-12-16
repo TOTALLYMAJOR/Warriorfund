@@ -1,5 +1,13 @@
 # Private preview verification
 
+## Federal discovery records · December 16, 2026 · local research
+
+2026-12-16 [RULES] PASS — The export preserves 258 families and 377 distinct screening routes, handles unanswered questions, separates survivor pathways and redirects urgent or disputed cases to a safer first action. Checked with node --test tests/federal-audit.test.mjs tests/federal-discovery.test.mjs, a fresh comparison of the saved JSON with buildDiscovery() and a separate workbook read-back.
+
+Starting at main 55f9431, [the enrichment](benefits/federal/discovery/README.md) raises documented screening fields from 969 to 1,654 of 1,938 applicable. The 126 exclusions are unchanged. Nine focused tests passed. Workbook checks compared the six-sheet export with the saved data, including 377 unique routes, 24 cautions and the original and revised grades. The resulting records are research guidance only. No validation of every legal interpretation, live link, native Excel behavior, medical recommendation or applicant case is implied.
+
+DIRECT_SOURCE_VERIFIED for the local audit sources, enrichment, tests and scoped Git checks. GRAPH_COVERAGE_BLOCKED for graph-only completeness after one refresh returned metadata changes on the relevant paths. Graph generation 2026-12-16T19:19:45Z did not expose an equivalent Git revision. The original research index, web application and deployment remain outside this change. No owner or user acceptance was inferred.
+
 ## Federal inventory audit · December 16, 2026 · local research
 
 2026-12-16 [RULES] PASS — All 370 source IDs have a disposition, all 258 family scores reconcile and each of the 81 agency comparisons has a recorded outcome. Checked with node --test tests/federal-audit.test.mjs, the documentation export and a separate recount of the workbook data.

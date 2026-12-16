@@ -1,5 +1,7 @@
 # Federal veterans benefits audit
 
+**Baseline inventory.** For the latest documentation grades, individual questions, cautions and distinct claimant routes, use the [federal discovery guide](discovery/README.md). The counts below preserve the original comparison point.
+
 **Warriorfund · December 16, 2026 · United States · RULES · Local research only**
 
 The review identified **258 federal benefit and service families**. Of those, 192 were already represented and 66 emerged from agency comparisons. We found enough information to document **969 of 1,938 applicable fields (50.0%)** at a screening level. No family had documentation in every applicable field. The principal risk is what happens after denial. Only two families have a documented, specific review path in their mapped evidence.
