@@ -1,11 +1,12 @@
 'use client'
 import Link from 'next/link'
 import { useState } from 'react'
-import { ArrowRight, ClipboardList, Stethoscope, Armchair, CalendarDays, Scale, FileBadge } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import Miniature from '../Miniature'
 import { topics, type Topic } from './topics'
 import styles from './tour.module.css'
 
-const icons = { claims: ClipboardList, medical: Stethoscope, property: Armchair, household: CalendarDays, legal: Scale, grants: FileBadge }
+import { scenes } from './scenes'
 const keys = Object.keys(topics) as Topic[]
 // A client-side return from test checkout remounts this view. Keep only the
 // category choices in this tab's memory. A full reload starts a new example.
@@ -31,9 +32,9 @@ export default function Examples() {
     {hidden.length > 0 && <button className={styles.text} onClick={() => setHidden([])}>Restore all categories</button>}
     <div className={styles.grid}>
       {keys.filter(key => !hidden.includes(key)).map(key => {
-        const Icon = icons[key]
+        const index = scenes[key]
         return <Link key={key} href={'/software/' + key} className={'panel ' + styles.card}>
-          <div className={styles.row}><Icon aria-hidden size={30} /><ArrowRight aria-hidden /></div>
+          <div className="recordScene"><Miniature records index={index} /><ArrowRight aria-hidden /></div>
           <span className={styles.step}>{topics[key].label}</span>
           <h2>{topics[key].title}</h2>
           <p>{topics[key].description}</p>

@@ -27,12 +27,12 @@ export default function Directory({home=false}:{home?:boolean}){
  <div className="wrap relative"><div className="intro">
  <div className="eyebrow"><span className="rule"/> Veterans benefits guide</div>
  <h1>{home?<>Your benefits,<br/><em>a clearer path.</em></>:<>Explore <em>free tools</em></>}</h1>
- {home&&<p>Free tools for veterans, families and caregivers.</p>}
+ {home&&<p>For veterans, families and caregivers.</p>}
  <form role="search" className="search" onSubmit={e=>{e.preventDefault();const results=document.getElementById('results');results?.focus();results?.scrollIntoView({block:'start'})}}>
- <Search size={23} aria-hidden="true"/><input type="text" autoComplete="off" spellCheck={false} ref={ref} value={q} onChange={e=>setQ(e.target.value)} aria-label="Search benefits and tools" placeholder="Search benefits and tools"/>
+ <Search size={23} aria-hidden="true"/><input type="text" autoComplete="off" spellCheck={false} ref={ref} value={q} onChange={e=>setQ(e.target.value)} aria-label="Search benefits and tools" placeholder="Benefits or tools"/>
  {q&&<button type="button" aria-label="Clear search" onClick={clear}><X/></button>}<button type="submit" className="btn">Search</button></form>
  {home&&<div className="promises">{popular?<><span><CheckCircle2/>Free to use</span><span><LockKeyhole/>No account required</span></>:<a href="#results">{matches.length?'View results ('+matches.length+')':'No matches. Browse all tools'} ↓</a>}</div>}
- {popular&&<div className="entryLinks"><a href="/tools">Explore free tools</a><a href="/software">Preview the software</a></div>}
+ {popular&&<div className="entryLinks"><a href="/tools">Explore free tools <ArrowRight aria-hidden/></a><a href="/software">Preview the software <ArrowRight aria-hidden/></a></div>}
  </div>{home&&<Explorer topics={entries.slice(0,4)}/>}</div></section>
  <section className="wrap directory">
  {!home&&<div className="actions filters">{categories.map(c=><button key={c} aria-pressed={cat===c} onClick={()=>setCat(c)}>{c}</button>)}</div>}
@@ -45,6 +45,6 @@ export default function Directory({home=false}:{home?:boolean}){
  <div><h3>{row[1]}</h3><p>{row[2]}</p></div><ArrowRight aria-hidden="true" className="go"/></a>
  })}</div>
  {!q.trim()&&<><aside className="strip"><BookOpen size={32}/><div><h2>Helping someone else?</h2><p>Prepare a clean, printable guide for a veteran or family member.</p></div><a className="btn secondary" href="/resources">Explore resources <ArrowRight/></a></aside>
- <div className="after"><h2>Organize your records and follow-ups</h2><p>Anyone can try the fictional examples for medical bills, household appointments and property.</p><a href="/software">Try a household example <ArrowRight/></a></div></>}
+ <div className="after"><Miniature records index={5}/><div><h2>Organize your records and follow-ups</h2><p>Try fictional examples for medical bills, household appointments and property.</p><a href="/software/household">Try a household example <ArrowRight/></a></div></div></>}
  </section></>
 }

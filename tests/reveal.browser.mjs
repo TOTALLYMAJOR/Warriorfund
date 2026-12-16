@@ -4,6 +4,21 @@ const browser=await chromium.launch({channel:'chrome'})
 const base='http://127.0.0.1:3187/'
 const errors=[]
 try {
+ const first=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:900}})
+ const poster=first.waitForResponse(r=>r.url()===base+'terrain.webp')
+ await first.goto(base)
+ assert.equal((await poster).status(),200)
+ assert.equal(await first.locator('.terrainPoster').isVisible(),true)
+ assert.equal(await first.locator('.terrainPoster').evaluate(img=>img.naturalWidth>0),true)
+ assert.doesNotMatch(await first.locator('.mapHint').innerText(),/drag/i)
+ assert.equal(await first.locator('.destination').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(16, 46, 67)')
+ const initial=await first.locator('.pin').evaluateAll(links=>links.map(a=>a.getBoundingClientRect().x))
+ await first.screenshot({path:'output/playwright/terrain-before.png'})
+ assert.deepEqual(await first.locator('.routeStops a').evaluateAll(links=>links.map(link=>link.pathname)),
+   ['/tools/housing','/tools/auto','/tools/insurance','/tools/adaptive-sports'])
+ await first.getByRole('link',{name:'Vehicles',exact:true}).click()
+ assert.equal(new URL(first.url()).pathname,'/tools/auto')
+ await first.close()
  const p=await browser.newPage({hasTouch:true,viewport:{width:390,height:900}})
  p.on('pageerror',e=>errors.push(e.message))
  await p.addInitScript(()=>{
@@ -17,6 +32,10 @@ try {
  await p.goto(base,{waitUntil:'networkidle'})
  const ready=()=>p.locator('[data-renderer=webgl]').waitFor({timeout:10000})
  await ready()
+ const hydrated=await p.locator('.pin').evaluateAll(links=>links.map(a=>a.getBoundingClientRect().x))
+ assert.equal(initial.length,4)
+ assert.ok(initial.every((x,i)=>Math.abs(x-hydrated[i])<2),'poster landmarks align with terrain')
+ await p.screenshot({path:'output/playwright/terrain-after.png'})
  const draws=()=>p.evaluate(()=>window.draws)
  const idle=async()=>{
    const before=await draws()

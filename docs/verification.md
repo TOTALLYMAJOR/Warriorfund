@@ -1,5 +1,25 @@
 # Private preview verification
 
+## Independent visual review · December 16, 2026 · baseline 54e14db
+
+Two reviewers compared the private guide to live [MBMApps](https://mbmapps.com/) in Chrome. Each considered all 22 visitor pages, then revisited changed screens. Five equally weighted 10-point judgments cover hierarchy, craft, interaction feedback, responsive usability and consistency. A 9.5 requires only trivial visual issues remaining. Keep this judgment separate from the historical engineering checklist, benefits accuracy review and owner or user acceptance.
+
+| Pass | Studio | Mobile journey | Main observation |
+|---|---:|---:|---|
+| Illustrated examples and shared hierarchy | 9.12 | 8.70 | Off-center mobile terrain, narrow targets and assignment change below fold |
+| Centered terrain and result navigation | 9.52 | 9.30 | Initial SVG differs from the interactive island |
+| Still from actual renderer | 9.40 | 9.40 | Cold captures caught transient marker and contrast errors |
+| Isolated startup styles | 9.52 | 9.46 | Clarify the static invitation before controls work |
+| Static topic navigation | 9.52 | 9.48 | Verified Vehicles without JavaScript, stable transition to interactive controls |
+
+The two final ratings average 9.50. The mobile reviewer remained below the individual threshold. In rubric order the Studio ratings were 9.5, 9.5, 9.6, 9.5 and 9.5. The mobile journey ratings were 9.3, 9.6, 9.6, 9.4 and 9.5. These are judgments from two agents in Chrome, with earlier findings retained on unchanged screens.
+
+Local checks passed. The integrated browser suite covered tool workflows, fictional examples, mock checkout, zoom and axe. After homepage-only changes, repeated the production build, 22-route site checks at 320/360/768/1440 and the reveal suite including navigation without JavaScript, keyboard, touch emulation, reduced motion, idle rendering and WebGL recovery. No axe violations reported in the tested states. No claim about exact first paint timing. See output/playwright/studiolinks.png for the final comparison.
+
+The first mobile pass found 26 px arrows at 320 px. Rechecks measured 44 × 46 px. The first poster pass exposed overlapping coordinate systems while React mounted the scene. Static and live markers now use separate positioning states. Before hydration, four direct links replace the interactive picker and the hint describes the section. The static capture and live view are in output/playwright/terrain-before.png and terrain-after.png. Earlier review captures include studiorecheck.png and studioload2.png. See [the design brief](design.md) for the asset costs and decisions.
+
+GRAPH_COVERAGE_BLOCKED for complete structural impact after index refresh. DIRECT_SOURCE_VERIFIED for the scoped presentation files, tests and documentation. Indexed revision equivalence unverified. No public deployment, real payments, user acceptance, physical phone or screen reader verification.
+
 ## Independent challenge · December 16, 2026 · baseline 58e1b7c
 
 Final local evidence. Production build, type check, 24 unit checks, 22 route and axe checks, eight tour paths, tool and commerce journeys, zoom, terrain and fallback checks passed. Boundary checks passed on the first integrated build. A concurrent run timed out opening purchase comparison. The final sequential npm run test:browser and npm run test:reveal passed with unchanged navigation timeouts. At 390 × 844 the topic controls measured 724.1875–724.25 CSS px. A fixed December 16 browser clock verified the warning for a December 14 reminder. Captures in output/playwright include challenge-home.png, reminder-check.png and expanded.png.

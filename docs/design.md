@@ -1,5 +1,15 @@
 # Private web preview
 
+## Visual continuity · December 16, 2026 · SCORE
+
+Keep the selected task-first palette, local fonts, terrain and illustrated directory. Take the strong action hierarchy and generous space around the focal object from [MBMApps](https://mbmapps.com/). Keep search prominent. Give the selected tool and download action the same navy emphasis. On small screens center the height-limited map, keep its pins within the same coordinate system, and reserve 44 px for each arrow.
+
+Use the same miniature for each software category and its example. The shared [records sprite](../public/records.webp) adds 376,948 bytes when fetched, including on the homepage for the household link. The image generator produced nine 3D-style scenes using the original material and lighting brief. The rows show correspondence, medical bills and property, then law books, a blueprint and a service dog, then storage, a sprout and a desktop. Encoded to 1254 × 1254 WebP with transparency. No additional rendering library. Keep labels in HTML and omit decorative scenes from print.
+
+The six examples use the same stacked input and result navigation pattern as the free tools. Show the current adult next to the assignment field while keeping the existing calendar as the live region. Reveal movements respect reduced motion. First implemented captures in output/playwright include pass1280software.png and pass390medical.png. These demonstrate implementation only.
+
+The home page requests [the first frame](../public/terrain.webp) at high priority. This is an 86,550-byte transparent still captured directly from the site's own WebGL canvas at the Housing stop in desktop Chrome. If the camera or terrain changes, refresh it and check the initial landmark positions. The image includes the active marker. Additional markers appear with the live scene. The destination link is available during startup, and renderer failure still uses the SVG. The production canvas does not retain its drawing buffer for the capture.
+
 ## Review refinements · December 16, 2026
 
 The independent review supersedes the earlier topic reset behavior. Preserve each scenario's checkmarks in component memory while the tool stays mounted. Reset all scenarios explicitly. Leave the query in the results heading only, never the URL. Keep both entry paths and all four topic controls visible at the tested 390 × 844 size. Treat the fictional record date as the start of a sample timeline and flag dates that have already elapsed on the viewer's device separately.

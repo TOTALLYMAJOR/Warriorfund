@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Miniature from '../Miniature'
 import {returnToExample} from '../Metrics'
 import {useRef, useState} from 'react'
 import {ArrowLeft, CheckCircle2, CircleDollarSign, Monitor} from 'lucide-react'
@@ -63,6 +64,7 @@ export default function Order({kind}:{kind:'desktop'|'support'}) {
   }
 
   return <div className="wrap section supporting orderGuide">
+    <Miniature records index={support ? 7 : 8} />
     <p className="eyebrow">Private preview · Simulation only</p>
     <h1>{support?'Support ':'Desktop '}<em>{support?'development':'checkout'}</em></h1>
     <p className="muted mb-8">Try a fictional order. No card, charge, receipt or license is involved.</p>

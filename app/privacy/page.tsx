@@ -1,11 +1,13 @@
 import Link from 'next/link'
 import Storage from './Storage'
+import Miniature from '../Miniature'
 import styles from '../software/tour.module.css'
 
 export const metadata = { title: 'Privacy and storage choices' }
 
 export default function Privacy() {
   return <div className={'wrap section stack supporting privacyGuide ' + styles.tour}>
+    <Miniature records index={6} />
     <p className="eyebrow">Privacy &amp; storage</p>
     <h1>Where will my records <em>live?</em></h1>
     <p>Use fictional examples here. No account, medical files or personal identifiers are needed.</p>

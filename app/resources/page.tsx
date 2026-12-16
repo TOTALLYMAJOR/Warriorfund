@@ -1,12 +1,13 @@
 'use client'
 
 import {useState} from 'react'
+import Miniature from '../Miniature'
 import {Download, Printer} from 'lucide-react'
 import {topics} from '../../lib/benefitsData'
 import {download} from '../../lib/benefitsDownload'
 
 const options = {
-  purchase: 'Accessible vehicle comparison',
+  purchase: 'Vehicle comparison',
   housing: 'Home adaptation checklist',
   'adaptive-sports': 'Adaptive sports pathway',
 }
@@ -18,6 +19,7 @@ export default function Resources() {
   const path = 'Proposed path /tools/' + slug + ' • Private preview only'
   const draft = ['Referral draft',options[slug],title,intro,path,disclaimer,'VA reference reviewed December 16, 2026',source,url]
   return <div className="wrap section supporting referralGuide">
+    <Miniature key={slug} index={{purchase:4,housing:0,'adaptive-sports':3}[slug]} />
     <p className="eyebrow">Advocate resources</p>
     <h1>Prepare a <em>referral</em></h1>
     <p className="muted mt-3">Create a one-page draft without personal details, tracking codes or purchase offers.</p>

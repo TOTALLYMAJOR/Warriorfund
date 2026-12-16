@@ -26,7 +26,8 @@ function Report({ title, rows, summary, children }: {
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
 
-  return <section className={'panel stack ' + s.report}>
+  return <section id="sample-result" tabIndex={-1} className={'panel stack ' + s.report}>
+    <ResultJump back />
     <p className="eyebrow">Sample report</p>
     <h2>{title}</h2>
     <div aria-live="polite" aria-atomic="true">
@@ -44,7 +45,21 @@ function Report({ title, rows, summary, children }: {
 }
 
 function RecordPanel({ title, children }: { title: string, children: ReactNode }) {
-  return <section className={'panel stack ' + s.noPrint}><h2>{title}</h2>{children}</section>
+  return <section id="sample-inputs" tabIndex={-1} className={'panel stack ' + s.noPrint}>
+    <h2>{title}</h2>{children}
+    <ResultJump />
+  </section>
+}
+
+function ResultJump({back = false}: {back?: boolean}) {
+  function jump() {
+    const target = document.getElementById(back ? 'sample-inputs' : 'sample-result')
+    target?.focus({preventScroll:true})
+    target?.scrollIntoView({block:'start'})
+  }
+  return <button type="button" className={back ? 'resultJump btn secondary' : 'resultJump btn'} onClick={jump}>
+    {back ? 'Back to inputs' : 'View result'} <span aria-hidden>{back ? '↑' : '↓'}</span>
+  </button>
 }
 
 function Check({ label, checked, onChange }: { label: string, checked: boolean, onChange: (checked: boolean) => void }) {
@@ -180,7 +195,7 @@ function Medical() {
     ]} summary={(result.credit ? 'Check for a possible credit. ' : '') +
       (result.difference ? 'Ask billing why the two records differ by ' + usd(result.difference) + ' and whether the payment was posted.' : 'Ask billing to confirm the payment was posted.') +
       ' This example cannot determine the final amount owed.'}>{follow.edit}</Report>
-    : <section className="panel stack" role="status"><h2>Comparison on hold</h2>
+    : <section id="sample-result" tabIndex={-1} className="panel stack" role="status"><ResultJump back /><h2>Comparison on hold</h2>
       <p>{match ? 'Use nonnegative dollar amounts with up to eight digits and two decimals. Only enter zero if you know the amount is zero.' : 'Match the service, provider, version and payment basis before comparing records.'}</p>
     </section>}
   </>
@@ -213,7 +228,8 @@ function Household() {
       <label>Responsible adult<select value={adult} onChange={e => setAdult(e.target.value)}>
         <option>Alex</option><option>Jordan</option>
       </select></label>
-      <p>The medication review, property task and follow-up keep their original assignments.</p>
+      <p className="assignment" key={adult}>{adult} takes Maple to the clinic on Dec 15 at 10 a.m.</p>
+      <p>Other assignments stay the same.</p>
     </RecordPanel>
     <Report title="Household calendar" rows={[
       ['Mon, Dec 14 · Health', 'Medication list review · Jordan'],
@@ -231,7 +247,7 @@ export default function Demo({ topic }: { topic: Topic }) {
   const Component = demos[topic]
   const [version, reset] = useState(0)
   return <>
-    <div className={s.grid}><Component key={version} /></div>
+    <div className={s.grid + ' sampleGrid'}><Component key={version} /></div>
     <button className={s.text + ' ' + s.noPrint + ' mb-6'} onClick={() => reset(version + 1)}>Reset example</button>
   </>
 }

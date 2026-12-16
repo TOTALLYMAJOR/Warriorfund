@@ -46,6 +46,12 @@ try{
    assert.ok(Math.abs(y-pickerY)<0.5,topic+' moved controls by '+(y-pickerY)+' CSS px')
  }
  assert.equal(await p.locator('.entryLinks a').count(),2)
+ for(const width of [320,390]){
+   await p.setViewportSize({width,height:844})
+   const atlas=await p.locator('.atlas').boundingBox()
+   assert.ok(Math.abs(atlas.x+atlas.width/2-width/2)<1)
+   assert.ok(await p.locator('.routePicker>button').evaluateAll(buttons=>buttons.every(b=>b.offsetWidth>=44)))
+ }
  await p.setViewportSize({width:360,height:800})
  const menu=p.getByRole('button',{name:'Menu'})
  await menu.click()
@@ -61,6 +67,22 @@ try{
  await p.getByRole('button',{name:'All',exact:true}).click()
  for(const route of urls){
    await open(route)
+   if(route==='/software' || route.startsWith('/software/') || ['/privacy','/support','/checkout','/resources'].includes(route)){
+     const scenes=await p.locator('.miniature').evaluateAll(els=>els.map(el=>getComputedStyle(el).viewTransitionName))
+     assert.equal(new Set(scenes).size,route==='/software'?6:1,route)
+     assert.ok(!scenes.includes('none'),route)
+     if(route.startsWith('/software/')){
+       await p.setViewportSize({width:360,height:800})
+       if(route==='/software/household'){
+         await p.getByLabel('Responsible adult').selectOption('Jordan')
+         await p.getByText('Jordan takes Maple to the clinic on Dec 15 at 10 a.m.').waitFor()
+       }
+       await p.getByRole('button',{name:'View result',exact:true}).click()
+       await p.locator('#sample-result:focus').waitFor()
+       await p.getByRole('button',{name:'Back to inputs'}).click()
+       await p.locator('#sample-inputs:focus').waitFor()
+     }
+   }
    for(const href of await p.locator('a[href^="/"]').evaluateAll(els=>els.map(e=>e.pathname))) links.add(href)
    const slug=route==='/'?'home':route.split('/').pop()
    for(const width of [320,360,768,1440]){

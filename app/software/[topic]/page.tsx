@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { topics, type Topic } from '../topics'
 import Demo from './Demo'
+import Miniature from '../../Miniature'
+import { scenes } from '../scenes'
 import styles from '../tour.module.css'
 
 type Props = { params: Promise<{topic: string}> }
@@ -21,6 +23,7 @@ export default async function Example({ params }: Props) {
   const accent = topic.title.lastIndexOf(' ') + 1
   return <div className={'wrap section supporting sampleTour ' + styles.tour}>
     <div className={'stack ' + styles.noPrint}>
+      <Miniature records index={scenes[key]} />
       <Link href="/software">← All software examples</Link>
       <p className="eyebrow">{topic.label} · Fictional example</p>
       <h1>{topic.title.slice(0, accent)}<em>{topic.title.slice(accent)}</em></h1>
