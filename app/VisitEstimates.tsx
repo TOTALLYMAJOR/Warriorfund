@@ -74,11 +74,12 @@ export default function VisitEstimates({children}:{children:ReactNode}){
     document.title=(isSlug(slug)?topics[slug][0]:path==='/'?'Veterans Benefits Guide':'All free tools')+' | Warriorfund'
     const content=document.getElementById('content')!
     function focus(){
-      const target=content.querySelector<HTMLElement>(location.hash==='#housing-guide'?'#housing-question':'h1')
+      const guide=['#housing-guide','#vehicle-guide'].includes(location.hash)
+      const target=content.querySelector<HTMLElement>(guide?location.hash.replace('-guide','-question'):'h1')
       if(!target)return false
       target.tabIndex=-1
       target.focus({preventScroll:true})
-      if(location.hash==='#housing-guide')target.scrollIntoView({block:'start'})
+      if(guide)target.scrollIntoView({block:'start'})
       else window.scrollTo(0,0)
       return true
     }

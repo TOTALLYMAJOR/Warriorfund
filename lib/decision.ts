@@ -51,6 +51,7 @@ export function estimate(policy:Policy,answers:Answers,id:string,raw:Answers,day
   for(const [key,label] of Object.entries(program.fields)){
     const s=(raw[key]??'').trim()
     if(!s)return {hold:'Still needed — '+label+'. Leave unknown amounts blank.'}
+    if(key==='hours'&&!/^\d{1,4}(\.\d{1,2})?$/.test(s))return {hold:'Enter installation hours as a number with up to two decimal places.'}
     if(!/^\d{1,9}(\.\d{1,2})?$/.test(s))return {hold:label+' needs a nonnegative dollar amount with up to nine digits and two decimal places. Leave out commas.'}
     values[key]=Math.round(Number(s)*100)
   }
@@ -59,6 +60,6 @@ export function estimate(policy:Policy,answers:Answers,id:string,raw:Answers,day
 export function summary(policy:Policy,p:Program,result:Estimate){
   const usd=(cents:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100)
   return [p.name,p.why,policy.version,'Planning only. VA confirms eligibility, allowable costs and payment.',
-    ...('hold' in result?[result.hold]:['Estimated upper limit '+usd(result.amount),result.gap===null?'Project gap unknown':'Minimum project gap '+usd(result.gap),...result.lines]),
+    ...('hold' in result?[result.hold]:['Estimated upper limit '+usd(result.amount),...(result.gap===null?(p.id.startsWith('H')?['Project gap unknown']:[]):['Minimum project gap '+usd(result.gap)]),...result.lines]),
     ...p.steps,p.source,...Object.entries(policy.sources).map(([name,url])=>name+' — '+url)]
 }

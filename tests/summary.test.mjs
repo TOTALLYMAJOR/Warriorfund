@@ -4,7 +4,7 @@ import {saveEstimate,overlap,categories,labels} from '../lib/summary.mjs'
 const day='2026-12-17'
 const ids=categories.flatMap(([,group])=>group.split(' '))
 test('Every ordered pair has one row per family and one group per result',()=>{
-  assert.equal(ids.length,19)
+  assert.equal(ids.length,21)
   assert.deepEqual([...new Set(ids)].sort(),Object.keys(labels).sort())
   for(const id of ids)for(const next of ids){
     const first=saveEstimate([],id,105,day)
@@ -24,7 +24,7 @@ test('Invalid amounts, invented identifiers and stale updates cannot replace a v
   assert.deepEqual(saveEstimate(rows,'M44',100,'2026-12-18'),[{id:'M44',cents:100,day:'2026-12-18'}])
 })
 test('Surface same-period alternatives, recipient conflicts and pension deductions in either order',()=>{
-  for(const pair of ['D01 D15','D01 P01','D15 P01','P02 P12','T11 T12','T11 D01','T12 D15','T11 P01','T12 P02','H41 H46','H42 H43','B07 B09','E01 E06','E03 E04','P02 B09','P01 M44','P01 E01']){
+  for(const pair of ['V01 V03','V03 P01','D01 D15','D01 P01','D15 P01','P02 P12','T11 T12','T11 D01','T12 D15','T11 P01','T12 P02','H41 H46','H42 H43','B07 B09','E01 E06','E03 E04','P02 B09','P01 M44','P01 E01']){
     const rows=pair.split(' ').map(id=>({id}))
     assert.ok(overlap(rows).length>0,pair)
     assert.deepEqual(overlap(rows),overlap(rows.reverse()))

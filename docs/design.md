@@ -1,5 +1,13 @@
 # Private web preview
 
+## Vehicle assistance · December 17, 2026
+
+AUTO uses the existing housing questions, calculation, print and download flow. Choose buying or adapting. Keep both reachable from federal discovery and retain the timing checklist. My estimates saves one amount per benefit for the visit. V01 goes to the seller. V03 covers one equipment line plus eligible labor, reimbursed or paid directly. Repeat calculations replace the same line. Show a duplicate-cost reminder and no total.
+
+Base the planning screen on [VA guidance](https://www.va.gov/disability/eligibility/special-claims/automobile-allowance-adaptive-equipment/) and [38 CFR 3.808](https://www.govinfo.gov/content/pkg/CFR-2025-title38-vol1/xhtml/CFR-2025-title38-vol1-sec3-808.html). Use [38 USC 3902](https://uscode.house.gov/us/usc/119-142/t38/s3902/) with the [adjusted maximum](https://www.va.gov/disability/compensation-rates/special-benefit-allowance-rates/). Keep the exact 30-year caution under [3903](https://uscode.house.gov/us/usc/119-142/t38/s3903/) and refer disasters for review. Never infer a replacement date.
+
+The [VA schedule](https://www.rehab.va.gov/PROSTHETICS/psas/Documents/VA-Adaptive-Equipment-Schedule-Automobiles-Other-Conveyances_10_01_2026.pdf) supplies 152 distinct equipment lines after consolidating the duplicate powered slide door opener. Exclude roadside service. Compare one invoice line with its applicable cap, then apply separate labor limits under [38 CFR 17.158](https://www.govinfo.gov/content/pkg/CFR-2025-title38-vol1/pdf/CFR-2025-title38-vol1-sec17-158.pdf). Ask for VA-confirmed depreciation years. Route unlisted items, bundles, repairs and uncertain limits to Prosthetics. Recheck rates before October 2027.
+
 ## My estimates · December 17, 2026
 
 The visitor explicitly saves a result from a calculator. The summary retains the family identifier, integer cents and local date in memory. It never imports a public ceiling or a checklist item. Saving another scenario for that family replaces the previous one. Editing or clearing a calculator leaves the saved comparison alone. Use Remove or Clear all estimates inside the dialog. This is a comparison for one visit, not a history of multiple trips, projects or recipients.

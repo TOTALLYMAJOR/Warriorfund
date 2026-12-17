@@ -5,7 +5,7 @@ import {Download, Printer, RotateCcw, ArrowLeft, ArrowDown, ArrowUp, ExternalLin
 import ActionPlan,{addTask,type Task} from '../../ActionPlan'
 import {Picks,bundles} from '../../FederalFinder'
 import Miniature from '../../Miniature'
-import Housing from '../../Housing'
+import GrantGuide from '../../Housing'
 import {ToolGuide} from '../../NeedGuide'
 import useLocalDay from '../../useLocalDay'
 import {guides, topics, type Slug} from '../../../lib/benefitsData'
@@ -133,7 +133,7 @@ export default function Tool({slug}: {slug: Slug}) {
       <h1>{before}{after!==undefined&&<><em className={statement?'whitespace-nowrap':undefined}>{accent}</em>{after}</>}</h1>
       <p>{intro} Free, no account required.</p>
     </header>
-    {slug==='housing'&&<Housing/>}
+    {(slug==='housing'||slug==='auto')&&<GrantGuide auto={slug==='auto'}/>}
     <ToolGuide slug={slug}/>
     <Records className={slug==='housing'?'toolRecords mt-6':'toolRecords contents'}>
     {slug==='housing'&&<summary className="cursor-pointer py-3 font-bold">Check prior housing grant records</summary>}
