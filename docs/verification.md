@@ -1,5 +1,7 @@
 # Private preview verification
 
+2026-12-17 [FIND] PASS — From 0f27ee1, 24 browse rows showed published amounts. Inspected 320px housing, equipment, disability and insurance captures. Checked with npm run check, npm run build and node tests/browse.browser.mjs --lan. Synthetic checks covered labels, typography, source links, variable caregiver support and all 44 warnings. No new award calculations or hosted deployment.
+
 ## Continuous benefit directory · local
 
 2026-12-17 [FIND] PASS — From a3e0a26, first verified V01, V03, H41 and M66 in an isolated four-family build, then expanded to 258 unique previews with 44 warnings. Checked with npm test, npm run check, npm run build, node tests/browse.browser.mjs --lan and federal and discovery browser suites.

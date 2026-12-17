@@ -3,6 +3,9 @@
 import {outcomes} from '../lib/browseOutcomes'
 import styles from './browse.module.css'
 import Disclosure from './Disclosure'
+import useLocalDay from './useLocalDay'
+import {applies,fiscal,published} from '../lib/financial.mjs'
+import {schedule} from '../lib/vehicleSchedule.mjs'
 
 import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,ChevronDown,Clock3,LockKeyhole} from 'lucide-react'
@@ -299,6 +302,30 @@ function FederalList({matches,compact,select,expand,initial,secondary}:{
   </>
 }
 
+// Keep the qualifier, period and recipient attached to the public figure.
+// These rows never create a saved estimate.
+function programFigure(id:string,day:string,route?:string){
+  if(!applies(id,route))return
+  if(id==='V03'&&day>=fiscal.from&&day<=fiscal.through){
+    const brake=schedule['Driving Controls']['Brake Only Hand Control']
+    const lift=schedule['Mobility Device Carriers']['Hitch Mount Lift']
+    return {
+      date:'FY 2027',basis:'VA item limits · examples',
+      values:['Brake-only hand control · $'+brake.toLocaleString('en-US'),'Hitch mount lift · $'+lift.toLocaleString('en-US')],
+      note:'Each limit applies to one approved item before depreciation or labor. VA uses the schedule in effect when work is complete.',
+      source:'https://www.rehab.va.gov/PROSTHETICS/psas/Documents/VA-Adaptive-Equipment-Schedule-Automobiles-Other-Conveyances_10_01_2026.pdf'
+    }
+  }
+  const row=published(id,day,{route:route??''})
+  if(!row)return
+  if(id==='D01')return {...row,basis:'Monthly VA rates · no dependents',values:[row.note.split('. ')[0]],note:row.label+'. Dependents can affect rates from 30%.'}
+  if(!/[$¢]/.test(row.text))return
+  const parts=row.text.split(' · ').slice(0,-1)
+  const values=parts.filter((part:string)=>/[$¢]/.test(part))
+  const basis=parts.filter((part:string)=>! /[$¢]/.test(part)).join(' · ')
+  return {...row,basis,values}
+}
+
 function SearchReturn(){
   const [deep,setDeep]=useState(false)
   useEffect(()=>{
@@ -316,6 +343,7 @@ function SearchReturn(){
 export function Browse({query,reset,plan,audience,prioritize}:{query:string,reset:()=>void,plan:PlanControls,audience:string,prioritize:(role:string)=>void}){
   const [need,setNeed]=useState('')
   const [held,filter]=useState(false)
+  const day=useLocalDay()
   const [item,pick]=useState<Match>()
   const matches:Match[]=matchFamilies(families,{query,need:need||undefined,audience,guardedOnly:held})
   const phrase=query.trim().toLowerCase()
@@ -337,7 +365,7 @@ export function Browse({query,reset,plan,audience,prioritize}:{query:string,rese
     }}/>}
     <div hidden={!!item} className={styles.browse}>
       <h2 tabIndex={-1}>Explore all benefits</h2>
-      <p>Open any program to see what it offers. No answers needed.</p>
+      <p>Explore without answering questions. Agencies decide eligibility and actual payments.</p>
       <div className={styles.filters}>
         <select aria-label="Filter by need" value={need} onChange={e=>setNeed(e.target.value)}>
           <option value="">All needs</option>
@@ -359,16 +387,27 @@ export function Browse({query,reset,plan,audience,prioritize}:{query:string,rese
         {rows.map(m=>{
           const f=index.get(m.id)!
           const immediate=isImmediate(f.id)
+          const figure=programFigure(f.id,day,m.routeId)
           return <details className={styles.row} key={m.id} data-preview={m.id}>
             <summary>
               <span className={styles.title}>{f.name}</span>
               <ChevronDown aria-hidden size={20}/>
               <span>{outcomes[f.id]}</span>
               {f.priority==='Time-sensitive'&&<span className="timingFlag"><Clock3 aria-hidden size={15}/> Check timing</span>}
-              <Disclosure id={f.id} route={m.routeId}/>
+              {figure?<span className={styles.figure} data-published="">
+                <span>Published · {figure.date}</span>
+                <strong>{figure.basis}</strong>
+                {figure.values.map((value:string)=><span key={value} className={styles.amount}>
+                  {value.split(/(Up to \$[\d,.]+(?:\/month)?|\$[\d,.]+(?:\/month)?|[\d.]+¢)/g).map((part,i)=>i%2?<b key={i}>{part}</b>:part)}
+                </span>)}
+              </span>:<Disclosure id={f.id} route={m.routeId}/>}
               {f.warning&&<Warning family={f}/>}
             </summary>
             <div className={styles.preview}>
+              {figure&&<>
+                <p>{figure.note}</p>
+                <a href={figure.source} target="_blank" rel="noopener noreferrer">Verify published figures{f.id==='V03'?' (PDF)':''} <span className="sr-only">(opens in a new tab)</span>↗</a>
+              </>}
               {immediate?<Contact family={f}/>:<>
                 <strong>{f.question}</strong>
                 <p>{f.unsure}</p>

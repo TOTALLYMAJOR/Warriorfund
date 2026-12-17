@@ -1,5 +1,9 @@
 # Private web preview
 
+## Published amounts in Explore all benefits · December 17, 2026
+
+FIND shows the date, type of support and amount together before expansion. Give “Up to” the same emphasis as its figure. Keep insurance coverage distinct from payments. Expanded rows explain conditions and link to the agency. Reuse the existing date and route checks, [VA disability rate examples](https://www.va.gov/disability/compensation-rates/veteran-rates/) and two [published equipment item limits](https://www.rehab.va.gov/PROSTHETICS/psas/Documents/VA-Adaptive-Equipment-Schedule-Automobiles-Other-Conveyances_10_01_2026.pdf). These amounts cannot populate My estimates. Keep the variable caregiver stipend explanation when locality and care level are unknown.
+
 ## Browse without screening · December 17, 2026
 
 FIND gives Explore all benefits equal access from home beside Find my benefits. Both paths share federal family IDs, rates, warnings, official links and full guides. The existing warm background, ink headings and green actions carry through. The compact list shows an outcome before any question. Native disclosures open independently with a pale teal background and a rotating arrow when motion is allowed. Search matches existing terms and phrases in the short descriptions. A need narrows results and a role prioritizes them. Reset filters recovers from an empty result.

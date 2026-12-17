@@ -24,6 +24,20 @@ try{
   await rows.first().waitFor()
   await snap('start')
   const row=id=>list.locator('[data-preview="'+id+'"]')
+  for(const [id,pattern] of Object.entries({
+    V01:/Vehicle allowance maximum.*Up to \$27,908\.90/s,
+    H41:/SAH grant maximum.*Up to \$133,042/s,
+    V03:/examples.*Brake-only hand control.*1,126.*Hitch mount lift.*3,195/s,
+    I01:/Life coverage.*Up to \$500,000/s,
+    D01:/no dependents.*186\.92.*10%.*4,080\.37.*100%/s,
+    E03:/Full-time college.*2,601\/month/s
+  })){
+    const figure=row(id).locator('[data-published]')
+    assert.match(await figure.innerText(),pattern)
+    assert.ok(await figure.locator('b').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=20))
+    assert.ok((await row(id).locator('a').first().getAttribute('href')).startsWith('https://'))
+  }
+  assert.equal(await row('M66').locator('[data-published]').count(),0)
   for(const [id,value] of Object.entries({V01:/27,908.90/,V03:/hand controls/i,H41:/133,042/,M66:/stipend/i})){
     const item=row(id)
     const title=item.locator('summary')
