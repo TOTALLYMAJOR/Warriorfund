@@ -9,6 +9,7 @@ import Disclosure from './Disclosure'
 import {download} from '../lib/benefitsDownload'
 import useLocalDay from './useLocalDay'
 import styles from './housing.module.css'
+import {SaveEstimate} from './VisitEstimates'
 
 const dollars=(value:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(value/100)
 
@@ -99,6 +100,7 @@ export default function Housing(){
           {result.gap!==null&&<p>Minimum project gap <b>{dollars(result.gap)}</b></p>}
           <p>VA may approve less.{selected==='H41'&&' Any debt payment goes toward the loan.'}</p>
           <details><summary>How this was calculated</summary>{result.lines.map(line=><p key={line}>{line}</p>)}</details>
+          <SaveEstimate id={selected} cents={result.amount}/>
         </>}
       </div>}
       <h3>What to do next</h3>

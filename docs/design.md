@@ -1,5 +1,15 @@
 # Private web preview
 
+## My estimates · December 17, 2026
+
+The visitor explicitly saves a result from a calculator. The summary retains the family identifier, integer cents and local date in memory. It never imports a public ceiling or a checklist item. Saving another scenario for that family replaces the previous one. Editing or clearing a calculator leaves the saved comparison alone. Use Remove or Clear all estimates inside the dialog. This is a comparison for one visit, not a history of multiple trips, projects or recipients.
+
+Group all 19 calculator families by recurring income, one-time grants, reimbursements and cost savings. Place the newest group and result first. A single overlap warning opens immediately. Multiple warnings share an expandable heading so amounts remain visible on phones. No grand total, subtotals or annualization. Medical travel is per trip. Tuition goes to the school. Housing figures are project limits, not extra cash or a claim that a lifetime grant can only be used once.
+
+The comparison can follow visitors between the home directory, tools directory and tool guides. With saved estimates, the browser switches discovery views in the same document because the read-only LAN proxy strips router headers. Only public paths enter history. A page reload, leaving these surfaces, or local midnight clears the comparison. The separate checklist stays page-specific. Opening housing from the comparison while a checklist exists explains the loss before leaving. Summary rows are excluded from print and checklist downloads. The existing deliberate housing plan export remains separate.
+
+Review the warning logic in `lib/summary.mjs` alongside [VA pension and compensation](https://www.va.gov/resources/how-are-pension-benefits-and-disability-compensation-different/), [DIC and survivor pension](https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/dependency-indemnity-compensation/survivor-rates/), [retired pay exceptions](https://uscode.house.gov/us/usc/t10/s1414/), [pension expense exclusions](https://www.govinfo.gov/content/pkg/CFR-2025-title38-vol1/xhtml/CFR-2025-title38-vol1-sec3-272.html) and [service-connected burial limits](https://www.govinfo.gov/content/pkg/CFR-2025-title38-vol1/pdf/CFR-2025-title38-vol1-sec3-1704.pdf). Warnings prompt individual verification. Absence of a warning cannot establish that someone can receive benefits together.
+
 ## Additional estimates · December 17, 2026
 
 Discovery still shows a public figure or rate first. Ten more families now have an optional calculator. Each labels its unit and excludes private inputs and estimates from the checklist. The updated catalog split is 24 published figures or formulas, 6 variable rate schedules and 228 qualitative descriptions. Coverage counts describe the public disclosure type, not eligibility or calculator completeness.

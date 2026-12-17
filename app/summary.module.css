@@ -1,0 +1,34 @@
+.bar {display:flex;justify-content:center;background:#e7f4f0}
+.bar button,.top button,.line button,.clear {
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;cursor:pointer;
+  min-height:44px;min-width:44px;background:transparent;border:0;color:#075951;font-weight:650;
+}
+.bar button:hover,.clear:hover {text-decoration:underline}
+.sheet {
+  width:min(36rem,calc(100vw - 1.5rem));max-height:88dvh;overflow:auto;overscroll-behavior:contain;
+  margin:auto;padding:clamp(1rem,4vw,1.75rem);border:1px solid #bcd7d0;border-radius:1.3rem;
+  color:#102e43;background:#fffdfa;box-shadow:0 18px 65px #102e4338;
+}
+.sheet::backdrop {background:#061e30a8}
+.sheet .top {display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.sheet h2 {font-size:clamp(1.5rem,5vw,2rem);margin:0}
+.sheet h3 {font-size:1.1rem;margin:1.3rem 0 .25rem;color:#075951}
+.sheet p,.sheet small,.save small {display:block;font-size:.94rem;line-height:1.45;color:#375468;margin:.5rem 0}
+.sheet .warning {background:#fff1db;color:#683807;padding:.3rem .85rem;border-radius:.8rem;margin-top:.9rem}
+.sheet summary {cursor:pointer;min-height:44px;line-height:1.4;padding:.65rem 0;font-weight:650}
+.sheet .warning[open] {padding-bottom:.85rem}
+.sheet .warning p {color:inherit;margin-bottom:0}
+.line {display:grid;grid-template-columns:1fr auto 44px;align-items:center;gap:.35rem;padding:.8rem 0;border-bottom:1px solid #ceded9}
+.line b {font-size:1.1rem;font-variant-numeric:tabular-nums}
+.line small {margin:.2rem 0 0}
+.top button,.line button {border-radius:50%}
+.top button:hover,.line button:hover {background:#e1efeb}
+.sheet .clear {padding:0;text-decoration:underline;text-underline-offset:.18rem}
+.actions {display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.6rem}
+.save {margin:1rem 0 .4rem}
+@media(max-width:520px){
+  .line {grid-template-columns:minmax(0,1fr) 44px}
+  .line button {grid-area:1/2/3}
+  .actions button {width:100%}
+}
+@media print { .sheet,.save,.bar {display:none!important} .sheet::backdrop {background:transparent} }

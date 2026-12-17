@@ -6,6 +6,7 @@ import {calculator,households,monthly} from '../lib/monthly.mjs'
 import {extraScope,calculateExtra,levels} from '../lib/otherEstimates.mjs'
 import useLocalDay from './useLocalDay'
 import styles from './disclosure.module.css'
+import {SaveEstimate} from './VisitEstimates'
 
 type Values=Record<string,string>
 export default function Monthly({id,route}:{id:string,route:string}){
@@ -99,6 +100,7 @@ export default function Monthly({id,route}:{id:string,route:string}){
         'No estimate yet. Check missing or uncertain details with VA.'}
     </div>
     {id==='M66'&&<a href="https://www.opm.gov/policy-data-oversight/pay-leave/salaries-wages/2026/general-schedule/" target="_blank" rel="noopener noreferrer">Verify OPM salary tables ↗</a>}
+    <SaveEstimate id={id} cents={calculated?.cents??estimate?.cents}/>
     <p>These entries stay here and are left out of your checklist.</p>
     <button className="btn secondary" onClick={()=>set({})}>Clear estimate</button>
   </details>

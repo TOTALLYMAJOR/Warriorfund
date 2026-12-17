@@ -1,5 +1,15 @@
 # Private preview verification
 
+## Personal benefits comparison · local
+
+2026-12-17 [FIND] PASS — From f7af384, verified explicit estimate snapshots and separate non-additive groups across the 19 calculator families. Checked with npm test (87 passed), npm run check, npm run build, node tests/summary.browser.mjs --lan and node tests/outcomes.browser.mjs --lan.
+
+Two independent agents reviewed supplied rules. One ran 475 checks including 361 ordered pairs against the initial selection logic. The other reviewed [federal overlap rules](design.md). Their findings led to stale-day rejection and a pension expense warning. The repo suite checks all ordered pairs, zero, invalid values, supported overlaps and daily rollover. No totals or benefit elections are inferred.
+
+The first localhost run passed but LAN navigation reloaded the document and lost five amounts. Inactive dialog controls also affected the read-only check. Scoped rendering and in-document discovery navigation resolved both without changing the gateway. A keyboard test raced heading focus, so the test now waits for the actual focus transition. Verified on primary build NEOo0t66OMdpkXhu1uB6n over password-free HTTPS with six synthetic estimates, four categories, update, removal, zero, clearing, print exclusion, separate checklist export, Back and Forward, housing round trip and reload. Inspected mobile and desktop captures, and ran scoped axe. All nine tool pages and read-only checks passed.
+
+Graph coverage remained incomplete after refresh. Verification uses bounded direct source, automated cases and Chromium simulation. No real financial records, agency award, physical phone acceptance or hosted deployment.
+
 ## Education, SMC, retirement, burial and transportation · local
 
 2026-12-17 [FIND] PASS — From 78ee0d9, added ten scoped calculators to the public disclosure workflow. Checked with npm test (84 passed), npm run check, npm run build, node tests/otherEstimates.browser.mjs and node tests/outcomes.browser.mjs --lan.
