@@ -280,7 +280,7 @@ function FederalList({matches,compact,select,expand,initial,secondary}:{
             {i===0&&!compact&&!secondary&&<Illustration id={topics[f.id].needs[0]}/>}
             <span className="matchReason">{i===0&&!compact&&!secondary&&!f.warning?'Start here · ':''}{m.reason.split(' · ')[0]}</span>
             <strong className="familyTitle">{f.name}</strong>
-            <Disclosure id={f.id}/>
+            <Disclosure id={f.id} route={m.routeId}/>
             {variant&&variant.name!==m.reason&&<span>{variant.name}</span>}
             {f.priority==='Time-sensitive'&&<span className="timingFlag"><Clock3 aria-hidden size={15}/> Check timing</span>}
             {f.warning?<Warning family={f}/>:<span>{i===0&&!compact?f.unsure:f.question}</span>}

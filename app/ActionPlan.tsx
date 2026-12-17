@@ -71,7 +71,7 @@ export default function ActionPlan({items,update,done}:{
         <OutcomeArt id={f.id}/>
         <h3>{shared&&f.id==='H02'?'Find shelter tonight':shared&&f.id==='H11'?'Stay in my home':item.example?.title??f.name}</h3>
         {item.example&&<p>{f.name}</p>}
-        {!support(f.id)&&<Disclosure id={f.id}/>}
+        {!support(f.id)&&<Disclosure id={f.id} route={routeId}/>}
         {support(f.id)&&<p className="federalFine">{support(f.id).label}. {support(f.id).note}</p>}
         {route&&<strong>{route.name}</strong>}
         {f.warning&&<p className="verifyFirst">Confirm with the agency. {f.warning}</p>}

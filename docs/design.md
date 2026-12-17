@@ -1,5 +1,20 @@
 # Private web preview
 
+## Additional estimates · December 17, 2026
+
+Discovery still shows a public figure or rate first. Ten more families now have an optional calculator. Each labels its unit and excludes private inputs and estimates from the checklist. The updated catalog split is 24 published figures or formulas, 6 variable rate schedules and 228 qualitative descriptions. Coverage counts describe the public disclosure type, not eligibility or calculator completeness.
+
+| Family | How to check the calculation |
+| --- | --- |
+| E01 | [Post-9/11](https://www.va.gov/education/benefit-rates/post-9-11-gi-bill-rates/) private US college tuition paid to the school at 100% with enough entitlement. Subtract prior academic-year usage from the cap, then limit by net charges. Expires July 31, 2027. |
+| E03, E04, E06 | Full-month college rates for [MGIB-AD](https://www.va.gov/education/benefit-rates/montgomery-active-duty-rates/), [MGIB-SR](https://www.va.gov/education/benefit-rates/montgomery-selected-reserve-rates/) and [DEA](https://www.va.gov/education/benefit-rates/chapter-35-rates/). Use the actual full, three-quarter or half-time table through September 2027. Exclude active-duty caps and supplements. |
+| D15 | [SMC](https://www.va.gov/disability/compensation-rates/special-monthly-compensation-rates/) base rates from December 2026 for ten levels and two households. No stacking with ordinary compensation. K, Q, children, parents and supplements require separate review. |
+| T11, T12 | [DoD financial regulation](https://comptroller.war.gov/Portals/45/documents/fmr/current/07b/07b_03.pdf) chapter 3, sections 2.8–2.9 and reserve table notes. Use whole credited active years or points divided by 360 rounded to hundredths. Round the percentage to hundredths, then round gross dollars down. Require [approved excess service credit](https://uscode.house.gov/us/usc/t10/s1409/) above 30 years. Calculator bounds are not eligibility cutoffs. Check again by March 16, 2027. |
+| B07, B09 | [VA burial schedule](https://www.va.gov/burials-memorials/veterans-burial-allowance/) and [38 CFR 3.1704–3.1707](https://www.govinfo.gov/content/pkg/CFR-2025-title38-vol1/xhtml/CFR-2025-title38-vol1-part3-subpartB.html). Use the date of death and lower of eligible cost or limit for planning. Private plot eligibility is separate. Nonservice and private plot schedules cover FY 2024–2027. |
+| M44 | [VA mileage](https://www.va.gov/resources/reimbursed-va-travel-expenses-and-mileage-rate/) for approved Veteran personal vehicle trips. Subtract up to six [one-way deductions](https://www.govinfo.gov/content/pkg/CFR-2025-title38-vol2/pdf/CFR-2025-title38-vol2-sec70-31.pdf) per calendar month. Approximate nearest cent, excluding meals, lodging, caregiver and special transport. Recheck by March 16, 2027. |
+
+Update public labels and calculations together in `lib/financial.mjs` and `lib/otherEstimates.mjs`. Verify boundary cases in `tests/otherEstimates.test.mjs` before extending any rate window.
+
 ## Monthly estimates and coverage · December 17, 2026
 
 The optional monthly calculation extends the housing approach. Keep public amounts or the kind of assistance in discovery. In details, expand the calculation only on request. Changing program or route resets it. Keep estimate inputs out of plan text and print. Leave urgent contacts first and preserve agency checks on guarded families.

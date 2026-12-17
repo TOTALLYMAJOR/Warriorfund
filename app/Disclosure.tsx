@@ -7,7 +7,8 @@ import styles from './disclosure.module.css'
 
 export default function Disclosure({id,detail=false,answers,noteOnly=false,route}:{id:string,detail?:boolean,answers?:Record<string,string>,noteOnly?:boolean,route?:string}){
   const day=useLocalDay()
-  const row=published(id,day,answers)
+  const row=published(id,day,answers??{route:route??''})
+  if(!detail&&!applies(id,route))return null
   if(detail&&day&&checkRates(id)&&(!row||!applies(id,route)))return <span className={styles.value}>Check the current amount for this situation with the agency.</span>
   if(!row){
     const value=support(id)

@@ -7,10 +7,10 @@ const day='2026-12-17'
 test('Only verified families get public figures or payment factors, never an estimate',()=>{
   const catalog=JSON.parse(readFileSync(new URL('../lib/federal-catalog.generated.json',import.meta.url)))
   const rows=catalog.families.map(f=>published(f.id,day)).filter(Boolean)
-  assert.equal(rows.filter(r=>r.variable).length,5)
-  assert.equal(rows.filter(r=>!r.variable).length,21)
+  assert.equal(rows.filter(r=>r.variable).length,6)
+  assert.equal(rows.filter(r=>!r.variable).length,24)
   for(const row of rows){
-    assert.match(row.source,/^https:\/\/(?:www\.(?:va|govinfo)|www\.caregiver\.va)\.gov\//)
+    assert.match(row.source,/^https:\/\/(?:www\.(?:va|govinfo)|www\.caregiver\.va|comptroller\.war)\.gov\//)
     assert.doesNotMatch(row.text,/your estimate|you qualify|you will receive/i)
     assert.ok(!row.variable||!row.text.includes('$'))
   }

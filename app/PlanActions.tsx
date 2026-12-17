@@ -30,7 +30,7 @@ export function DownloadPlan({ordered,sharedHousing}:{ordered:Task[],sharedHousi
       lines.push((i+1)+'. '+(t.example?.title??f.name))
       if(t.example)lines.push(f.name)
       if(route)lines.push(route.name)
-      const row=applies(f.id,t.routeId)?published(f.id,day):undefined
+      const row=applies(f.id,t.routeId)?published(f.id,day,{route:t.routeId??''}):undefined
       if(row)lines.push(row.kind+' · '+row.text,row.note,row.source)
       const value=support(f.id)
       if(value)lines.push(value.label+'. '+value.note)

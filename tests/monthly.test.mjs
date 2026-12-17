@@ -12,7 +12,7 @@ test('Every catalog family has exactly one published or nonnumeric disclosure',(
   const {families}=JSON.parse(readFileSync(new URL('../lib/federal-catalog.generated.json',import.meta.url)))
   const ids=groups.flatMap(([ids])=>ids.split(' '))
   assert.equal(families.length,258)
-  assert.equal(ids.length,232)
+  assert.equal(ids.length,228)
   assert.equal(new Set(ids).size,ids.length)
   for(const {id} of families)assert.equal(Number(!!published(id,day))+Number(!!support(id)),1,id)
 })

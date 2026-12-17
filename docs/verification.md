@@ -1,5 +1,15 @@
 # Private preview verification
 
+## Education, SMC, retirement, burial and transportation · local
+
+2026-12-17 [FIND] PASS — From 78ee0d9, added ten scoped calculators to the public disclosure workflow. Checked with npm test (84 passed), npm run check, npm run build, node tests/otherEstimates.browser.mjs and node tests/outcomes.browser.mjs --lan.
+
+Three parallel reviewers independently derived [federal comparison cases](design.md) and checked supplied tables or formulas. The 12 education cells and 20 SMC entries matched. Tested prior tuition, unsupported routes, expiry, separate plot costs, VA payment confirmation, fiscal years, mileage waiver and sixth deduction. A conflicting fractional-service example in the DoD tables led to whole active years only. Added a separate hold for credit above 30 years. Reserve points retain the DoD rounding steps.
+
+Build GoUJKqxGnzrufNxV-n1Qf served all nine tools over password-free LAN HTTPS. Replayed synthetic 360px keyboard and scoped axe tests on loopback and LAN. Outputs in dollars were E01 908.34, E03 1582.50, E04 253, E06 1281, D15 4794.74, T11 3000, T12 1578, B07 1002, B09 1032 and M44 13.60. The retirement checklist excluded entered pay and estimated results. Inspected mobile tuition, burial, mileage and retirement renders. Also ran federal, discovery, housing, visit, financial and monthly browser regressions during development.
+
+The graph reported stale metadata and excluded generated data after a refresh. Direct source and runtime evidence cover the tested scope. No physical phone acceptance, individual award decision or hosted deployment.
+
 ## Monthly estimates and family coverage · local
 
 2026-12-17 [FIND] PASS — From 7ba9d2f, extended disclosure to all 258 families and added five scoped monthly calculations. Checked with npm test (78 passed), npm run check, npm run build, node tests/monthly.browser.mjs, node tests/financial.browser.mjs and node tests/outcomes.browser.mjs --lan.
