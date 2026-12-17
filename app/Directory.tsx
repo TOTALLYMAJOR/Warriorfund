@@ -6,7 +6,7 @@ import Explorer from './Explorer'
 import Miniature from './Miniature'
 import {Answer, NeedGuide, References, type Topic} from './NeedGuide'
 import {entries,discover,groupOf} from '../lib/discovery.mjs'
-import FederalFinder,{federalSearch,isImmediate,Picks} from './FederalFinder'
+import FederalFinder,{Browse,federalSearch,isImmediate,Picks} from './FederalFinder'
 import {exampleFor} from '../lib/federal-examples.mjs'
 import {OutcomeAssets} from './FederalExamples'
 
@@ -35,6 +35,7 @@ const categories=['All',...new Set(entries.map(t=>t[3]))]
 export default function Directory({home=false}:{home?:boolean}){
  const [q,setQ]=useState(''),[cat,setCat]=useState('All')
  const [guide,setGuide]=useState<Topic|'start'|null>(null)
+ const [browsing,browse]=useState(false)
  const [finding,setFinding]=useState(false)
  const [audience,prioritize]=useState('')
  const [event,setEvent]=useState<number>()
@@ -82,7 +83,14 @@ export default function Directory({home=false}:{home?:boolean}){
    setCat('All')
    focusResults()
  }
+ function explore(){
+   setQ('')
+   browse(true)
+   find()
+   requestAnimationFrame(()=>window.scrollTo(0,0))
+ }
  function clear(){
+   browse(false)
    prioritize('')
    setFinding(false)
    setGuide(null)
@@ -105,8 +113,9 @@ export default function Directory({home=false}:{home?:boolean}){
  onChange={e=>{setGuide(null);setQ(e.target.value)}} aria-label="Search benefits and tools" placeholder="Try trouble getting up stairs"/>
  {q&&<button type="button" aria-label="Clear search" onClick={()=>{setQ('');prioritize('');setGuide(null);ref.current?.focus()}}><X/></button>}<button type="submit" className="btn">Search</button></form>
  {!!plan.length&&<button className="planShortcut" onClick={()=>document.getElementById('my-steps')?.focus()}>My next steps ({plan.length}) <ArrowRight size={16} aria-hidden/></button>}
- {popular&&<div className="promises">
+ {popular&&<div className="promises" style={{marginTop:12}}>
    <button className="chooseGuide findFederal" onClick={find}>Find my benefits <ArrowRight aria-hidden/></button>
+   <button className="chooseGuide" onClick={explore}>Explore all benefits <ArrowRight aria-hidden/></button>
    <button className="chooseGuide" aria-expanded={ideas} onClick={()=>{setIdeas(!ideas);setEvent(undefined);if(!ideas)requestAnimationFrame(()=>document.getElementById('hidden-ideas')?.focus())}}>Benefits you might miss</button>
    <div className="entryLinks"><a href="/tools">Explore free tools <ArrowRight aria-hidden/></a></div>
  </div>}
@@ -135,7 +144,7 @@ export default function Directory({home=false}:{home?:boolean}){
  {!home&&!guided&&!finding&&<div className="actions filters">{categories.map(c=><button key={c} aria-pressed={cat===c} onClick={()=>setCat(c)}>{c}</button>)}</div>}
  <div className="headingRow"><h2 className={finding?'sr-only':''} tabIndex={-1} id="results" aria-live="polite">{status}</h2>
  {finding?<button onClick={clear}>Close finder</button>:!guided&&(q||cat!=='All')&&<button onClick={clear}>Clear filters</button>}</div>
- {guided?<NeedGuide plan={steps} key={guide??q} find={find} initial={guided==='start'?undefined:guided} close={()=>{
+ {browsing?<Browse query={q} reset={()=>setQ('')} audience={audience} prioritize={prioritize} plan={steps}/>:guided?<NeedGuide plan={steps} key={guide??q} find={find} initial={guided==='start'?undefined:guided} close={()=>{
    if(group)setQ('')
    setGuide(null)
    requestAnimationFrame(()=>{(trigger.current??ref.current)?.focus()})
@@ -154,7 +163,7 @@ export default function Directory({home=false}:{home?:boolean}){
  <Miniature index={i}/>
  <div><h3>{row[1]}</h3><p><span className="purpose">{row[2]}</span><span className="shortPurpose">{mobilePurpose[row[0]]}</span></p></div><ArrowRight aria-hidden="true" className="go"/></a>
  })}</div>}
- {showFederal&&!(finding&&answer&&!hits.length)&&<FederalFinder key={q+':'+searchId}
+ {showFederal&&!(finding&&answer&&!hits.length)&&<FederalFinder explore={explore} key={q+':'+searchId}
    audience={audience} prioritize={prioritize} plan={steps} hits={hits} query={q} compact={!!direct||(!finding&&!!items.length)}
    show={label=>{setQ(label);find()}} notice={()=>open('notice')} expand={find} clearQuery={()=>{if(active){setQ('');setFinding(true)}focusResults()}}/>}
  {!home&&!finding&&!q.trim()&&<aside className="strip"><BookOpen size={32}/><div><h2>Helping someone else?</h2><p>Prepare a clean, printable guide for a veteran or family member.</p></div><a className="btn secondary" href="/resources">Explore resources <ArrowRight/></a></aside>}

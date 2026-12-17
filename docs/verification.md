@@ -1,5 +1,11 @@
 # Private preview verification
 
+## Continuous benefit directory · local
+
+2026-12-17 [FIND] PASS — From a3e0a26, first verified V01, V03, H41 and M66 in an isolated four-family build, then expanded to 258 unique previews with 44 warnings. Checked with npm test, npm run check, npm run build, node tests/browse.browser.mjs --lan and federal and discovery browser suites.
+
+The original mobile flow required 43 expansion actions to expose all rows. The new home action opens the whole directory. Synthetic Chrome covered first and last results, all outcome and HTTPS link presence, topic and warning filters, zero-result recovery, focus after full guide, touch, keyboard, reduced motion, width checks from 320 to 1280 and axe on the list. Presence checks do not revalidate all federal claims or live link destinations. No hosted deployment or user testing.
+
 ## Vehicle estimates · local
 
 2026-12-17 [AUTO] PASS — From ed4a455, one keyboard timeout followed Back on the primary LAN build. After waiting for heading focus after Back, Start over and Continue, three consecutive mobile journeys passed. Checked with node tests/vehicle.browser.mjs --lan.

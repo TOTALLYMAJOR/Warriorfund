@@ -1,5 +1,7 @@
 'use client'
 
+import {outcomes} from '../lib/browseOutcomes'
+import styles from './browse.module.css'
 import Disclosure from './Disclosure'
 
 import {useEffect,useRef,useState} from 'react'
@@ -297,8 +299,94 @@ function FederalList({matches,compact,select,expand,initial,secondary}:{
   </>
 }
 
-type Options={show:(label:string)=>void,audience:string,prioritize:(role:string)=>void,plan:PlanControls,query:string,hits:Match[],compact:boolean,expand:()=>void,clearQuery:()=>void,notice:()=>void}
-export default function FederalFinder({query,hits,compact,expand,clearQuery,notice,plan,audience,prioritize,show}:Options){
+function SearchReturn(){
+  const [deep,setDeep]=useState(false)
+  useEffect(()=>{
+    function update(){setDeep(window.scrollY>window.innerHeight)}
+    update()
+    window.addEventListener('scroll',update,{passive:true})
+    return ()=>window.removeEventListener('scroll',update)
+  },[])
+  return deep?<button className={styles.jump} onClick={()=>{
+    document.querySelector<HTMLInputElement>('.search input')?.focus({preventScroll:true})
+    window.scrollTo(0,0)
+  }}>Back to search and filters ↑</button>:null
+}
+
+export function Browse({query,reset,plan,audience,prioritize}:{query:string,reset:()=>void,plan:PlanControls,audience:string,prioritize:(role:string)=>void}){
+  const [need,setNeed]=useState('')
+  const [held,filter]=useState(false)
+  const [item,pick]=useState<Match>()
+  const matches:Match[]=matchFamilies(families,{query,need:need||undefined,audience,guardedOnly:held})
+  const phrase=query.trim().toLowerCase()
+  const included=new Set(matches.map(m=>m.id))
+  const extra:Match[]=phrase.length>=3?matchFamilies(families,{need:need||undefined,audience,guardedOnly:held}):[]
+  const rows=matches.concat(extra.filter(m=>!included.has(m.id)&&outcomes[m.id].toLowerCase().includes(phrase)))
+  const flags=rows.filter(m=>index.get(m.id)?.warning).length
+  useEffect(()=>{pick(undefined)},[query])
+  function clear(){
+    setNeed('')
+    filter(false)
+    prioritize('')
+    reset()
+  }
+  return <section className="federal" aria-label="Explore all benefits">
+    {item&&<Trail initial={item} plan={plan} back={()=>{
+      pick(undefined)
+      requestAnimationFrame(()=>document.querySelector<HTMLElement>('[data-preview="'+item.id+'"] summary')?.focus())
+    }}/>}
+    <div hidden={!!item} className={styles.browse}>
+      <h2 tabIndex={-1}>Explore all benefits</h2>
+      <p>Open any program to see what it offers. No answers needed.</p>
+      <div className={styles.filters}>
+        <select aria-label="Filter by need" value={need} onChange={e=>setNeed(e.target.value)}>
+          <option value="">All needs</option>
+          {needs.map(n=><option key={n.id} value={n.id}>{n.label}</option>)}
+        </select>
+        <select aria-label="Show first for" value={audience} onChange={e=>prioritize(e.target.value)}>
+          <option value="">Everyone</option>
+          {audiences.map(a=><option key={a.id} value={a.id}>{a.label} first</option>)}
+        </select>
+      </div>
+      <div className={styles.count}>
+        <strong role="status">{rows.length} {rows.length===1?'program':'programs'}</strong>
+        {(flags>0||held)&&<button aria-pressed={held} onClick={()=>filter(!held)}>{held?'Show all results':'Check with agency ('+flags+')'}</button>}
+        {(need||held||query||audience)&&<button onClick={clear}>Reset filters</button>}
+      </div>
+      {!rows.length&&<p><strong>No matching benefits</strong> · Try a shorter phrase or reset filters.</p>}
+      {rows.some(m=>isImmediate(m.id))&&<UrgentLinks/>}
+      <div id="browse-list">
+        {rows.map(m=>{
+          const f=index.get(m.id)!
+          const immediate=isImmediate(f.id)
+          return <details className={styles.row} key={m.id} data-preview={m.id}>
+            <summary>
+              <span className={styles.title}>{f.name}</span>
+              <ChevronDown aria-hidden size={20}/>
+              <span>{outcomes[f.id]}</span>
+              {f.priority==='Time-sensitive'&&<span className="timingFlag"><Clock3 aria-hidden size={15}/> Check timing</span>}
+              <Disclosure id={f.id} route={m.routeId}/>
+              {f.warning&&<Warning family={f}/>}
+            </summary>
+            <div className={styles.preview}>
+              {immediate?<Contact family={f}/>:<>
+                <strong>{f.question}</strong>
+                <p>{f.unsure}</p>
+                <a href={f.url} target="_blank" rel="noopener noreferrer">{f.authority} guidance <span className="sr-only">(opens in a new tab)</span>↗</a>
+              </>}
+              {['V01','V03','H41','H42','H43','H46'].includes(f.id)&&<a href={f.id.startsWith('V')?'/tools/auto#vehicle-guide':'/tools/housing#housing-guide'}>Check an estimate <ArrowRight size={16} aria-hidden/></a>}
+              <button className="btn secondary" onClick={()=>pick(m)}>View full guide <ArrowRight size={17} aria-hidden/></button>
+            </div>
+          </details>
+        })}
+      </div>
+      {rows.length>8&&<SearchReturn/>}
+    </div>
+  </section>
+}
+
+type Options={explore:()=>void,show:(label:string)=>void,audience:string,prioritize:(role:string)=>void,plan:PlanControls,query:string,hits:Match[],compact:boolean,expand:()=>void,clearQuery:()=>void,notice:()=>void}
+export default function FederalFinder({explore,query,hits,compact,expand,clearQuery,notice,plan,audience,prioritize,show}:Options){
   const [checking,check]=useState(false)
   const [need,setNeed]=useState('')
   const [guardedOnly,limit]=useState(false)
@@ -339,6 +427,7 @@ export default function FederalFinder({query,hits,compact,expand,clearQuery,noti
     })
   }
   function choose(need:string){
+    if(need==='all'&&!searching)return explore()
     requestGoal('')
     setMoreResults(false)
     shown.current=3

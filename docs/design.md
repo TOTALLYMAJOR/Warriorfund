@@ -1,5 +1,11 @@
 # Private web preview
 
+## Browse without screening · December 17, 2026
+
+FIND gives Explore all benefits equal access from home beside Find my benefits. Both paths share federal family IDs, rates, warnings, official links and full guides. The existing warm background, ink headings and green actions carry through. The compact list shows an outcome before any question. Native disclosures open independently with a pale teal background and a rotating arrow when motion is allowed. Search matches existing terms and phrases in the short descriptions. A need narrows results and a role prioritizes them. Reset filters recovers from an empty result.
+
+Keep public figures separate from estimates. Show agency cautions before expansion and urgent contacts within reach. Full guide returns to the open row, preserving filters and keyboard focus. The search shortcut appears after scrolling one screen. No new storage, identity or external data service. Mobile proof in output/playwright/browse-{home,start,auto,deep}.png from tests/browse.browser.mjs. Owner acceptance remains separate.
+
 ## Vehicle assistance · December 17, 2026
 
 AUTO uses the existing housing questions, calculation, print and download flow. Choose buying or adapting. Keep both reachable from federal discovery and retain the timing checklist. My estimates saves one amount per benefit for the visit. V01 goes to the seller. V03 covers one equipment line plus eligible labor, reimbursed or paid directly. Repeat calculations replace the same line. Show a duplicate-cost reminder and no total.
