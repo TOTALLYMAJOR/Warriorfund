@@ -64,7 +64,7 @@ try{
   await button('Close suggestions').click()
   await button('Find my benefits').click()
   await button('Help me choose · 4 questions').click()
-  for(const answer of ['Not sure','I have a rating','Someone helps care for me','Getting around']){
+  for(const answer of ['Myself as a veteran or service member','I’ve left service','Someone helps care for me','Getting around']){
     await button(answer).press('Enter')
   }
   assert.equal(await page.locator('[data-pick]').count(),3)
@@ -77,7 +77,22 @@ try{
   await page.locator('[data-pick="M57"]').click()
   await page.locator('[data-family="M57"] h2:focus').waitFor()
   await button('Close finder').click()
-  for(const [phrase,id] of [['trouble getting up stairs','H46'],['help paying a caregiver','M66'],['covering medical travel','M44'],['my wife needs hospice','M60'],['my spouse has terminal cancer','M60'],
+  for(const [answers,id,route] of [
+    [['I need benefits for a spouse or child','A spouse','Yes','Health coverage'],'M69','M69'],
+    [['I lost someone','My spouse','I paid funeral costs','Monthly income'],'P12','P12']
+  ]){
+    await button('Find my benefits').click()
+    await button('Help me choose · 4 questions').click()
+    for(const answer of answers)await page.locator('.quickAnswers').getByRole('button',{name:answer,exact:true}).press('Enter')
+    await page.locator('[data-pick="'+id+'"]').click()
+    assert.equal(await detail.locator('select').inputValue(),route)
+    assert.equal(await detail.locator('button[aria-pressed=true]').count(),0)
+    await button('Close finder').click()
+  }
+  for(const [phrase,id] of [['I get out next month and don’t have work','W20'],['I have less money coming in','P01'],
+    ['my disability means I need to change jobs','W01'],['my disability rating went up','M22'],['I can’t climb my stairs','H46'],['my income dropped','P01'],
+    ['I need retraining because of my disability','W01'],['I am leaving the military without a job','W20'],
+    ['My spouse needs health insurance','M69'],['I drive my dad to his VA appointments','M44'],['trouble getting up stairs','H46'],['help paying a caregiver','M66'],['covering medical travel','M44'],['my wife needs hospice','M60'],['my spouse has terminal cancer','M60'],
     ['I was diagnosed with cancer','M01'],['going to college','E01'],['military caregiver leave','C07'],
     ['protect time off work','C07'],['Stay in my home','H11']]){
     await field.fill(phrase)

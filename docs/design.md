@@ -1,6 +1,6 @@
 # Private web preview
 
-The optional four-question check uses broad situations and includes “Not sure” throughout. Prioritize one idea per answer, starting with the current need. Show up to three and disclose the rest. Do not score qualification. A landmark previews two ideas on hover, focus or touch. The destination opens the tool with related suggestions. Keep direct keyboard links and preserve the non-script fallback.
+The four-question check starts with the visitor’s situation. Caregivers, relatives and survivors can answer without claiming they served. Use role-specific questions with “Not sure” throughout. Lead with up to three ideas for the current need, then disclose more. Do not infer financial need from leaving service. Carry a known relationship into the editable program option without answering eligibility questions. Keep existing keyboard, focus, type, color and responsive treatments. A landmark previews two ideas on hover, focus or touch. The destination opens the tool with related suggestions. Keep direct keyboard links and preserve the non-script fallback.
 
 ## Guided exploration · December 16, 2026
 

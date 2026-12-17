@@ -5,7 +5,7 @@ import {ArrowLeft,ArrowRight,ChevronDown,Clock3,LockKeyhole} from 'lucide-react'
 import catalog from '../lib/federal-catalog.generated.json'
 import {CaseStep,Examples,OutcomeChoices} from './FederalExamples'
 import {exampleFor} from '../lib/federal-examples.mjs'
-import {relatedPrograms} from '../lib/federal-connections.mjs'
+import {relatedPrograms,shortlist} from '../lib/federal-connections.mjs'
 import {matchFamilies} from '../lib/federal-match.mjs'
 import {audiences,needs,topics} from '../lib/federal-needs.mjs'
 import FederalDetail,{Contact,Warning} from './FederalDetail'
@@ -73,32 +73,47 @@ function UrgentLinks(){
   </aside>
 }
 
-type Picks={ids:string[],plan:PlanControls}
+type Picks={ids:string[],plan:PlanControls,answers?:string[]}
+function suggestedRoute(id:string,[role,relation,,goal]:string[]){
+  if(role==='loss'){
+    if(id==='M69')return 'M70'
+    if(id==='P12')return ({partner:'P12',child:'P14',parent:'P15'} as Record<string,string>)[relation]
+    if(id==='P02')return relation==='partner'?'P02':relation==='child'?'P03':undefined
+  }
+  if(id==='M69'&&(role==='family'||goal==='dependents'))return 'M69'
+}
 const reasons:Record<string,string>={
+  E01:'If you want to retrain, check whether your service can help pay for school or training.',
+  C06:'If you need job training, ask about priority access for veterans and eligible spouses.',
+  M32:'If you have CHAMPVA or VA health care, check the cost of optional dental insurance.',
+  M65:'If you help a veteran, ask about caregiver training and peer support.',
+  B01:'If you’re planning a burial, ask a national cemetery about arrangements.',
+  P23:'If a claim was open when someone died, ask promptly about continuing it or recovering unpaid benefits.',
+  P02:'For a surviving spouse or child, check wartime service and financial limits for a survivor pension.',
   M57:'When someone needs a break, short-term care can give them time off.',
   M66:'If a family member provides daily personal care, ask about a caregiver stipend.',
-  C07:'If work gets in the way of caring for a veteran, check military caregiver leave.',
+  C07:'If you need time off to care for a veteran, ask HR about job-protected unpaid leave and family relationship rules.',
   H46:'If stairs or a bathroom are hard to use, ask about medically necessary home changes.',
   H41:'If a service-connected disability limits access, check grants for adapting a home.',
-  M44:'If appointments cost you money, check travel reimbursement.',
+  M44:'If you drive to VA care, ask about mileage reimbursement and when a companion’s travel counts.',
   M47:'If getting to VA care is hard, ask about a ride.',
   S06:'If your activity needs special equipment, ask about a prescription for adaptive gear.',
   V05:'If driving has changed, ask about an assessment and training.',
   M01:'If your health changed, check access to VA health care.',
-  M69:'If your family needs health coverage, check who CHAMPVA covers.',
+  M69:'For health coverage, ask whether the veteran’s permanent and total service-connected disability or a survivor or caregiver rule applies.',
   P01:'If income fell, check wartime service, age or disability and financial limits for a pension.',
   P04:'If you need daily help, ask about an extra payment with a VA pension.',
   C11:'If you receive a VA pension, check for a phone or internet discount.',
   P12:'After a death, check whether survivors can receive monthly support.',
   B07:'If you paid funeral costs, ask which expenses VA may cover.',
-  E06:'If a spouse or child is studying, check education support tied to disability or loss.',
+  E06:'A spouse or child may get help with school or training after a permanent and total service-connected disability or a qualifying loss.',
   I04:'When military coverage ends, check the deadline to switch life insurance.',
   T06:'When service ends, ask whether your family has temporary health coverage.',
   W20:'If you are leaving service without a job, check unemployment support.',
   D01:'If a condition is tied to service, check compensation and evidence requirements.',
   W01:'If a service-connected condition affects work, check training and employment support.',
   E30:'If a disability is total and permanent, check federal student loan discharge.',
-  M22:'If your rating changed, check which VA dental care rules apply.'
+  M22:'If your rating changed, ask a VA dental clinic which treatment rules apply.'
 }
 export const bundles:Record<string,string[]>={
   housing:['H46','M57','P04'],auto:['M44','V05','S06'],
@@ -134,7 +149,7 @@ function Trail({initial,plan,back,preferred=false}:{initial:Match,plan:PlanContr
       }:undefined}
       back={back}/>
 }
-export function Picks({ids,plan}:Picks){
+export function Picks({ids,plan,answers=[]}:Picks){
   const [item,pick]=useState<Match>()
   const root=useRef<HTMLDivElement>(null)
   return <div className="federal picks" ref={root}>
@@ -145,40 +160,61 @@ export function Picks({ids,plan}:Picks){
       const family=index.get(id)!
       return <div key={id}>
         {i<2&&<h3>{i?'Worth checking':'Start here'}</h3>}
-        <button data-pick={id} onClick={()=>pick({id,reason:reasons[id]})}>
-          <span><strong>{family.name}</strong>{reasons[id]}</span><ArrowRight aria-hidden size={18}/>
+        <button data-pick={id} onClick={()=>pick({id,reason:reasons[id],routeId:suggestedRoute(id,answers)})}>
+          <span><strong>{family.name}</strong>{reasons[id]}{family.warning&&<small> Confirm with the agency.</small>}</span><ArrowRight aria-hidden size={18}/>
         </button>
       </div>
     })}
   </div>
 }
 
-const questions=[
-  ['Where are you in your service?', ['I’ve left service','P01'],['I’m leaving soon','I04','T06'],['I’m still serving','T06']],
-  ['What’s happening with a disability claim?', ['I have a rating','W01','M22'],['I’m waiting for a decision','D01'],['I haven’t filed','D01']],
-  ['Who else is involved?', ['Someone helps care for me','M57','M66'],['I care for a veteran','C07','M57'],['A spouse or child','M69','E06'],['Just me']],
-  ['What would help most?', ['Getting around','M44','H46'],['Covering everyday costs','P01','C11'],['Help with daily care','P04','M57'],['Finding work','W01']]
+const who=['Which situation fits you best?',{
+  veteran:'Myself as a veteran or service member',carer:'I care for a veteran',family:'I need benefits for a spouse or child',loss:'I lost someone'
+}] as const
+const veteran=[
+  ['Where are you in your service?',{left:'I’ve left service',leaving:'I’m leaving soon',serving:'I’m still serving'}],
+  ['What else should we consider?',{rated:'I have a disability rating',applied:'I’m waiting for a decision',help:'Someone helps care for me',family:'I have a spouse or child'}],
+  ['What would help most?',{mobility:'Getting around',costs:'Covering everyday costs',care:'Help with daily care',work:'Finding work or retraining',dependents:'Benefits for my family'}]
 ] as const
+const paths:Record<string,readonly (readonly [string,Record<string,string>])[]>={
+  veteran,
+  carer:[
+    ['Who do you care for?',{partner:'My spouse or partner',parent:'My parent',other:'Someone else'}],
+    ['What takes the most time?',{daily:'Helping at home',working:'Balancing care and work',driving:'Driving to appointments'}],
+    ['What would help you most?',{break:'I need a break',leave:'Time off work',support:'Help paying for care',travel:'Rides or travel costs'}]
+  ],
+  family:[
+    ['Who needs support?',{partner:'A spouse',child:'A child',both:'Both'}],
+    ['Has the veteran received a disability rating?',{rated:'Yes',unfiled:'No',applied:'Waiting for a decision'}],
+    ['Where should we start?',{coverage:'Health coverage',study:'School or training',familyWork:'Finding work',care:'Help with daily care'}]
+  ],
+  loss:[
+    ['Who did you lose?',{partner:'My spouse',child:'My parent',parent:'My child',other:'Someone else'}],
+    ['What needs attention?',{paid:'I paid funeral costs',claim:'A claim was still open',planning:'I’m arranging a burial'}],
+    ['What would help most?',{survivor:'Monthly income',funeral:'Burial or funeral expenses',pending:'An unfinished claim',coverage:'Family health coverage'}]
+  ]
+}
 function QuickCheck({plan,exit}:{plan:PlanControls,exit:()=>void}){
-  const [answers,set]=useState<string[][]>([])
+  const [answers,set]=useState<string[]>([])
+  const questions=[who,...(paths[answers[0]]??veteran)]
   const question=questions[answers.length]
   const heading=useRef<HTMLHeadingElement>(null)
-  function step(next:string[][]){
+  function step(next:string[]){
+    expand(false)
     set(next)
     requestAnimationFrame(()=>heading.current?.focus())
   }
-  const priorities=answers.slice().reverse()
-  const ids=[...new Set([...priorities.flatMap(row=>row.slice(0,1)),...priorities.flat()])]
+  const ids:string[]=shortlist(answers)
   const [expanded,expand]=useState(false)
   return <div className="quickCheck">
     <p className="eyebrow">{question?'Question '+(answers.length+1)+' of 4':'Your starting points'}</p>
     <h2 ref={heading} tabIndex={-1}>{question?question[0]:ids.length?'Benefits to explore':'A few ideas to explore'}</h2>
     <p className="federalFine">{question?'Your choices stay on this page. You can skip any question.':'These are suggestions. Only the agency can confirm eligibility.'}</p>
     {question?<div className="quickAnswers">
-      {question.slice(1).map(option=><button key={option[0]} onClick={()=>step([...answers,[...option].slice(1)])}>{option[0]}</button>)}
-      <button onClick={()=>step([...answers,[]])}>Not sure</button>
+      {Object.entries(question[1]).map(([key,label])=><button key={key} onClick={()=>step([...answers,key])}>{label}</button>)}
+      <button onClick={()=>step([...answers,'unsure'])}>Not sure</button>
     </div>:<>
-      <Picks ids={ids.length?ids.slice(0,expanded?ids.length:3):['M44','M57','H46']} plan={plan}/>
+      <Picks answers={answers} ids={ids.length?ids.slice(0,expanded?ids.length:3):['M44','M57','H46']} plan={plan}/>
       {ids.length>3&&<button className="moreFederal" aria-expanded={expanded} onClick={()=>expand(!expanded)}>
         {expanded?'Show fewer ideas':'More from my answers · '+(ids.length-3)}
       </button>}

@@ -90,7 +90,18 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred,rel
   },[family.id,attempt])
 
   const route=detail?.routes.find(r=>r.id===(multiple?routeId:family.id))
-  const step=stepFor(family,detail,choice,routeId||undefined)
+  const guidance=stepFor(family,detail,choice,routeId||undefined)
+  // A relationship can narrow the question. Only the visitor can choose an action.
+  const check:Record<string,string>={
+    M69:'Ask CHAMPVA to check spouse or child coverage against the veteran’s disability decision and any TRICARE eligibility.',
+    M70:'Ask CHAMPVA which survivor rules apply and what proof of relationship you need.',
+    P12:'Ask VA to check surviving spouse compensation. Have your marriage record and the death certificate handy if available.',
+    P14:'Ask VA which child and school records are needed for survivor compensation.',
+    P15:'Ask VA about survivor compensation for parents and what income and relationship records to gather.',
+    E06:'Ask VA education services to check Chapter 35 for a spouse or child before choosing a school or training program.'
+  }
+  const prompt=check[multiple?routeId:family.id]
+  const step=prompt&&!choice&&!family.warning?{...guidance,text:prompt}:guidance
   const specific=choice==='yes'&&!!route?.action&&canGuide
   const primary=!multiple||routeId===family.id
   const prepare=primary?detail?.documents:undefined

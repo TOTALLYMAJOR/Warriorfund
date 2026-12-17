@@ -29,7 +29,7 @@ const lifeEvents=[
   {label:'A family member helps care for me',icon:Heart,ids:['M57','M66','C07']},
   {label:'My income dropped',icon:BriefcaseBusiness,ids:['P01','C11']},
   {label:'I care for a parent or child',icon:Heart,ids:['C07','M57','M69']},
-  {label:'My disability rating went up',icon:Mail,ids:['M22','W01','E30']}
+  {label:'My disability rating went up',icon:Mail,ids:['M22','E06','M69']}
 ]
 const categories=['All',...new Set(entries.map(t=>t[3]))]
 export default function Directory({home=false}:{home?:boolean}){

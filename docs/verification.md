@@ -1,5 +1,30 @@
 # Private preview verification
 
+## Guided discovery simulations · December 16, 2026 · local
+
+2026-12-16 [QA] PASS — From 515db2f, two independent reviewers exceeded the separate 9.5/10 thresholds on candidate SBMzit_v8OyCr815fjsFx. Checked with npm test, npm run check, npm run build, node tests/visit.browser.mjs, node tests/federal.browser.mjs and node tests/discovery.browser.mjs on isolated loopback ports.
+
+Each reviewer selected five situations and discovery targets before the baseline, then repeated them in Chrome at 390px. Find my benefits → Help me choose → four responses → first three suggestions → detail → back. Each case allowed 3 points for relevant early results, 1 for unexpected help, 2 for fit, and 1 each for reasons, next step, ease and recovery. Each score is the mean of that reviewer’s five cases. Search and life events were secondary probes.
+
+| Reviewer and situation | Before | First revision | Final | First suggestions in order |
+|---|---:|---:|---:|---|
+| Veteran leaving without work | 7 | 10 | 10 | W20 T06 I04 |
+| Rating change with family | 6 | 9 | 10 | E06 M69 M22 |
+| Stairs and driving | 7.5 | 10 | 10 | H46 M47 M44 |
+| Income loss | 9.5 | 10 | 10 | P01 C11 |
+| Retraining with a disability | 6.5 | 10 | 10 | W01 E01 C06 |
+| **Veteran mean** | **7.3** | **9.8** | **10** | |
+| Exhausted spouse | 6.5 | 10 | 10 | M57 M66 M65 |
+| Working adult daughter | 8 | 10 | 10 | C07 M57 M66 |
+| Uninsured spouse | 5.5 | 9 | 10 | M69 E06 M32 |
+| Bereaved spouse | 3.5 | 9.5 | 10 | P12 P02 B07 |
+| Driving a parent to care | 6.5 | 10 | 10 | M44 M47 M57 |
+| **Caregiver and family mean** | **6.0** | **9.7** | **10** | |
+
+The first revision replaced generic pension and employment suggestions with situation-specific choices. The second carried relationships into editable routes and clarified family education, coverage and survivor steps. All ten original phrase searches and five extra veteran phrases found their targets after iteration. Three extra phrases informed fixes, so the last run is a regression check. The general health-change shortcut still requires a more specific interview or search for retraining.
+
+The scores describe these ten scripted journeys, not all 258 families, a clinical or legal review, human acceptance or a hosted release. See the [ranking tests](../tests/federal-connections.test.mjs) and [browser journeys](../tests/visit.browser.mjs).
+
 ## Anonymous discovery and accessibility · December 16, 2026 · local
 
 2026-12-16 [QA] PASS — From 6695c24, build YYaJk0A2WRIQ2v3nHXFSC. Checked with npm test, npm run check, npm run build, node tests/visit.browser.mjs, node tests/federal.browser.mjs and node tests/outcomes.browser.mjs --lan. Browser tests used the dedicated local ports.

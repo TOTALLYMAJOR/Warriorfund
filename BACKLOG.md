@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [QA] From 515db2f, simulate five veteran and five caregiver or family situations independently. Require each reviewer to score at least 9.5/10. Track first-three relevance, unexpected help, everyday searches, editable choices, guidance and safe recovery in [verification](docs/verification.md). Human acceptance stays separate.
+
 - [QA] From 6695c24, checked guided discovery, three-at-a-time suggestions, keyboard focus, accessible names and the password-free LAN guide. All 258 federal families are reachable by topic and related links. Human screen-reader and physical phone acceptance remain open. See [local checks](docs/verification.md).
 
 ## Full web app review · December 16, 2026
