@@ -1,5 +1,7 @@
 'use client'
 
+import Disclosure from './Disclosure'
+
 import {useRef,useState} from 'react'
 import {ArrowLeft, ArrowRight, ArrowUpRight, Check, Compass, Phone, Printer, X} from 'lucide-react'
 import {catalog,entries,guides,groupOf} from '../lib/discovery.mjs'
@@ -62,6 +64,7 @@ export function Answer({item,open,current,plan}:{item:Advice,open?:(topic:Topic)
       {plan&&<div className="detailArt"><OutcomeArt id={programFor(item)}/></div>}
       <p className="eyebrow">{topic?topics[topic][0]:'Benefits guide'}</p>
       <h3>{item.title}</h3>
+      <Disclosure id={programFor(item)}/>
       <p>{item.summary}</p>
       <p className="doNext">{item.step}</p>
       {warning&&<p className="verifyFirst"><span><strong>Confirm with the agency.</strong> {warning}</span></p>}

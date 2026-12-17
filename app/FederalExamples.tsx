@@ -1,5 +1,7 @@
 'use client'
 
+import Disclosure from './Disclosure'
+
 import {useState} from 'react'
 import {ArrowRight,ArrowUpRight,Check} from 'lucide-react'
 import {examples} from '../lib/federal-examples.mjs'
@@ -58,7 +60,7 @@ export function OutcomeChoices({options,plan}:{
         return <button key={id} data-program={choice?undefined:id} data-choice={choice} onClick={open}>
           <OutcomeArt id={id}/>
           <strong>{item.title}</strong>
-          <span>{item.hint}</span>
+          <span>{item.hint}<Disclosure id={id}/></span>
           {saved?<span className="outcomeSaved"><Check size={16} aria-hidden/>In plan</span>:<ArrowRight size={18} aria-hidden/>}
         </button>
       })}
@@ -77,6 +79,7 @@ export function CaseStep({item,family,plan,asOf}:{
   return <article className="personalStep caseStep" data-example={id}>
     <p className="eyebrow">Question for VA</p>
     <h3>{title}</h3>
+    <Disclosure id={family.id}/>
     <p>{item.note}</p>
     <strong>{step}</strong>
     <div className="actions">

@@ -1,5 +1,13 @@
 # Private web preview
 
+## Progressive financial disclosure · December 17, 2026
+
+Keep the current illustrated guide and anonymous visit. Show a short public rate, coverage amount or maximum next to the program. For variable payments name the factors instead. Details explain the limits and link to the official schedule. For guarded programs keep the agency warning and primary guidance ahead of the rate source.
+
+Housing alone offers a personal project calculation. Show the published limit before the form and beside the resulting estimate. Leave the estimate out on missing history or after edits. A saved checklist carries public information only. A deliberate housing export can include the estimate.
+
+The date windows and sources live in `lib/financial.mjs`. Rates with no published end date get a local review cutoff of March 16, 2027. Recheck with the agency before extending. Suppression does not mean a benefit has ended. No new service, tracking, storage or hosting change.
+
 ## Housing decision engine · December 16, 2026
 
 Preserve the illustrated tool header and the navy, teal and warm paper palette. Ask one question at a time, starting with the access problem. Show at most three program paths and a separate, optional records checklist. Keep rent and urgent help accessible. Moving back drops dependent answers. Never put a visitor’s answers, condition, documents or financial inputs in a URL, request or saved profile. A print or download is an explicit local export.

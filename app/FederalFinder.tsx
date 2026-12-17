@@ -1,5 +1,7 @@
 'use client'
 
+import Disclosure from './Disclosure'
+
 import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,ChevronDown,Clock3,LockKeyhole} from 'lucide-react'
 import catalog from '../lib/federal-catalog.generated.json'
@@ -161,7 +163,7 @@ export function Picks({ids,plan,answers=[]}:Picks){
       return <div key={id}>
         {i<2&&<h3>{i?'Worth checking':'Start here'}</h3>}
         <button data-pick={id} onClick={()=>pick({id,reason:reasons[id],routeId:suggestedRoute(id,answers)})}>
-          <span><strong>{family.name}</strong>{reasons[id]}{family.warning&&<small> Confirm with the agency.</small>}</span><ArrowRight aria-hidden size={18}/>
+          <span><strong>{family.name}</strong><Disclosure id={id}/>{reasons[id]}{family.warning&&<small> Confirm with the agency.</small>}</span><ArrowRight aria-hidden size={18}/>
         </button>
       </div>
     })}
@@ -278,6 +280,7 @@ function FederalList({matches,compact,select,expand,initial,secondary}:{
             {i===0&&!compact&&!secondary&&<Illustration id={topics[f.id].needs[0]}/>}
             <span className="matchReason">{i===0&&!compact&&!secondary&&!f.warning?'Start here · ':''}{m.reason.split(' · ')[0]}</span>
             <strong className="familyTitle">{f.name}</strong>
+            <Disclosure id={f.id}/>
             {variant&&variant.name!==m.reason&&<span>{variant.name}</span>}
             {f.priority==='Time-sensitive'&&<span className="timingFlag"><Clock3 aria-hidden size={15}/> Check timing</span>}
             {f.warning?<Warning family={f}/>:<span>{i===0&&!compact?f.unsure:f.question}</span>}

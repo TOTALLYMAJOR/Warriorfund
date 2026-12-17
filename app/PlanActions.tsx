@@ -1,5 +1,8 @@
 'use client'
 
+import useLocalDay from './useLocalDay'
+import {published} from '../lib/financial.mjs'
+
 import {useEffect,useRef,useState} from 'react'
 import {ArrowUpRight,Download,X} from 'lucide-react'
 import type {Task} from './ActionPlan'
@@ -15,6 +18,7 @@ export function planText(task:Task,combined:boolean){
 // Only deliberate steps from the reviewed catalog. Never copy a search, role or screen answer.
 export function DownloadPlan({ordered,sharedHousing}:{ordered:Task[],sharedHousing:boolean}){
   const [failed,setFailed]=useState(false)
+  const day=useLocalDay()
   function download(){
     const lines=['Warriorfund · My next steps','Private copy · Check dates and eligibility with each agency.',
       'This checklist is not a submitted application.','']
@@ -25,6 +29,8 @@ export function DownloadPlan({ordered,sharedHousing}:{ordered:Task[],sharedHousi
       lines.push((i+1)+'. '+(t.example?.title??f.name))
       if(t.example)lines.push(f.name)
       if(route)lines.push(route.name)
+      const row=published(f.id,day)
+      if(row)lines.push(row.kind+' · '+row.text,row.note,row.source)
       if(f.priority==='Immediate')lines.push('Act now')
       if(f.warning)lines.push('Confirm with the agency. '+f.warning)
       if(t.timing)lines.push('Check timing. '+t.timing)

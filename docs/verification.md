@@ -1,5 +1,13 @@
 # Private preview verification
 
+## Published amounts and personal estimates · local
+
+2026-12-17 [FIND] PASS — From f182802, verified separate published amounts and housing estimates. Checked with npm test (73 passed), npm run check, npm run build, node tests/financial.browser.mjs, node tests/housing.browser.mjs and node tests/outcomes.browser.mjs --lan. Local build hN-GBC2y7wKwhEI_q2hkd served all nine tools over password-free HTTPS. Also exercised federal, discovery and visit browser suites using loopback ports 3198 and 3196.
+
+Inspected mobile SAH details, HISA result, grant entry and guarded vehicle guidance. Synthetic SAH inputs produced an $83,042 estimated upper limit and $11,958 minimum gap alongside the $133,042 FY 2027 maximum. The first guarded vehicle test exposed a displaced official guidance link. Restored its priority and reran all 44 guarded cases. The plan check waits for local date initialization before asserting the amount.
+
+The catalog check covers 14 families with published figures and five with payment factors. No completeness claim for the remaining families. Date boundaries, tiers and holds tested with synthetic data. No agency determination, physical device review, user acceptance or hosted deployment.
+
 ## Housing decision engine · December 16, 2026 · local
 
 2026-12-16 [HOUSE] PASS — From e51811c, replaced checklist-only guidance with conditional screening and project estimates. Checked with npm test, npm run check, npm run build, node tests/housing.browser.mjs, node tests/tools.browser.mjs and node tests/site.browser.mjs. Browser runs used dedicated loopback ports and synthetic inputs.

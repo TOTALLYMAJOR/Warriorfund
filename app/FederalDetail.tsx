@@ -1,5 +1,7 @@
 'use client'
 
+import Disclosure from './Disclosure'
+
 import {useEffect,useState} from 'react'
 import {ArrowLeft,ArrowUpRight,Info,Printer} from 'lucide-react'
 import {stepFor} from '../lib/federal-step.mjs'
@@ -118,9 +120,11 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred,rel
     <div className="detailArt"><OutcomeArt id={family.id}/></div>
     <p className="eyebrow">{family.authority} · {family.id}</p>
     <h2 tabIndex={-1}>{family.name}</h2>
+    {!family.warning&&<Disclosure id={family.id} detail/>}
     {['H41','H42','H43','H46','H47'].includes(family.id)&&<a className="btn secondary print:hidden" href="/tools/housing#housing-guide">Explore housing options and estimates</a>}
     {immediate&&<Contact family={family}/>}
     <Warning family={family}/>
+    {family.warning&&<Disclosure id={family.id}/>}
     <p className="whyMatch">{family.warning?'Program':'Why this appeared'} · {family.warning&&match.routeId?family.category:match.reason}</p>
     {!immediate&&<div className="personalStep" role="status">
       <strong>{family.warning?'What to ask about':specific?'Next step for this option':'Where to start'}</strong>
@@ -129,6 +133,7 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred,rel
       <Official label={guidanceLabel(family.id)} url={step.url}/>
       <p className="printSource">{step.url}</p>
     </div>}
+    {family.warning&&<Disclosure id={family.id} detail noteOnly/>}
     {timing&&<p className="timingNote"><strong>Check timing. </strong>{timing}</p>}
     <p className="federalFine">Reviewed {asOf}. Only the agency can confirm eligibility, deadlines and availability.</p>
     {failed?<div role="alert">More details didn’t load. Use the official guidance above or <button onClick={()=>{
@@ -167,7 +172,7 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred,rel
         <p>These share a topic. Ask each agency if you can use them together.</p>
         <p role="status">{offset+1}–{Math.min(offset+3,related.length)} of {related.length}</p>
         {related.slice(offset,offset+3).map(({program:other,reason})=><button key={other.id} data-related={other.id} onClick={()=>compare(other,routeId,choice,reason)}>
-          <span>{other.id==='M66'?'PCAFC · ':''}{other.name}<small>{reason}{other.warning?' · Confirm with the agency':''}</small></span><ArrowUpRight size={17} aria-hidden/>
+          <span>{other.id==='M66'?'PCAFC · ':''}{other.name}<Disclosure id={other.id}/><small>{reason}{other.warning?' · Confirm with the agency':''}</small></span><ArrowUpRight size={17} aria-hidden/>
         </button>)}
         {related.length>3&&<div className="actions">
           <button disabled={!offset} onClick={()=>pageTo(offset-3)}>Previous benefits</button>

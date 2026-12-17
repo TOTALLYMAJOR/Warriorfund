@@ -1,5 +1,7 @@
 'use client'
 
+import Disclosure from './Disclosure'
+
 import {useState} from 'react'
 import {DownloadPlan,PlanExit,planText} from './PlanActions'
 import {ArrowUpRight,ChevronDown,Printer} from 'lucide-react'
@@ -68,6 +70,7 @@ export default function ActionPlan({items,update,done}:{
         <OutcomeArt id={f.id}/>
         <h3>{shared&&f.id==='H02'?'Find shelter tonight':shared&&f.id==='H11'?'Stay in my home':item.example?.title??f.name}</h3>
         {item.example&&<p>{f.name}</p>}
+        <Disclosure id={f.id}/>
         {route&&<strong>{route.name}</strong>}
         {f.warning&&<p className="verifyFirst">Confirm with the agency. {f.warning}</p>}
         <label><input type="checkbox" autoComplete="off" checked={!!checked} onChange={()=>

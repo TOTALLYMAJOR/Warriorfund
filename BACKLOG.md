@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [FIND] From f182802, surface dated public limits, rates and coverage on discovery, details and plans. Show a separate housing estimate only with sufficient inputs. Verify unknown history, expired rates, mobile and exports.
+
 - [HOUSE] From e51811c, route home access needs through a reusable, anonymous decision engine. Verify conditional FY 2027 ceilings and gaps against federal sources, stop on incomplete history, and export the housing plan. Preserve the existing records checklist and LAN access.
 
 - [QA] From 515db2f, simulate five veteran and five caregiver or family situations independently. Require each reviewer to score at least 9.5/10. Track first-three relevance, unexpected help, everyday searches, editable choices, guidance and safe recovery in [verification](docs/verification.md). Human acceptance stays separate.

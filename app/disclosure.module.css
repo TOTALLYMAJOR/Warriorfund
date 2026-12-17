@@ -1,0 +1,22 @@
+.value.value {
+  display:block;
+  margin: .4rem 0;
+  font-size: .94rem;
+  line-height: 1.45;
+  color: #08635e;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.value .caption,.value .note {
+  display:block;
+  font-size:.9rem;
+  line-height:1.45;
+  color:#395361;
+  font-weight:400;
+}
+.value .caption {margin-bottom:.2rem}
+.value .note {margin-top:.25rem}
+.value a {color:inherit;text-decoration:underline;text-underline-offset:.16em}
+.value .caption + b {font-size:1.14rem}
+@media print { .value a {display:none} }

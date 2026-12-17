@@ -4,6 +4,8 @@ import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,Download,Printer} from 'lucide-react'
 import {decide,estimate,summary,type Answers} from '../lib/decision'
 import {housing} from '../lib/housing'
+import {published} from '../lib/financial.mjs'
+import Disclosure from './Disclosure'
 import {download} from '../lib/benefitsDownload'
 import useLocalDay from './useLocalDay'
 import styles from './housing.module.css'
@@ -39,7 +41,10 @@ export default function Housing(){
   },[])
   const last=history.at(-1)
   const canEnter=program&&!program.hold&&Object.keys(program.fields).length>0
-  const plan=program&&result?[...summary(housing,program,canEnter&&!submitted?{hold:'Estimate not checked. Verify your figures with VA.'}:result),limit]:[]
+  const figure=published(selected,day,answers)
+  const plan=program&&result?summary(housing,program,canEnter&&!submitted?{hold:'Estimate not checked. Verify your figures with VA.'}:result):[]
+  if(figure)plan.splice(1,0,'Published program figure · '+figure.text,figure.source)
+  plan.push(limit)
   return <section id="housing-guide" className={styles.guide} aria-labelledby="housing-question">
     <div className={styles.top}>
       <p className="eyebrow">{question?'Question '+(history.length+1):program?'Your housing plan':'Options to check'}</p>
@@ -48,21 +53,31 @@ export default function Housing(){
     <h2 id="housing-question" ref={heading} tabIndex={-1}>{question?.title??program?.name??'Here’s where to start'}</h2>
     {question?<div key={question.key} className={styles.flow}>
       <p>{question.hint??'Your answers stay on this page.'}</p>
+      {question.key==='need'&&published('H41',day)&&<div>
+        <Disclosure id="H41"/>
+        <Disclosure id="H42"/>
+        <p>These are separate VA limits. Your project estimate comes later.</p>
+      </div>}
+      {question.key==='grant'&&answers.home==='temp'&&<Disclosure id="H43"/>}
+      {question.key==='tier'&&<Disclosure id="H46"/>}
       <div className={question.key==='uses'?styles.count:styles.list}>
         {Object.entries(question.choices).map(([key,label])=>
           <button className={styles.choice} key={key} data-answer={key} onClick={()=>move({...answers,[question.key]:key})}>
-            {label}{question.key!=='uses'&&<ArrowRight size={18} aria-hidden/>}
+            {question.key==='grant'&&answers.home!=='temp'&&key!=='unknown'
+              ?<span>{label}<Disclosure id={key==='sah'?'H41':'H42'}/></span>
+              :label}{question.key!=='uses'&&<ArrowRight size={18} aria-hidden/>}
           </button>)}
       </div>
     </div>:!program?<div className={styles.flow}>
       <p>Choose an option for steps and an estimate when the details are known.</p>
       <div className={styles.list}>{programs.map(p=>
         <button className={styles.choice} key={p.id} data-housing={p.id} onClick={()=>move(answers,p.id)}>
-          <span><strong>{p.name}</strong><small>{p.why}</small></span><ArrowRight size={18} aria-hidden/>
+          <span><strong>{p.name}</strong><Disclosure id={p.id} answers={answers}/><small>{p.why}</small></span><ArrowRight size={18} aria-hidden/>
         </button>)}</div>
       <p>{limit}</p>
     </div>:result&&<div className={styles.flow}>
       <p>{program.why}</p>
+      <Disclosure id={selected} answers={answers} detail/>
       {canEnter&&<form className={styles.form} autoComplete="off" onSubmit={e=>{
         e.preventDefault()
         submit(true)
@@ -78,8 +93,9 @@ export default function Housing(){
       </form>}
       {(!canEnter||submitted)&&<div id="housing-result" className={styles.result} tabIndex={-1} role="status">
         {'hold' in result?<><h3>What to verify</h3><p>{result.hold}</p></>:<>
-          <h3>Estimated upper limit · FY 2027</h3>
+          <h3>Your estimated upper limit · FY 2027</h3>
           <strong>{dollars(result.amount)}</strong>
+          {figure&&<p>Based on your entries. Published limit for comparison<br/>{figure.text}</p>}
           {result.gap!==null&&<p>Minimum project gap <b>{dollars(result.gap)}</b></p>}
           <p>VA may approve less.{selected==='H41'&&' Any debt payment goes toward the loan.'}</p>
           <details><summary>How this was calculated</summary>{result.lines.map(line=><p key={line}>{line}</p>)}</details>

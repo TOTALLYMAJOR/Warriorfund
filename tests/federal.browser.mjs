@@ -132,7 +132,10 @@ try{
     assert.match(await contact.innerText(),/988|911|877-424-3838/)
   }
   await search('V02')
+  await card('V01').getByText(/Vehicle allowance maximum/).waitFor()
+  assert.match(await card('V01').innerText(),/27,908.90.*Vehicle allowance maximum/)
   await open('V01')
+  assert.match(await detail.innerText(),/VA pays the seller/)
   await capture('hold')
   assert.match(await detail.innerText(),/30 years/)
   await button('Add to my plan').click()
@@ -140,6 +143,7 @@ try{
   const plan=page.locator('.visitPlan')
   assert.equal(await plan.locator('[data-task]').count(),2)
   assert.match(await plan.innerText(),/30 years/)
+  assert.match(await plan.innerText(),/27,908.90.*Vehicle allowance maximum/)
   const caregiver=plan.locator('[data-task="M66-M67"]').getByRole('checkbox')
   await caregiver.check()
   assert.equal(await plan.locator('[data-task]').first().getAttribute('data-task'),'V01-general')

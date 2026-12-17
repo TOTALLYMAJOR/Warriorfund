@@ -1,4 +1,5 @@
 import type {Answers,Policy,Program} from './decision'
+import {caps,hisaLimits,fiscal} from './financial.mjs'
 
 const grants='https://www.va.gov/housing-assistance/disability-housing-grants/'
 const hisa='https://www.prosthetics.va.gov/psas/HISA2.asp'
@@ -11,7 +12,6 @@ const eligibleHistory=(a:Answers)=>known(a)&&a.uses!=='unknown'&&a.uses!=='6'&&(
 const prescribed=(a:Answers)=>medical(a)&&a.medical==='yes'&&(a.home==='own'||a.permission==='yes')
 const unsure={unknown:'Not sure'}
 const yesNo={yes:'Yes',no:'No',...unsure}
-const caps={sah:13304200,sha:2665400,tempSah:5358500,tempSha:956800}
 const usd=(c:number)=>(c/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
 const half=(c:number)=>Math.floor(c/2)
 const cost='Cost of eligible changes only'
@@ -20,7 +20,7 @@ const debt='Unpaid acquisition balance (enter 0 if paid off)'
 
 export const housing:Policy={
   version:'Housing · FY 2027 · reviewed December 16, 2026',
-  from:'2026-10-01',through:'2027-09-30',
+  ...fiscal,
   sources:{
     'VA disability housing grants':grants,
     'VA home improvements':hisa,
@@ -118,7 +118,7 @@ function calculate(p:Program,a:Answers,v:Record<string,number>){
   let cap:number, prior:number
   let project=v.cost
   if(hisaCase){
-    cap=a.era==='legacy'&&a.upgrade!=='new'?(a.tier==='high'?410000:120000):(a.tier==='high'?680000:200000)
+    cap=hisaLimits[a.era==='legacy'&&a.upgrade!=='new'?'legacy':'modern'][a.tier==='high'?'high':'low']
     prior=v.paid
     lines.push('HISA lifetime limit '+usd(cap)+' less prior use '+usd(prior)+'. This is before any advance, not a final payment.')
   }else{
