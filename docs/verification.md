@@ -1,5 +1,7 @@
 # Private preview verification
 
+2026-12-17 [FIND] PASS — From 5e9711e, screened the remaining 234 families and matched the [review](federal-value-review.md) to 135 source-linked entries. The LAN browser showed 258 unique families and 44 warnings. A simulated January 1 hid 25 calendar-year entries, leaving 110. Checked with npm test (92 passing), npm run check, npm run build and node tests/browse.browser.mjs --lan. Candidate browser checks also covered federal search, discovery, My estimates, keyboard access and axe. Inspected 320px pension, adoption, respite and broadband rows. This verifies presentation and cutoff behavior. Independent benefits adjudication, exhaustive rate coverage and user acceptance remain open.
+
 2026-12-17 [FIND] PASS — From 0f27ee1, 24 browse rows showed published amounts. Inspected 320px housing, equipment, disability and insurance captures. Checked with npm run check, npm run build and node tests/browse.browser.mjs --lan. Synthetic checks covered labels, typography, source links, variable caregiver support and all 44 warnings. No new award calculations or hosted deployment.
 
 ## Continuous benefit directory · local

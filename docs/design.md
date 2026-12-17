@@ -1,5 +1,9 @@
 # Private web preview
 
+## Financial context in Explore all benefits · 17 December 2026
+
+Continue the existing inline layout. Keep the recipient, period and cost type beside any dollar figure. Distinguish a cost cap, fee exemption, loan or comparison from an award. Put the Chicago caregiver calculation inside its preview with both rate sources. Leave urgent contacts first and preserve separate agency warnings. Never feed directory examples into personal totals. See the [234-family review](federal-value-review.md) for evidence and display cutoffs.
+
 ## Published amounts in Explore all benefits · December 17, 2026
 
 FIND shows the date, type of support and amount together before expansion. Give “Up to” the same emphasis as its figure. Keep insurance coverage distinct from payments. Expanded rows explain conditions and link to the agency. Reuse the existing date and route checks, [VA disability rate examples](https://www.va.gov/disability/compensation-rates/veteran-rates/) and two [published equipment item limits](https://www.rehab.va.gov/PROSTHETICS/psas/Documents/VA-Adaptive-Equipment-Schedule-Automobiles-Other-Conveyances_10_01_2026.pdf). These amounts cannot populate My estimates. Keep the variable caregiver stipend explanation when locality and care level are unknown.

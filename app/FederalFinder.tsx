@@ -5,6 +5,7 @@ import styles from './browse.module.css'
 import Disclosure from './Disclosure'
 import useLocalDay from './useLocalDay'
 import {applies,fiscal,published} from '../lib/financial.mjs'
+import {exampleForFamily} from '../lib/federalExamples.mjs'
 import {schedule} from '../lib/vehicleSchedule.mjs'
 
 import {useEffect,useRef,useState} from 'react'
@@ -387,15 +388,17 @@ export function Browse({query,reset,plan,audience,prioritize}:{query:string,rese
         {rows.map(m=>{
           const f=index.get(m.id)!
           const immediate=isImmediate(f.id)
-          const figure=programFigure(f.id,day,m.routeId)
+          const research=immediate?undefined:exampleForFamily(f.id,day,m.routeId)
+          const info=research??programFigure(f.id,day,m.routeId)
+          const figure=f.id==='M66'?undefined:info
           return <details className={styles.row} key={m.id} data-preview={m.id}>
             <summary>
               <span className={styles.title}>{f.name}</span>
               <ChevronDown aria-hidden size={20}/>
               <span>{outcomes[f.id]}</span>
               {f.priority==='Time-sensitive'&&<span className="timingFlag"><Clock3 aria-hidden size={15}/> Check timing</span>}
-              {figure?<span className={styles.figure} data-published="">
-                <span>Published · {figure.date}</span>
+              {figure?<span className={styles.figure} data-published="" data-research={research?.kind}>
+                <span>{research?'Federal guidance':'Published'} · {figure.date}</span>
                 <strong>{figure.basis}</strong>
                 {figure.values.map((value:string)=><span key={value} className={styles.amount}>
                   {value.split(/(Up to \$[\d,.]+(?:\/month)?|\$[\d,.]+(?:\/month)?|[\d.]+¢)/g).map((part,i)=>i%2?<b key={i}>{part}</b>:part)}
@@ -404,9 +407,14 @@ export function Browse({query,reset,plan,audience,prioritize}:{query:string,rese
               {f.warning&&<Warning family={f}/>}
             </summary>
             <div className={styles.preview}>
-              {figure&&<>
-                <p>{figure.note}</p>
-                <a href={figure.source} target="_blank" rel="noopener noreferrer">Verify published figures{f.id==='V03'?' (PDF)':''} <span className="sr-only">(opens in a new tab)</span>↗</a>
+              {info&&<>
+                {!figure&&research&&<span className={styles.figure} data-research={research.kind}>
+                  <strong>{research.basis}</strong>
+                  <span className={styles.amount}>{research.value}</span>
+                </span>}
+                <p>{info.note}</p>
+                <a href={info.source} target="_blank" rel="noopener noreferrer">{research?'Check federal guidance':'Verify published figures'}{f.id==='V03'||/\.pdf/i.test(info.source)?' (PDF)':''} <span className="sr-only">(opens in a new tab)</span>↗</a>
+                {research?.reference&&<a href={research.reference} target="_blank" rel="noopener noreferrer">Check supporting rate or rule <span className="sr-only">(opens in a new tab)</span>↗</a>}
               </>}
               {immediate?<Contact family={f}/>:<>
                 <strong>{f.question}</strong>

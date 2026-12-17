@@ -13,6 +13,7 @@ try{
   p.on('request',r=>{if((r.url()+(r.postData()??'')).includes('canaryzz'))errors.push('search leaked')})
   p.setDefaultTimeout(6500)
   await mkdir('output/playwright',{recursive:true})
+  await p.clock.setFixedTime(new Date(2026,11,17,12))
   await p.goto(root,{waitUntil:'networkidle'})
   await p.addScriptTag({path:createRequire(import.meta.url).resolve('axe-core/axe.min.js')})
   const snap=name=>p.screenshot({path:'output/playwright/browse-'+name+'.png'})
@@ -38,6 +39,10 @@ try{
     assert.ok((await row(id).locator('a').first().getAttribute('href')).startsWith('https://'))
   }
   assert.equal(await row('M66').locator('[data-published]').count(),0)
+  assert.equal(await rows.locator('[data-research]').count(),135)
+  assert.match(await row('M57').locator('summary').innerText(),/shared 21-day/)
+  assert.match(await row('C11').locator('summary').innerText(),/9\.25/)
+  assert.equal(await row('B18').locator('[data-research]').count(),0)
   for(const [id,value] of Object.entries({V01:/27,908.90/,V03:/hand controls/i,H41:/133,042/,M66:/stipend/i})){
     const item=row(id)
     const title=item.locator('summary')
@@ -45,6 +50,7 @@ try{
     await title.press('Enter')
     assert.ok(await item.locator('a').first().isVisible())
     if(id==='V01')assert.match(await item.innerText(),/30 years/)
+    if(id==='M66')assert.match(await item.innerText(),/Chicago locality.*2,119\.84/s)
     await width()
     await title.press('Space')
     assert.equal(await item.locator('a').first().isVisible(),false)
