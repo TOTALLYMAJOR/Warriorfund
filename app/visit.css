@@ -48,6 +48,10 @@ body:has(.visitDialog[open]){overflow:hidden}
 .lifeEvents button:is(:hover,:focus-visible),.connections button:is(:hover,:focus-visible){color:var(--green);border-color:currentColor}
 .connections{padding:20px 0 12px}
 .connections button{width:100%}
+.connections summary{font-weight:750;cursor:pointer;padding:12px 0}
+.connections small{display:block;color:var(--body);font-weight:500;margin:4px 0}
+.connections .actions button{width:auto}
+.connections .actions button:disabled{opacity:.6;cursor:default}
 .connections p,.visitPriorities p,.questionHint{color:var(--body);font-size:.94rem;line-height:1.48;font-weight:500}
 .needGuide .questionHint{margin:-4px 0 16px}
 .connections h3,.visitPriorities legend,.federal .moreTitle{font-weight:750;line-height:1.28}
@@ -79,4 +83,45 @@ body:has(.visitDialog[open]){overflow:hidden}
 @media print{
   .connections,.reviewPointers,.lifeEvents{display:none!important}
   .printingPlan .preparationList[hidden]{display:block!important}
+}
+.morePaths{max-width:820px;margin:auto}
+.morePaths .lifeEvents>div{grid-template-columns:1fr;gap:0}
+.lifeEvents>div>div>button,.picks button[data-pick]{width:100%}
+.toolIdeas,.quickCheck,.picks.federal{max-width:690px;margin:24px auto;text-align:left}
+.picks button[data-pick],.quickAnswers button{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;padding:12px 16px;background:white;color:var(--ink);border:1px solid #abc6c0;border-radius:12px;text-align:left;font-weight:500;line-height:1.45}
+.picks button[data-pick]:is(:hover,:focus-visible),.quickAnswers button:is(:hover,:focus-visible){border-color:var(--green);background:#edf7f3}
+.picks button[data-pick] svg{flex:none;color:var(--green)}
+.picks button[data-pick] strong{display:block;margin-bottom:3px}
+.picks h3{margin:18px 0 6px;color:var(--green);font-size:1rem}
+.picks>div+div,.quickAnswers{display:grid;gap:10px;margin-top:10px}
+.quickCheck .actions{display:flex;flex-wrap:wrap;gap:8px 24px;margin:20px 0;color:var(--green);font-weight:700}
+.quickCheck:has([data-family])>.moreFederal{display:none}
+.quickCheck .actions button{min-height:44px}
+.morePaths summary{padding:14px 0;cursor:pointer;font-weight:750;color:var(--green);font-size:1.12rem}
+.morePaths .lifeEvents{margin:8px 0 0}
+.morePaths .chooseGuide{border:none;color:var(--green)}
+.guideHero .promises .entryLinks{margin:0}
+.guideHero .promises .entryLinks a{color:var(--green);background:none;font-weight:750}
+.firstNeeds{grid-template-columns:repeat(3,minmax(0,1fr))}
+.firstNeeds button{flex-direction:column;align-items:flex-start}
+.firstNeeds button .guideArt{align-self:center;width:96px;height:96px}
+.firstNeeds button svg{display:none}
+.federal .moreFederal[aria-expanded=true] svg{transform:rotate(180deg)}
+.guideHero:has(h1.sr-only) .guideLabel{display:none}
+.guideHero:not(.exploring) h1{font-size:clamp(2rem,4.65cqi,4.1rem)}
+@container(max-width:940px){.guideHero:not(.exploring) h1{font-size:clamp(1.9rem,9.6cqi,3.4rem)}}
+.federal h2:focus{scroll-margin-top:46px}
+.directory:has(.firstNeeds) .federal{min-height:62vh}
+.federal .firstNeeds+button{margin-top:18px}
+.federal .firstNeeds+button[aria-expanded=true]{margin-bottom:12px}
+.directory:has(.federal) .headingRow:has(.sr-only){justify-content:flex-end;margin-bottom:0}
+@container(max-width:670px){
+  .guideTopics.firstNeeds{grid-template-columns:1fr}
+  .guideTopics.firstNeeds button{flex-direction:row;align-items:center;gap:14px;padding:12px}
+  .guideTopics.firstNeeds button .guideArt{width:68px;height:68px}
+  .guideTopics.firstNeeds button svg{display:block}
+}
+@media(forced-colors:active){
+  button[aria-pressed=true],a[aria-current=page]{outline:2px solid Highlight;outline-offset:-3px}
+  :focus-visible{outline:3px solid Highlight!important;outline-offset:3px!important}
 }

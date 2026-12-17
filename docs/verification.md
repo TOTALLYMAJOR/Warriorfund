@@ -1,5 +1,14 @@
 # Private preview verification
 
+## Anonymous discovery and accessibility · December 16, 2026 · local
+
+2026-12-16 [QA] PASS — From 6695c24, build YYaJk0A2WRIQ2v3nHXFSC. Checked with npm test, npm run check, npm run build, node tests/visit.browser.mjs, node tests/federal.browser.mjs and node tests/outcomes.browser.mjs --lan. Browser tests used the dedicated local ports.
+
+- Starting at respite care, the catalog test traversed topic links to 258 distinct families, preserving 377 route IDs and 44 agency-confirmation flags. Every family also appears in a topic search. This checks navigation and coverage within the catalog. Related programs do not imply compatible awards.
+- Verified all eight life situations, four optional questions, showing more, going back, skipping all questions, and three everyday searches. Checked the housing, vehicle, life insurance and adaptive sports bundles by opening a program, adding it to a plan and reloading to an empty plan. No account or persistent intake was added. A file a visitor exports stays on their device.
+- The separate software demonstration is linked in the footer. Discovery stays focused on free federal assistance. Urgent contacts remain independent of the interview.
+- NVDA object speech checks in an isolated Chrome window cover selected accessible names on 22 public routes and guided states. This is programmatic Windows UI Automation evidence. Manual browse mode, real-phone usability, owner and user acceptance and RELEASE remain open. No new quality score or hosted deployment.
+
 ## Whole visit review · December 16, 2026 · local
 
 2026-12-16 [FIND] PASS — Two independent reviewers each scored optimized build ybdoRJdj9qKS1LNryVgup 9.625/10 against the private preview rubric. Checked with npm test, npm run check, npm run build, isolated loopback browser and boundary suites, Chrome on the primary build, and node tests/outcomes.browser.mjs --lan.

@@ -92,7 +92,12 @@ try {
    }
  }
  await pins.nth(2).tap()
+ await target('insurance')
+ assert.match(await p.locator('.destination').innerText(),/Transition care/i)
+ await p.locator('.destination').tap()
  await p.waitForURL(base+'tools/insurance')
+ await p.locator('[data-pick="T06"]').tap()
+ await p.locator('[data-family="T06"] h2:focus').waitFor()
  await p.goto(base+'tools',{waitUntil:'networkidle'})
  assert.deepEqual(await p.locator('.tile').evaluateAll(list=>list.map(a=>a.pathname)),slugs.map(s=>'/tools/'+s))
  assert.equal(await p.locator('.miniature').evaluateAll(list=>new Set(list.map(e=>getComputedStyle(e).backgroundPosition)).size),9)

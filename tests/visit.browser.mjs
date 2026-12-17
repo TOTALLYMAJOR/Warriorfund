@@ -44,15 +44,40 @@ try{
     await check('home-'+width)
   }
   await page.setViewportSize({width:390,height:844})
+  await page.locator('.morePaths summary').press('Enter')
   await page.locator('.lifeEvents').evaluate(el=>el.scrollIntoView())
   await check('events')
-  for(const [label,expected] of [['I received a denial','[data-choice]'],['I lost someone','[data-choice]'],
-    ['I’m leaving service','[data-program]'],['My health changed','[data-program="M01"]']]){
+  for(const [label,id] of [['I lost someone','P12'],['I’m leaving service','I04'],['My health changed','M01'],
+    ['A family member helps care for me','M57'],['My income dropped','P01'],['I care for a parent or child','C07'],['My disability rating went up','M22']]){
     await button(label).press('Enter')
-    await page.locator(expected).first().waitFor()
-    await button(label==='I received a denial'||label==='I lost someone'?'Close guide':'Close finder').click()
+    await page.locator('[data-pick="'+id+'"]').waitFor()
+    assert.ok([2,3].includes(await page.locator('[data-pick]').count()))
   }
-  for(const [phrase,id] of [['my wife needs hospice','M60'],['my spouse has terminal cancer','M60'],
+  await button('I received a denial').press('Enter')
+  await button('Review my decision letter').click()
+  await page.locator('[data-choice]').first().waitFor()
+  await button('Close guide').click()
+  await button('Benefits you might miss').click()
+  await page.locator('[data-pick="P04"]').click()
+  await page.locator('[data-family="P04"] h2:focus').waitFor()
+  await button('Back to results').click()
+  await button('Close suggestions').click()
+  await button('Find my benefits').click()
+  await button('Help me choose · 4 questions').click()
+  for(const answer of ['Not sure','I have a rating','Someone helps care for me','Getting around']){
+    await button(answer).press('Enter')
+  }
+  assert.equal(await page.locator('[data-pick]').count(),3)
+  await check('shortlist')
+  await page.locator('.quickCheck .moreFederal').click()
+  assert.ok(await page.locator('[data-pick]').count()>3)
+  await button('Show fewer ideas').click()
+  await button('Back one question').click()
+  await button('Not sure').click()
+  await page.locator('[data-pick="M57"]').click()
+  await page.locator('[data-family="M57"] h2:focus').waitFor()
+  await button('Close finder').click()
+  for(const [phrase,id] of [['trouble getting up stairs','H46'],['help paying a caregiver','M66'],['covering medical travel','M44'],['my wife needs hospice','M60'],['my spouse has terminal cancer','M60'],
     ['I was diagnosed with cancer','M01'],['going to college','E01'],['military caregiver leave','C07'],
     ['protect time off work','C07'],['Stay in my home','H11']]){
     await field.fill(phrase)
@@ -81,11 +106,23 @@ try{
   await plan.getByRole('checkbox').first().uncheck()
   assert.equal(await boxes.first().isChecked(),false)
   await detail.locator('.connections').evaluate(el=>el.scrollIntoView({block:'center'}))
+  await detail.locator('.connections summary').press('Enter')
+  const related=detail.locator('[data-related]')
+  assert.equal(await related.count(),3)
+  await button('Next benefits').press('Enter')
+  await detail.locator('[data-related]:focus').waitFor()
+  assert.equal(await detail.locator('[data-related="M66"]').count(),0)
+  await button('Previous benefits').press('Enter')
+  await detail.locator('[data-related="M66"]:focus').waitFor()
   await check('related')
   await detail.locator('[data-related="M66"]').press('Enter')
   await page.locator('[data-family="M66"] h2:focus').waitFor()
   await detail.locator('.federalSources summary').click()
   assert.match(await detail.locator('.federalSources a').first().getAttribute('href'),/^https:\/\//)
+  await detail.locator('.connections summary').press('Enter')
+  await related.nth(1).press('Enter')
+  await button('Back to previous program').click()
+  await page.locator('[data-family="M66"] h2:focus').waitFor()
   await button('Back to previous program').click()
   await page.locator('[data-family="M57"] .stepPlan').waitFor()
   assert.ok(await boxes.nth(1).isChecked())

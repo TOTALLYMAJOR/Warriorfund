@@ -45,7 +45,11 @@ try{
    const y=await p.locator('.routePicker').evaluate(el=>el.getBoundingClientRect().y)
    assert.ok(Math.abs(y-pickerY)<0.5,topic+' moved controls by '+(y-pickerY)+' CSS px')
  }
- assert.equal(await p.locator('.entryLinks a').count(),2)
+ assert.equal(await p.locator('.entryLinks a').count(),1)
+ assert.equal(await p.locator('.entryLinks a').getAttribute('href'),'/tools')
+ assert.equal(await p.locator('header a[href="/software"],main a[href^="/software"]').count(),0)
+ assert.equal(await p.locator('footer a[href="/software"]').count(),1)
+ assert.equal(await p.locator('.lifeEvents:visible').count(),0)
  for(const width of [320,390]){
    await p.setViewportSize({width,height:844})
    const atlas=await p.locator('.atlas').boundingBox()

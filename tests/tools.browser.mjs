@@ -55,6 +55,8 @@ try {
   const aid = page.getByLabel('Confirmed assistance',{exact:true})
   await aid.fill('48,500')
   assert.ok(await page.getByText(/Remove commas/).isVisible())
+  assert.equal(await aid.getAttribute('aria-invalid'),'true')
+  assert.ok(await page.locator('[aria-live="polite"]').getByText(/Check Confirmed assistance/).isVisible())
   await aid.fill('9999999999999')
   assert.ok(await page.getByText(/or less, without commas/).isVisible())
   await aid.fill('0')

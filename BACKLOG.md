@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [QA] From 6695c24, checked guided discovery, three-at-a-time suggestions, keyboard focus, accessible names and the password-free LAN guide. All 258 federal families are reachable by topic and related links. Human screen-reader and physical phone acceptance remain open. See [local checks](docs/verification.md).
+
 ## Full web app review · December 16, 2026
 
 - [FIND] Verified locally from 4798c5b. Both independent reviewers scored 9.625/10 on build ybdoRJdj9qKS1LNryVgup. See the [whole visit evidence](docs/verification.md#whole-visit-review--december-16-2026--local). Urgent help, event search, sourced comparisons, optional priorities, a synchronized private checklist, a text download, navigation protection, fictional medical follow-up and read-only phone routes were exercised. Integration lead owns follow-up on language misses and physical phone testing. Manual screen-reader review, owner and user acceptance and RELEASE remain open.

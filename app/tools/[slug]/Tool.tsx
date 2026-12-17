@@ -2,6 +2,8 @@
 
 import {useEffect, useState} from 'react'
 import {Download, Printer, RotateCcw, ArrowLeft, ArrowDown, ArrowUp, ExternalLink, Check, CalendarDays, CircleDashed, Coins, ClipboardList, Wrench} from 'lucide-react'
+import ActionPlan,{addTask,type Task} from '../../ActionPlan'
+import {Picks,bundles} from '../../FederalFinder'
 import Miniature from '../../Miniature'
 import {ToolGuide} from '../../NeedGuide'
 import useLocalDay from '../../useLocalDay'
@@ -68,6 +70,7 @@ export default function Tool({slug}: {slug: Slug}) {
     return cents === null || (purchase && i < 2 && !cents)
   })
   const invalid = purchase ? comparison.invalid : statement ? errors.some(Boolean) : review && !dateValid
+  const [tasks,update]=useState<Task[]>([])
   const missing = guide?.checks.filter((_,i) => !checked.includes(i)).map(row=>row[1]) ?? []
   const fieldLabels = statement ? statementLabels : labels
   let headline = ''
@@ -199,7 +202,7 @@ export default function Tool({slug}: {slug: Slug}) {
         </div>
         <h2>{headline}</h2>
         <div aria-live="polite" aria-atomic="true" className="stack">
-          {invalid ? <p className="notice">{review ? 'Select a complete, valid calendar date.' : 'Check the highlighted amounts to see your result.'}</p> : <>
+          {invalid ? <p className="notice">{review ? 'Select a complete, valid calendar date.' : 'Check '+(fieldLabels[errors.findIndex(Boolean)]??'the amounts')+' to see your result.'}</p> : <>
             {rows.length > 0 && <dl className={review?'dateSheet':statement?'figures statement':'figures'}>
               {rows.map(([label,value],i)=>{
                 const Icon=review ? CalendarDays : statement ? statementIcons[i] : null
@@ -227,6 +230,11 @@ export default function Tool({slug}: {slug: Slug}) {
         </div>
       </section>
     </div>
+    {bundles[slug]&&<section className="toolIdeas print:hidden">
+      <h2 tabIndex={-1} id="tool-ideas">Other benefits to explore</h2>
+      <Picks ids={bundles[slug]} plan={{items:tasks,save:task=>update(items=>addTask(items,task))}}/>
+    </section>}
+    {!!tasks.length&&<ActionPlan items={tasks} update={update} done={()=>document.getElementById('tool-ideas')?.focus()}/>}
     <div className="actions mt-6 print:hidden">
       {purchase && <a href="/tools/auto">Check vehicle timing</a>}
       {slug==='auto' && <a href="/tools/purchase">Compare vehicle quotes</a>}

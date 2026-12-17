@@ -1,10 +1,11 @@
 'use client'
 
-import {useRef,useState} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,ChevronDown,Clock3,LockKeyhole} from 'lucide-react'
 import catalog from '../lib/federal-catalog.generated.json'
 import {CaseStep,Examples,OutcomeChoices} from './FederalExamples'
 import {exampleFor} from '../lib/federal-examples.mjs'
+import {relatedPrograms} from '../lib/federal-connections.mjs'
 import {matchFamilies} from '../lib/federal-match.mjs'
 import {audiences,needs,topics} from '../lib/federal-needs.mjs'
 import FederalDetail,{Contact,Warning} from './FederalDetail'
@@ -17,6 +18,7 @@ export const federalSearch=(query:string)=>matchFamilies(families,{query})
 export const isImmediate=(id:string)=>index.get(id)?.priority==='Immediate'
 const guarded=families.filter(f=>f.warning).length
 const batch=6
+const startingNeeds=['housing','caregiver','survivor']
 
 function Illustration({id}:{id:string}){
   // Alternate scenes from the existing records artwork for overlapping topics.
@@ -31,20 +33,6 @@ const outcomesByNeed:Record<string,{title:string,ids:string[]}>={
   caregiver:{title:'What would help with caregiving?',ids:['M57','M66','C07']},
   housing:{title:'What would help with housing?',ids:['H02','H11','H41']},
   survivor:{title:'What do you need after a loss?',ids:['B01','P12','P02']}
-}
-
-// Comparison links describe shared subjects, never entitlement or compatibility.
-// Both records retain their own guidance and official sources.
-const comparisons=[
-  ['M57','M66','C07'],['M66','M69'],['M59','M60'],['M56','M57'],
-  ['H02','H11'],['H41','H42','H43'],['P12','P02'],['P23','B07','B01'],
-  ['E01','E02','W01'],['E06','E07'],['W12','W10','W20'],['I04','T06']
-]
-function neighbors(f:Family){
-  if(f.warning||f.priority==='Immediate')return []
-  const ids=comparisons.filter(row=>row.includes(f.id)).flat()
-  const related=ids.map(id=>index.get(id)).filter((item):item is Family=>!!item&&item!==f&&!item.warning)
-  return [...new Set(related)].slice(0,3)
 }
 
 const targets:Record<string,Record<string,string>>={
@@ -85,22 +73,155 @@ function UrgentLinks(){
   </aside>
 }
 
-function ByNeed({choose,notice,show}:{choose:(key:string)=>void,notice:()=>void,show:(label:string)=>void}){
+type Picks={ids:string[],plan:PlanControls}
+const reasons:Record<string,string>={
+  M57:'When someone needs a break, short-term care can give them time off.',
+  M66:'If a family member provides daily personal care, ask about a caregiver stipend.',
+  C07:'If work gets in the way of caring for a veteran, check military caregiver leave.',
+  H46:'If stairs or a bathroom are hard to use, ask about medically necessary home changes.',
+  H41:'If a service-connected disability limits access, check grants for adapting a home.',
+  M44:'If appointments cost you money, check travel reimbursement.',
+  M47:'If getting to VA care is hard, ask about a ride.',
+  S06:'If your activity needs special equipment, ask about a prescription for adaptive gear.',
+  V05:'If driving has changed, ask about an assessment and training.',
+  M01:'If your health changed, check access to VA health care.',
+  M69:'If your family needs health coverage, check who CHAMPVA covers.',
+  P01:'If income fell, check wartime service, age or disability and financial limits for a pension.',
+  P04:'If you need daily help, ask about an extra payment with a VA pension.',
+  C11:'If you receive a VA pension, check for a phone or internet discount.',
+  P12:'After a death, check whether survivors can receive monthly support.',
+  B07:'If you paid funeral costs, ask which expenses VA may cover.',
+  E06:'If a spouse or child is studying, check education support tied to disability or loss.',
+  I04:'When military coverage ends, check the deadline to switch life insurance.',
+  T06:'When service ends, ask whether your family has temporary health coverage.',
+  W20:'If you are leaving service without a job, check unemployment support.',
+  D01:'If a condition is tied to service, check compensation and evidence requirements.',
+  W01:'If a service-connected condition affects work, check training and employment support.',
+  E30:'If a disability is total and permanent, check federal student loan discharge.',
+  M22:'If your rating changed, check which VA dental care rules apply.'
+}
+export const bundles:Record<string,string[]>={
+  housing:['H46','M57','P04'],auto:['M44','V05','S06'],
+  insurance:['I04','T06','M69'],'adaptive-sports':['S06','V05','M47']
+}
+export const previewLabels:Record<string,string>={
+  H46:'Home changes',M57:'Caregiver breaks',M44:'Travel costs',V05:'Driver training',
+  I04:'Life coverage',T06:'Transition care',S06:'Adaptive gear',M47:'Rides to care'
+}
+function Trail({initial,plan,back,preferred=false}:{initial:Match,plan:PlanControls,back:()=>void,preferred?:boolean}){
+  const [selected,select]=useState(initial)
+  const [history,remember]=useState<{match:Match,routeId:string,choice:string}[]>([])
+  const original=history.at(-1)
+  const [restored,restore]=useState<{routeId:string,choice:string}>()
+  useEffect(()=>{
+    const heading=document.querySelector<HTMLElement>('[data-family="'+selected.id+'"] h2')
+    heading?.focus({preventScroll:true})
+    heading?.scrollIntoView({block:'start'})
+  },[selected.id])
+  return <FederalDetail key={selected.id} plan={plan} family={index.get(selected.id)!} match={selected} asOf={catalog.asOf}
+      preferred={preferred&&!original}
+      related={relatedPrograms(index.get(selected.id)!,families).map(({id,reason}:{id:string,reason:string})=>({program:index.get(id)!,reason}))} previous={restored}
+      compare={(other,routeId,choice,reason)=>{
+        remember([...history,{match:selected,routeId,choice}])
+        restore(undefined)
+        select({id:other.id,reason:reason+' · From '+index.get(selected.id)!.name})
+
+      }}
+      returnTo={original?()=>{
+        select(original.match)
+        restore(original)
+        remember(history.slice(0,-1))
+      }:undefined}
+      back={back}/>
+}
+export function Picks({ids,plan}:Picks){
+  const [item,pick]=useState<Match>()
+  const root=useRef<HTMLDivElement>(null)
+  return <div className="federal picks" ref={root}>
+    {item?<Trail initial={item} plan={plan} back={()=>{
+      pick(undefined)
+      requestAnimationFrame(()=>root.current?.querySelector<HTMLElement>('[data-pick="'+item.id+'"]')?.focus())
+    }}/>:ids.map((id,i)=>{
+      const family=index.get(id)!
+      return <div key={id}>
+        {i<2&&<h3>{i?'Worth checking':'Start here'}</h3>}
+        <button data-pick={id} onClick={()=>pick({id,reason:reasons[id]})}>
+          <span><strong>{family.name}</strong>{reasons[id]}</span><ArrowRight aria-hidden size={18}/>
+        </button>
+      </div>
+    })}
+  </div>
+}
+
+const questions=[
+  ['Where are you in your service?', ['I’ve left service','P01'],['I’m leaving soon','I04','T06'],['I’m still serving','T06']],
+  ['What’s happening with a disability claim?', ['I have a rating','W01','M22'],['I’m waiting for a decision','D01'],['I haven’t filed','D01']],
+  ['Who else is involved?', ['Someone helps care for me','M57','M66'],['I care for a veteran','C07','M57'],['A spouse or child','M69','E06'],['Just me']],
+  ['What would help most?', ['Getting around','M44','H46'],['Covering everyday costs','P01','C11'],['Help with daily care','P04','M57'],['Finding work','W01']]
+] as const
+function QuickCheck({plan,exit}:{plan:PlanControls,exit:()=>void}){
+  const [answers,set]=useState<string[][]>([])
+  const question=questions[answers.length]
+  const heading=useRef<HTMLHeadingElement>(null)
+  function step(next:string[][]){
+    set(next)
+    requestAnimationFrame(()=>heading.current?.focus())
+  }
+  const priorities=answers.slice().reverse()
+  const ids=[...new Set([...priorities.flatMap(row=>row.slice(0,1)),...priorities.flat()])]
+  const [expanded,expand]=useState(false)
+  return <div className="quickCheck">
+    <p className="eyebrow">{question?'Question '+(answers.length+1)+' of 4':'Your starting points'}</p>
+    <h2 ref={heading} tabIndex={-1}>{question?question[0]:ids.length?'Benefits to explore':'A few ideas to explore'}</h2>
+    <p className="federalFine">{question?'Your choices stay on this page. You can skip any question.':'These are suggestions. Only the agency can confirm eligibility.'}</p>
+    {question?<div className="quickAnswers">
+      {question.slice(1).map(option=><button key={option[0]} onClick={()=>step([...answers,[...option].slice(1)])}>{option[0]}</button>)}
+      <button onClick={()=>step([...answers,[]])}>Not sure</button>
+    </div>:<>
+      <Picks ids={ids.length?ids.slice(0,expanded?ids.length:3):['M44','M57','H46']} plan={plan}/>
+      {ids.length>3&&<button className="moreFederal" aria-expanded={expanded} onClick={()=>expand(!expanded)}>
+        {expanded?'Show fewer ideas':'More from my answers · '+(ids.length-3)}
+      </button>}
+    </>}
+    <div className="actions">
+      {!!answers.length&&<button onClick={()=>step(answers.slice(0,-1))}>Back one question</button>}
+      <button onClick={exit}>Browse by topic</button>
+    </div>
+  </div>
+}
+
+function ByNeed({choose,notice,show,check}:{check:()=>void,choose:(key:string)=>void,notice:()=>void,show:(label:string)=>void}){
+  const [more,expand]=useState(false)
+  const first=needs.filter(n=>startingNeeds.includes(n.id))
+  const rest=needs.filter(n=>!startingNeeds.includes(n.id))
   return <>
-    <UrgentLinks/>
+    <p className="eyebrow">Step 1 · Your needs</p>
     <h2 tabIndex={-1}>What would help right now?</h2>
     <p className="finderPrivacy"><LockKeyhole size={15} aria-hidden/> Choices stay on this page. Leave out personal details.</p>
-    <Examples show={show}/>
-    <div className="guideTopics federalTopics">{needs.map(n=>
+    <button className="moreFederal" onClick={check}>Help me choose · 4 questions <ArrowRight aria-hidden size={17}/></button>
+    <div className="guideTopics federalTopics firstNeeds">{first.map(n=>
       <button key={n.id} data-topic={n.id} className={'tone'+n.art%4} onClick={()=>choose(n.id)}>
         <Illustration id={n.id}/>
         <span><strong>{n.label}</strong>{n.hint}</span>
         <ArrowRight aria-hidden size={17}/>
       </button>
     )}</div>
+    <button className="moreFederal" aria-expanded={more} aria-controls="more-needs" onClick={()=>expand(!more)}>
+      {more?'Show fewer topics':'Show more topics'} <ChevronDown size={17} aria-hidden/>
+    </button>
+    <div hidden={!more} id="more-needs">
+    <div className="guideTopics federalTopics">{rest.map(n=>
+      <button key={n.id} data-topic={n.id} className={'tone'+n.art%4} onClick={()=>choose(n.id)}>
+        <Illustration id={n.id}/>
+        <span><strong>{n.label}</strong>{n.hint}</span>
+        <ArrowRight aria-hidden size={17}/>
+      </button>
+    )}</div>
+    <Examples show={show}/>
     <div className="federalAll">
       <button className="btn" onClick={()=>choose('all')}>Browse all {families.length} programs <ArrowRight aria-hidden/></button>
       <button onClick={notice}>I received a VA decision or bill <ArrowRight size={16} aria-hidden/></button>
+    </div>
     </div>
   </>
 }
@@ -139,14 +260,14 @@ function FederalList({matches,compact,select,expand,initial,secondary}:{
 
 type Options={show:(label:string)=>void,audience:string,prioritize:(role:string)=>void,plan:PlanControls,query:string,hits:Match[],compact:boolean,expand:()=>void,clearQuery:()=>void,notice:()=>void}
 export default function FederalFinder({query,hits,compact,expand,clearQuery,notice,plan,audience,prioritize,show}:Options){
+  const [checking,check]=useState(false)
   const [need,setNeed]=useState('')
   const [guardedOnly,limit]=useState(false)
   const [selected,select]=useState<Match>()
-  const [original,remember]=useState<{match:Match,routeId:string,choice:string}>()
-  const [restored,restore]=useState<{routeId:string,choice:string}>()
+  const [moreResults,setMoreResults]=useState(false)
   const [goal,requestGoal]=useState('')
   const pointer=useRef('')
-  const shown=useRef(batch)
+  const shown=useRef(3)
   const root=useRef<HTMLElement>(null)
   const topic=needs.find(n=>n.id===need)
   const searching=!!query.trim()
@@ -180,38 +301,26 @@ export default function FederalFinder({query,hits,compact,expand,clearQuery,noti
   }
   function choose(need:string){
     requestGoal('')
+    setMoreResults(false)
+    shown.current=3
     setNeed(need)
     limit(false)
     focus()
   }
   return <section className="federal" ref={root} aria-label="Federal benefits">
-    {selected?<FederalDetail key={selected.id} plan={plan} family={index.get(selected.id)!} match={selected} asOf={catalog.asOf}
+    {selected?<Trail initial={selected} plan={plan}
       preferred={(featured?.id==='care-at-home'&&selected.id==='C07')||selected.id===priority?.[0]}
-      related={original?[]:neighbors(index.get(selected.id)!)} previous={restored}
-      compare={(other,routeId,choice)=>{
-        remember({match:selected,routeId,choice})
-        restore(undefined)
-        select({id:other.id,reason:'Related to '+index.get(selected.id)!.name})
-        focus()
-      }}
-      returnTo={original?()=>{
-        select(original.match)
-        restore(original)
-        remember(undefined)
-        focus()
-      }:undefined}
       back={()=>{
-        const id=original?.match.id??selected.id
         select(undefined)
-        remember(undefined)
-        restore(undefined)
-        focus(pointer.current||'[data-program="'+id+'"]')
+        focus(pointer.current||'[data-program="'+selected.id+'"]')
         pointer.current=''
       }}/>:
-    !searching&&!need?<ByNeed choose={choose} notice={notice} show={show}/>:<>
+    !searching&&checking?<QuickCheck plan={plan} exit={()=>{check(false);focus()}}/>:
+    !searching&&!need?<ByNeed check={()=>{check(true);focus()}} choose={choose} notice={notice} show={show}/>:<>
       {searching&&first?.priority==='Immediate'&&!compact&&<Contact family={first}/>}
       {(!compact&&!searching)&&<button className="backResults" onClick={()=>choose('')}><ArrowLeft size={17} aria-hidden/> All needs</button>}
       {searching&&!compact&&<button className="editSearch" onClick={()=>document.querySelector<HTMLInputElement>('.search input')?.focus()}>Edit search · “{query.trim()}”</button>}
+      {!!topic&&!searching&&<p className="eyebrow">Step 2 · {topic.label}</p>}
       <h2 tabIndex={-1}>{compare?group.title:compact?'Related federal programs':topic?.label??(searching?'Federal results':'All federal programs')}</h2>
       {!compact&&<>
         {!searching&&(!topic||topic.id==='care')&&<UrgentLinks/>}
@@ -224,7 +333,7 @@ export default function FederalFinder({query,hits,compact,expand,clearQuery,noti
             <button key={m.id} data-program={m.id} onClick={()=>{select(m);focus()}}>{m.id==='P23'?'Continue an open claim':'Check funeral expenses'} <ArrowRight size={16} aria-hidden/></button>
           )}
         </div>}
-        <details className="matchFilters" open={!searching&&!compare}>
+        <details className="matchFilters">
           <summary>Refine results{audience?' · '+audiences.find(a=>a.id===audience)?.label:''}</summary>
           <div className="finderFilters">
           <label className="federalSelect">What do you need?
@@ -250,6 +359,10 @@ export default function FederalFinder({query,hits,compact,expand,clearQuery,noti
           {priority&&<p role="status">{priority[1]} is your priority. Urgent contacts stay available.</p>}
         </fieldset>}
         </details>
+        {compare&&<button className="moreFederal" aria-expanded={moreResults} onClick={()=>setMoreResults(!moreResults)}>
+          {moreResults?'Show fewer options':'Explore other programs'} <ChevronDown size={17} aria-hidden/>
+        </button>}
+        {(!compare||moreResults)&&<>
         <div className="familyCounts">
           <strong role="status">{remaining.length} {compare?'other options':remaining.length===1?'program':'programs'}</strong>
           {(relevant>0||guardedOnly)&&<button aria-pressed={guardedOnly} onClick={()=>limit(!guardedOnly)}>
@@ -263,17 +376,18 @@ export default function FederalFinder({query,hits,compact,expand,clearQuery,noti
         }}/>}
         {!!remaining.length&&(compare||featured)&&<h3 className="moreTitle">Also worth exploring</h3>}
         {guardedOnly&&<p className="federalFine">These programs need an agency check. Your role does not change their order.</p>}
+        </>}
       </>}
-      {!results.length?<div className="recoverSearch">
+      {compare&&!moreResults?null:!results.length?<div className="recoverSearch">
         <p>Try fewer words or another need. You may still have options.</p>
         <button onClick={()=>{choose('all');clearQuery()}}>Browse all federal programs</button>
       </div>:<FederalList key={[need,audience,guardedOnly].join('-')} matches={remaining} initial={shown.current} secondary={compare||!!featured}
         select={m=>{
-          shown.current=Math.max(batch,root.current?.querySelectorAll('[data-program]').length??batch)
+          shown.current=Math.max(3,root.current?.querySelectorAll('[data-program]').length??batch)
           select(m)
           focus()
         }} compact={compact} expand={expand}/>}
-      {!compact&&<p className="federalFine">Of {families.length} programs, {families.length-guarded} support guided discovery. For the other {guarded}, we show what to confirm with the agency.</p>}
+      {!compact&&(!compare||moreResults)&&<p className="federalFine">Of {families.length} programs, {families.length-guarded} support guided discovery. For the other {guarded}, we show what to confirm with the agency.</p>}
     </>}
   </section>
 }

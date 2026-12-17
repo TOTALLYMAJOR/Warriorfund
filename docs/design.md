@@ -1,5 +1,13 @@
 # Private web preview
 
+The optional four-question check uses broad situations and includes “Not sure” throughout. Prioritize one idea per answer, starting with the current need. Show up to three and disclose the rest. Do not score qualification. A landmark previews two ideas on hover, focus or touch. The destination opens the tool with related suggestions. Keep direct keyboard links and preserve the non-script fallback.
+
+## Guided exploration · December 16, 2026
+
+Keep the illustrated choices and existing web stack. The owner wants a short interview with no account or personal record. Start with a search or a guided question, show three illustrated topics, and expand on request. Keep urgent help immediately available. The separate desktop demonstration remains a footer destination. Within a benefit, show the first action before the optional checklist and topic links. Show three related programs at a time and explain the shared subject. A link implies neither eligibility nor permission to combine benefits. Keep navigation and plan choices in page memory. Export only on request.
+
+First local proof from base 6695c24 includes the 390px home, topics and caregiver captures in output/playwright. These are implementation checks. Human acceptance remains open.
+
 ## Whole visit refinement · December 16, 2026
 
 Continue the approved task-first guide and illustrated outcomes. Visitors can open US urgent contacts in one step from any page. Four changes in circumstances lead from the home terrain into existing discovery paths. Need and role still work independently. Where several goals match, an optional question brings one forward. Immediate help stays available. Related links compare reviewed records in pairs or small groups. Each has its own sources. A shared topic does not imply eligibility or permission to combine payments.

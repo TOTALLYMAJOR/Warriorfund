@@ -47,8 +47,8 @@ function Plan({task,plan}:{task:PlanControls['items'][number],plan:PlanControls}
     if(current)plan.save(changed)
     else setDraft(changed)
   }
-  return <section className="stepPlan" aria-label="My next steps">
-    <h3>My next steps</h3>
+  return <section className="stepPlan">
+    <h3>Checklist for this program</h3>
     <label><input type="checkbox" autoComplete="off" checked={!!value.checked} onChange={()=>mark('checked')}/>{task.text}</label>
     {task.prepare&&!task.family.warning&&<label><input type="checkbox" autoComplete="off" checked={!!value.prepared} onChange={()=>mark('prepared')}/>{task.prepare}</label>}
     <p>{current?'Changes also appear in your plan.':'Add this step to keep your checks while you explore.'} Leaving or reloading clears the plan.</p>
@@ -64,12 +64,17 @@ function Plan({task,plan}:{task:PlanControls['items'][number],plan:PlanControls}
 const responses=[['yes','Yes'],['no','No'],['unsure','Not sure'],['skip','Skip']]
 export default function FederalDetail({family,match,asOf,back,plan,preferred,related,compare,returnTo,previous}:{
   family:Family,match:Match,asOf:string,back:()=>void,plan:PlanControls,preferred:boolean,
-  related:Family[],compare:(other:Family,routeId:string,choice:string)=>void,returnTo?:()=>void,previous?:{routeId:string,choice:string}
+  related:{program:Family,reason:string}[],compare:(other:Family,routeId:string,choice:string,reason:string)=>void,returnTo?:()=>void,previous?:{routeId:string,choice:string}
 }){
   const [detail,setDetail]=useState<Guidance>()
   const [failed,setFailed]=useState(false)
   const [attempt,retry]=useState(0)
   const [choice,answer]=useState(previous?.choice??'')
+  const [offset,setOffset]=useState(0)
+  function pageTo(start:number){
+    setOffset(start)
+    requestAnimationFrame(()=>document.querySelector<HTMLButtonElement>('[data-related]')?.focus())
+  }
   const [routeId,pick]=useState(previous?.routeId??match.routeId??'')
   const immediate=family.priority==='Immediate'
   const multiple=family.routes.length>1
@@ -145,13 +150,18 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred,rel
           <summary>{title}</summary><p>{detail[key]}</p>
         </details>)}
       </div>}
-      {!!related.length&&<section aria-label="Related programs" className="connections">
-        <h3>Also worth exploring</h3>
-        <p>These programs cover a related need. Ask the agencies about using them together.</p>
-        {related.map(other=><button key={other.id} data-related={other.id} onClick={()=>compare(other,routeId,choice)}>
-          <span>{other.id==='M66'?'PCAFC · ':''}{other.name}</span><ArrowUpRight size={17} aria-hidden/>
+      {!!related.length&&<details className="connections">
+        <summary>Explore related benefits</summary>
+        <p>These share a topic. Ask each agency if you can use them together.</p>
+        <p role="status">{offset+1}–{Math.min(offset+3,related.length)} of {related.length}</p>
+        {related.slice(offset,offset+3).map(({program:other,reason})=><button key={other.id} data-related={other.id} onClick={()=>compare(other,routeId,choice,reason)}>
+          <span>{other.id==='M66'?'PCAFC · ':''}{other.name}<small>{reason}{other.warning?' · Confirm with the agency':''}</small></span><ArrowUpRight size={17} aria-hidden/>
         </button>)}
-      </section>}
+        {related.length>3&&<div className="actions">
+          <button disabled={!offset} onClick={()=>pageTo(offset-3)}>Previous benefits</button>
+          <button disabled={offset+3>=related.length} onClick={()=>pageTo(offset+3)}>Next benefits</button>
+        </div>}
+      </details>}
       <details className="federalSources">
         <summary>Federal sources · {asOf}</summary>
         {detail.sources.map(s=><Official key={s.url} url={s.url} label={s.title}/>)}

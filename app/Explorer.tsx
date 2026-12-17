@@ -1,10 +1,11 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 import {ArrowUpRight,ArrowLeft,ArrowRight,MoveHorizontal,House,Van,ShieldCheck,Medal} from 'lucide-react'
+import {bundles,previewLabels} from './FederalFinder'
 import Landscape from './Landscape'
 import type {createTerrain} from './terrain'
 const icons=[House,Van,ShieldCheck,Medal]
-const prompts=['Which home adaptations could a grant cover?','What should I confirm before buying a vehicle?','What changes when I leave service?','How do I check training support?']
+
 type Renderer=ReturnType<typeof createTerrain>
 export default function Explorer({topics}:{topics:string[][]}){
  const canvas=useRef<HTMLCanvasElement>(null)
@@ -109,13 +110,16 @@ export default function Explorer({topics}:{topics:string[][]}){
        ? <div className="backup" data-stop={selected}><Landscape/><Icon size={42}/></div>
        : <img className="terrainPoster" fetchPriority="high" src="/terrain.webp" alt="" /> )}
      <canvas ref={canvas} aria-hidden="true"/>
-     {topics.map(([id,name],i)=><a key={id} className="pin" draggable={false} href={'/tools/'+id} aria-label={name} title={name} data-selected={selected===i}/>)}
+     {topics.map(([id,name],i)=><a key={id} className="pin" draggable={false} href={'/tools/'+id} aria-label={name} title={name}
+       onPointerEnter={event=>{if(event.pointerType==='mouse'&&!drag.current&&selected!==i)change(i)}}
+       onFocus={()=>{if(selected!==i)change(i)}}
+       onClick={event=>{if(interactive&&event.detail&&(event.nativeEvent as PointerEvent).pointerType==='touch'){event.preventDefault();change(i)}}} data-selected={selected===i}/>)}
      <span className="mapHint">{ready || fallback
        ? <><MoveHorizontal size={17}/> {ready?'Drag or select a landmark':'Drag to explore'}</>
        : 'Featured tools'}</span>
    </div>
-   <a href={'/tools/'+slug} className="destination" key={slug}>
-    <Icon aria-hidden="true"/><span aria-live="polite"><strong>{title}</strong><span>{prompts[selected]}</span></span>
+   <a href={'/tools/'+slug} className="destination">
+    <Icon aria-hidden="true"/><span aria-live="polite" aria-atomic="true"><strong>{title}</strong><span>{bundles[slug].slice(0,2).map(id=>previewLabels[id]).join(' · ')}</span></span>
     <ArrowUpRight aria-hidden="true"/>
    </a>
    <div className="routePicker" data-static={!interactive}>
