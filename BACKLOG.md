@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [HOUSE] From e51811c, route home access needs through a reusable, anonymous decision engine. Verify conditional FY 2027 ceilings and gaps against federal sources, stop on incomplete history, and export the housing plan. Preserve the existing records checklist and LAN access.
+
 - [QA] From 515db2f, simulate five veteran and five caregiver or family situations independently. Require each reviewer to score at least 9.5/10. Track first-three relevance, unexpected help, everyday searches, editable choices, guidance and safe recovery in [verification](docs/verification.md). Human acceptance stays separate.
 
 - [QA] From 6695c24, checked guided discovery, three-at-a-time suggestions, keyboard focus, accessible names and the password-free LAN guide. All 258 federal families are reachable by topic and related links. Human screen-reader and physical phone acceptance remain open. See [local checks](docs/verification.md).

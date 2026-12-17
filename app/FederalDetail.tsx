@@ -118,6 +118,7 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred,rel
     <div className="detailArt"><OutcomeArt id={family.id}/></div>
     <p className="eyebrow">{family.authority} · {family.id}</p>
     <h2 tabIndex={-1}>{family.name}</h2>
+    {['H41','H42','H43','H46','H47'].includes(family.id)&&<a className="btn secondary print:hidden" href="/tools/housing#housing-guide">Explore housing options and estimates</a>}
     {immediate&&<Contact family={family}/>}
     <Warning family={family}/>
     <p className="whyMatch">{family.warning?'Program':'Why this appeared'} · {family.warning&&match.routeId?family.category:match.reason}</p>

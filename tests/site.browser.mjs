@@ -128,6 +128,7 @@ try{
      const wide=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
      if(wide>1)problems.push([route,width,wide])
      if(route.startsWith('/tools/')){
+       if(route==='/tools/housing')await p.getByText('Check prior housing grant records').evaluate(el=>{el.parentElement.open=true})
        const stacked=await p.locator('.planning .split').evaluate(el=>el.children[1].getBoundingClientRect().top>=el.children[0].getBoundingClientRect().bottom)
        assert.equal(await p.locator('.inputs .jump').isVisible(),stacked,route+' jump visibility at '+width)
        if(route==='/tools/purchase'&&width===360){

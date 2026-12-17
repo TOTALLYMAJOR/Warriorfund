@@ -22,6 +22,7 @@ try {
     if(path.startsWith('/tools/')){
       assert.ok(await page.locator('.toolArt .miniature').isVisible())
       assert.ok(await page.locator('h1 em').isVisible())
+      if(path==='/tools/housing')await page.getByText('Check prior housing grant records').click()
       await page.locator('.inputs .jump').press('Enter')
       assert.ok(await page.locator('#result:focus').isVisible())
       await page.locator('.outcome .jump').press('Enter')

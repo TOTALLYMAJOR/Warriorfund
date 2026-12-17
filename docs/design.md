@@ -1,5 +1,13 @@
 # Private web preview
 
+## Housing decision engine · December 16, 2026
+
+Preserve the illustrated tool header and the navy, teal and warm paper palette. Ask one question at a time, starting with the access problem. Show at most three program paths and a separate, optional records checklist. Keep rent and urgent help accessible. Moving back drops dependent answers. Never put a visitor’s answers, condition, documents or financial inputs in a URL, request or saved profile. A print or download is an explicit local export.
+
+The shared TypeScript engine replays only active questions and accepts only offered answers. A versioned policy owns screening, rate dates, source links and formulas. Money is integer cents. An incomplete, inconsistent or expired case gives a verification step. Use the device date for this planning window. Show the estimated upper limit, minimum gap and calculation detail together, with agency confirmation required. Preserve focus on the new heading or result and respect reduced motion.
+
+Housing covers H41, H42, H43, H46 and H47. Program eligibility and reconciled history are visitor reports of VA decisions. No agency record lookup. The scope is ordinary project planning, excluding disaster exceptions, final disbursement and advance reconciliation. Related suggestions stay separate. The housing export is for the selected option. The optional broader action plan remains separate.
+
 The four-question check starts with the visitor’s situation. Caregivers, relatives and survivors can answer without claiming they served. Use role-specific questions with “Not sure” throughout. Lead with up to three ideas for the current need, then disclose more. Do not infer financial need from leaving service. Carry a known relationship into the editable program option without answering eligibility questions. Keep existing keyboard, focus, type, color and responsive treatments. A landmark previews two ideas on hover, focus or touch. The destination opens the tool with related suggestions. Keep direct keyboard links and preserve the non-script fallback.
 
 ## Guided exploration · December 16, 2026

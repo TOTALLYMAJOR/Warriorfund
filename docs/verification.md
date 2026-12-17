@@ -1,5 +1,17 @@
 # Private preview verification
 
+## Housing decision engine · December 16, 2026 · local
+
+2026-12-16 [HOUSE] PASS — From e51811c, replaced checklist-only guidance with conditional screening and project estimates. Checked with npm test, npm run check, npm run build, node tests/housing.browser.mjs, node tests/tools.browser.mjs and node tests/site.browser.mjs. Browser runs used dedicated loopback ports and synthetic inputs.
+
+Two independent federal-source reviews tested the implemented engine. The grant reviewer reproduced 1,000 SAH cases plus SHA, temporary grants, calendar boundaries and ownership. The access reviewer checked 27 assertions including non-owner consent, changed lifetime limits, invalid dates and odd-cent rounding. Both retested after corrections. See [decision tests](../tests/housing.test.mjs) and [browser checks](../tests/housing.browser.mjs).
+
+- [VA disability grants](https://www.va.gov/housing-assistance/disability-housing-grants/) and [FY 2027 adjustment](https://www.govinfo.gov/content/pkg/FR-2026-11-17/pdf/2026-23354.pdf) cover the annual limits. [38 CFR 36.4402](https://www.govinfo.gov/content/pkg/CFR-2025-title38-vol2/pdf/CFR-2025-title38-vol2-sec36-4402.pdf) governs project ceilings. The remodel branch compares the work cost to the debt-inclusive calculation before rounding down once. A debt component is not cash for building.
+- [VA grant manual](https://www.benefits.va.gov/WARMS/docs/admin26/m26_13/sah-2022-update-26-13.pdf) and [TRA extension §307](https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/html/BILLS-119hr1520enr.htm) inform temporary housing. Count a TRA use separately from dollars. Use only VA-reconciled prior charges because historical treatment varies. Never sum overlapping costs.
+- [HISA](https://www.prosthetics.va.gov/psas/HISA2.asp), [lifetime limits](https://www.govinfo.gov/content/pkg/CFR-2025-title38-vol1/pdf/CFR-2025-title38-vol1-sec17-3105.pdf), [owner authorization](https://www.govinfo.gov/content/pkg/CFR-2025-title38-vol1/pdf/CFR-2025-title38-vol1-sec17-3120.pdf) and [payment procedure](https://www.govinfo.gov/content/pkg/CFR-2025-title38-vol1/pdf/CFR-2025-title38-vol1-sec17-3130.pdf) support the pre-approval ceiling and checklist. Removable equipment gets a referral only.
+
+Owner, veteran, physical-phone and human assistive-technology acceptance remain open. The rule dates must be reviewed before October 2027. Other benefit families retain existing guidance.
+
 ## Guided discovery simulations · December 16, 2026 · local
 
 2026-12-16 [QA] PASS — From 515db2f, two independent reviewers exceeded the separate 9.5/10 thresholds on candidate SBMzit_v8OyCr815fjsFx. Checked with npm test, npm run check, npm run build, node tests/visit.browser.mjs, node tests/federal.browser.mjs and node tests/discovery.browser.mjs on isolated loopback ports.

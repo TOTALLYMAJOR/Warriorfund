@@ -1,0 +1,109 @@
+'use client'
+
+import {useEffect,useRef,useState} from 'react'
+import {ArrowLeft,ArrowRight,Download,Printer} from 'lucide-react'
+import {decide,estimate,summary,type Answers} from '../lib/decision'
+import {housing} from '../lib/housing'
+import {download} from '../lib/benefitsDownload'
+import useLocalDay from './useLocalDay'
+import styles from './housing.module.css'
+
+const dollars=(value:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(value/100)
+
+export default function Housing(){
+  const [answers,set]=useState<Answers>({})
+  const [selected,select]=useState('')
+  const [fields,edit]=useState<Answers>({})
+  const [submitted,submit]=useState(false)
+  const heading=useRef<HTMLHeadingElement>(null)
+  const day=useLocalDay()
+  const {history,question,programs}=decide(housing,answers)
+  const program=programs.find(p=>p.id===selected)
+  const result=program?estimate(housing,answers,selected,fields,day):undefined
+  const choices=history.map(q=>q.title+' '+q.choices[answers[q.key]])
+  const limit='Do not claim the same expense twice. VA decides eligibility and payment. Confirm before spending.'
+  function move(next:Answers,id=''){
+    set(next)
+    select(id)
+    edit({})
+    submit(false)
+    requestAnimationFrame(()=>{
+      heading.current?.focus({preventScroll:true})
+      heading.current?.scrollIntoView({block:'start'})
+    })
+  }
+  useEffect(()=>{
+    const reset=(event:PageTransitionEvent)=>{if(event.persisted)window.location.reload()}
+    window.addEventListener('pageshow',reset)
+    return ()=>window.removeEventListener('pageshow',reset)
+  },[])
+  const last=history.at(-1)
+  const canEnter=program&&!program.hold&&Object.keys(program.fields).length>0
+  const plan=program&&result?[...summary(housing,program,canEnter&&!submitted?{hold:'Estimate not checked. Verify your figures with VA.'}:result),limit]:[]
+  return <section id="housing-guide" className={styles.guide} aria-labelledby="housing-question">
+    <div className={styles.top}>
+      <p className="eyebrow">{question?'Question '+(history.length+1):program?'Your housing plan':'Options to check'}</p>
+      {last&&<button className={styles.restart} onClick={()=>move({})}>Start over</button>}
+    </div>
+    <h2 id="housing-question" ref={heading} tabIndex={-1}>{question?.title??program?.name??'Here’s where to start'}</h2>
+    {question?<div key={question.key} className={styles.flow}>
+      <p>{question.hint??'Your answers stay on this page.'}</p>
+      <div className={question.key==='uses'?styles.count:styles.list}>
+        {Object.entries(question.choices).map(([key,label])=>
+          <button className={styles.choice} key={key} data-answer={key} onClick={()=>move({...answers,[question.key]:key})}>
+            {label}{question.key!=='uses'&&<ArrowRight size={18} aria-hidden/>}
+          </button>)}
+      </div>
+    </div>:!program?<div className={styles.flow}>
+      <p>Choose an option for steps and an estimate when the details are known.</p>
+      <div className={styles.list}>{programs.map(p=>
+        <button className={styles.choice} key={p.id} data-housing={p.id} onClick={()=>move(answers,p.id)}>
+          <span><strong>{p.name}</strong><small>{p.why}</small></span><ArrowRight size={18} aria-hidden/>
+        </button>)}</div>
+      <p>{limit}</p>
+    </div>:result&&<div className={styles.flow}>
+      <p>{program.why}</p>
+      {canEnter&&<form className={styles.form} autoComplete="off" onSubmit={e=>{
+        e.preventDefault()
+        submit(true)
+        requestAnimationFrame(()=>document.getElementById('housing-result')?.focus())
+      }}>
+        <h3>Estimate my project</h3>
+        <p>Use verified figures in US dollars without commas. Leave unknowns blank. Exclude costs another program covers.</p>
+        {Object.entries(program.fields).map(([key,label])=>
+          <label key={key}>{label}
+            <input name={key} inputMode="decimal" maxLength={16} value={fields[key]??''} onChange={e=>{edit({...fields,[key]:e.target.value});submit(false)}}/>
+          </label>)}
+        <button className="btn" type="submit">Check estimate</button>
+      </form>}
+      {(!canEnter||submitted)&&<div id="housing-result" className={styles.result} tabIndex={-1} role="status">
+        {'hold' in result?<><h3>What to verify</h3><p>{result.hold}</p></>:<>
+          <h3>Estimated upper limit · FY 2027</h3>
+          <strong>{dollars(result.amount)}</strong>
+          {result.gap!==null&&<p>Minimum project gap <b>{dollars(result.gap)}</b></p>}
+          <p>VA may approve less.{selected==='H41'&&' Any debt payment goes toward the loan.'}</p>
+          <details><summary>How this was calculated</summary>{result.lines.map(line=><p key={line}>{line}</p>)}</details>
+        </>}
+      </div>}
+      <h3>What to do next</h3>
+      <ol>{program.steps.map(step=><li key={step}>{step}</li>)}</ol>
+      <a href={program.source} target="_blank" rel="noopener noreferrer">Open VA guidance <span className="sr-only">in a new tab</span>↗</a>
+      <p>{limit}</p>
+      <details><summary>Answers and sources</summary>
+        {choices.map(line=><p key={line}>{line}</p>)}
+        <p>{housing.version}</p>
+        {Object.entries(housing.sources).map(([name,url])=><a href={url} key={name} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}
+      </details>
+      <div className="actions">
+        <button className="btn" onClick={()=>download('housing-plan',plan)}><Download size={17} aria-hidden/>Download housing plan</button>
+        <button className="btn secondary" onClick={()=>window.print()}><Printer size={17} aria-hidden/>Print housing plan</button>
+      </div>
+      <div className={styles.paper}>{plan.map((line,i)=><p key={i}>{line}</p>)}</div>
+    </div>}
+    {last&&<button className={styles.back} onClick={()=>{
+      const next={...answers}
+      if(!program)delete next[last.key]
+      move(next)
+    }}><ArrowLeft size={17} aria-hidden/>{program?'Back to options':'Back'}</button>}
+  </section>
+}

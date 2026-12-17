@@ -42,7 +42,8 @@
 .moreHelp .guideArt{width:min(136px,90%);margin-bottom:8px}
 .toolGuide{margin-top:18px}
 .guideShortcut{width:100%;gap:15px;background:linear-gradient(125deg,#fff,var(--wash))}
-.toolGuide:has(.needGuide)~:is(.split,.actions){display:none}
+.toolGuide:has(.needGuide)~:is(.split,.actions,.toolRecords,.toolIdeas),
+#housing-guide:has(~.toolGuide .needGuide){display:none!important}
 .toolGuide .needGuide{margin:0}
 .recoverSearch,.referenceList{max-width:none;padding:20px;border-radius:18px;background:#e5f3ee;margin-bottom:20px}
 .recoverSearch p,.referenceList p{margin-bottom:12px}

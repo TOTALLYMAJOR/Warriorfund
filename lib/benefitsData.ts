@@ -5,7 +5,7 @@ const care = 'https://www.va.gov/health-care/how-to-apply/'
 
 export const topics = {
   purchase: ['How much would I need for an accessible vehicle?', 'Compare the cost of two quotes after cash and confirmed assistance.', 'Vehicle purchases and equipment', vehicle],
-  housing: ['Which home adaptation grant should I ask about?', 'Prepare a housing checklist based on where you plan to live.', 'Disability housing grants', housing],
+  housing: ['Which home adaptation grant should I ask about?', 'Explore options and estimate project costs.', 'Disability housing grants', housing],
   auto: ['When should I ask about vehicle assistance?', 'Check what to confirm before buying a vehicle or arranging modifications.', 'Vehicle purchases and equipment', vehicle],
   insurance: ['What should I check about life insurance?', 'Plan a conversation about Veterans’ Group Life Insurance (VGLI).', 'VGLI eligibility and existing coverage', 'https://www.va.gov/life-insurance/options-eligibility/vgli/'],
   'adaptive-sports': ['Can I get support for adaptive sports?', 'Check what to document before asking about the monthly training allowance.', 'Monthly training allowance', sport],

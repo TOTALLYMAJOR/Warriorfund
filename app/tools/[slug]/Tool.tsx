@@ -5,6 +5,7 @@ import {Download, Printer, RotateCcw, ArrowLeft, ArrowDown, ArrowUp, ExternalLin
 import ActionPlan,{addTask,type Task} from '../../ActionPlan'
 import {Picks,bundles} from '../../FederalFinder'
 import Miniature from '../../Miniature'
+import Housing from '../../Housing'
 import {ToolGuide} from '../../NeedGuide'
 import useLocalDay from '../../useLocalDay'
 import {guides, topics, type Slug} from '../../../lib/benefitsData'
@@ -124,6 +125,7 @@ export default function Tool({slug}: {slug: Slug}) {
     setDay('2027-01-15')
   }
 
+  const Records=slug==='housing'?'details':'div'
   return <div className={'wrap section planning tone'+index%4}>
     <header className="toolIntro">
       <a className="inline-flex items-center gap-2 print:hidden" href="/tools"><ArrowLeft size={17} aria-hidden/>All tools</a>
@@ -131,7 +133,10 @@ export default function Tool({slug}: {slug: Slug}) {
       <h1>{before}{after!==undefined&&<><em className={statement?'whitespace-nowrap':undefined}>{accent}</em>{after}</>}</h1>
       <p>{intro} Free, no account required.</p>
     </header>
+    {slug==='housing'&&<Housing/>}
     <ToolGuide slug={slug}/>
+    <Records className={slug==='housing'?'toolRecords mt-6':'toolRecords contents'}>
+    {slug==='housing'&&<summary className="cursor-pointer py-3 font-bold">Check prior housing grant records</summary>}
     <div className="split mt-8 items-start">
       <section className="panel stack inputs" id="inputs" tabIndex={-1} aria-label="Planning inputs">
         <div className="stage"><p className="eyebrow">{guide ? 'Preparation checklist' : 'Editable example'}</p>
@@ -230,6 +235,7 @@ export default function Tool({slug}: {slug: Slug}) {
         </div>
       </section>
     </div>
+    </Records>
     {bundles[slug]&&<section className="toolIdeas print:hidden">
       <h2 tabIndex={-1} id="tool-ideas">Other benefits to explore</h2>
       <Picks ids={bundles[slug]} plan={{items:tasks,save:task=>update(items=>addTask(items,task))}}/>

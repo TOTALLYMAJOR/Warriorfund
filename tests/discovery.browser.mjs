@@ -138,10 +138,12 @@ try {
   }
   for(const [slug,id] of [['review','contested'],['housing','shower'],['family','stipend']]){
     await p.goto(base+'/tools/'+slug,{waitUntil:'networkidle'})
+    if(slug==='housing')await p.getByText('Check prior housing grant records').click()
     await p.locator('.guideShortcut').click()
     await p.locator('[data-choice='+id+']').click()
     await answer(id)
     assert.equal(await p.locator('.inputs').isVisible(),false)
+    if(slug==='housing')assert.equal(await p.locator('#housing-guide').isVisible(),false)
     await p.emulateMedia({media:'print'})
     assert.ok(await p.locator('.nextAction').isVisible())
     assert.ok(await p.getByText(catalog[answers[id].source][1],{exact:true}).isVisible())
