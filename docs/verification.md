@@ -2,6 +2,8 @@
 
 ## Vehicle estimates · local
 
+2026-12-17 [AUTO] PASS — From ed4a455, one keyboard timeout followed Back on the primary LAN build. After waiting for heading focus after Back, Start over and Continue, three consecutive mobile journeys passed. Checked with node tests/vehicle.browser.mjs --lan.
+
 2026-12-17 [AUTO] PASS — From 30f3179, V01 and V03 use the housing engine with 21 summary families. Checked with npm test, npm run check, npm run build, node tests/vehicle.browser.mjs --lan and the federal, housing, tools and summary browser suites.
 
 Two independent federal reviews agreed on the seller limit, exact anniversary hold, equipment and labor caps. Synthetic mobile Chrome at 360 × 800 showed the two choices, then separate $27,908.90 and $1,376 rows. Replacing the latter with $750 left two entries. Keyboard, axe on the equipment result, invalid price, reload and duplicate warning passed. Unit checks exercised every schedule entry and 441 ordered summary pairs. No live claims, veteran observation, owner acceptance or hosted deployment.
