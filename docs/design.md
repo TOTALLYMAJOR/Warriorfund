@@ -1,10 +1,25 @@
 # Private web preview
 
+## Monthly estimates and coverage · December 17, 2026
+
+The optional monthly calculation extends the housing approach. Keep public amounts or the kind of assistance in discovery. In details, expand the calculation only on request. Changing program or route resets it. Keep estimate inputs out of plan text and print. Leave urgent contacts first and preserve agency checks on guarded families.
+
+At this snapshot the 258 families split into 21 published amounts or limits, five variable schedules and 232 descriptions of support. The last group includes programs whose amount still needs research. A description is neither a verified rate nor an assertion that no money is available. See `lib/support.mjs` for the explicit mapping. The catalog test requires one classification per family.
+
+| Supported calculation | Source and limits |
+| --- | --- |
+| Basic disability pay | [VA monthly tables](https://www.va.gov/disability/compensation-rates/veteran-rates/). Combined rating and up to one minor child, spouse and two parents. Excludes special compensation and additions. |
+| Primary caregiver stipend | [VA stipend levels](https://www.caregiver.va.gov/support/PCAFC-Stipend.asp) applied to [OPM annual pay](https://www.opm.gov/policy-data-oversight/pay-leave/salaries-wages/2026/general-schedule/) at grade 4 step 1. Refresh all 58 tables and recheck locality definitions before extending beyond December 31, 2026. No legacy comparison. |
+| Veterans and survivors pensions | [Veteran](https://www.va.gov/pension/veterans-pension-rates/) and [surviving spouse](https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/survivors-pension/rates/) limits for zero or one dependent. Use VA countable income. [Divide the difference by 12](https://www.govinfo.gov/content/pkg/CFR-2025-title38-vol1/xhtml/CFR-2025-title38-vol1-sec3-273.html) and [round down](https://www.govinfo.gov/content/pkg/CFR-2025-title38-vol1/xhtml/CFR-2025-title38-vol1-sec3-29.html). No net worth decision or expense calculation. |
+| Spouse DIC | [VA survivor schedule](https://www.va.gov/family-and-caregiver-benefits/survivor-compensation/dependency-indemnity-compensation/survivor-rates/). Deaths from January 1, 1993. Include only confirmed eight-year and care additions. Child and parent rates require separate review. |
+
+The non-caregiver monthly schedules expire after November 30, 2027. Review the published labels and estimator tables together before extending dates.
+
 ## Progressive financial disclosure · December 17, 2026
 
 Keep the current illustrated guide and anonymous visit. Show a short public rate, coverage amount or maximum next to the program. For variable payments name the factors instead. Details explain the limits and link to the official schedule. For guarded programs keep the agency warning and primary guidance ahead of the rate source.
 
-Housing alone offers a personal project calculation. Show the published limit before the form and beside the resulting estimate. Leave the estimate out on missing history or after edits. A saved checklist carries public information only. A deliberate housing export can include the estimate.
+Housing offers a personal project calculation. Show the published limit before the form and beside the resulting estimate. Leave the estimate out on missing history or after edits. A saved checklist carries public information only. A deliberate housing export can include the estimate.
 
 The date windows and sources live in `lib/financial.mjs`. Rates with no published end date get a local review cutoff of March 16, 2027. Recheck with the agency before extending. Suppression does not mean a benefit has ended. No new service, tracking, storage or hosting change.
 

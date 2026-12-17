@@ -1,7 +1,8 @@
 'use client'
 
 import useLocalDay from './useLocalDay'
-import {published} from '../lib/financial.mjs'
+import {applies,published} from '../lib/financial.mjs'
+import {support} from '../lib/support.mjs'
 
 import {useEffect,useRef,useState} from 'react'
 import {ArrowUpRight,Download,X} from 'lucide-react'
@@ -29,8 +30,10 @@ export function DownloadPlan({ordered,sharedHousing}:{ordered:Task[],sharedHousi
       lines.push((i+1)+'. '+(t.example?.title??f.name))
       if(t.example)lines.push(f.name)
       if(route)lines.push(route.name)
-      const row=published(f.id,day)
+      const row=applies(f.id,t.routeId)?published(f.id,day):undefined
       if(row)lines.push(row.kind+' · '+row.text,row.note,row.source)
+      const value=support(f.id)
+      if(value)lines.push(value.label+'. '+value.note)
       if(f.priority==='Immediate')lines.push('Act now')
       if(f.warning)lines.push('Confirm with the agency. '+f.warning)
       if(t.timing)lines.push('Check timing. '+t.timing)

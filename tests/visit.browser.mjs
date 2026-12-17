@@ -85,7 +85,7 @@ try{
     await button('Help me choose · 4 questions').click()
     for(const answer of answers)await page.locator('.quickAnswers').getByRole('button',{name:answer,exact:true}).press('Enter')
     await page.locator('[data-pick="'+id+'"]').click()
-    assert.equal(await detail.locator('select').inputValue(),route)
+    assert.equal(await detail.locator('.federalSelect select').inputValue(),route)
     assert.equal(await detail.locator('button[aria-pressed=true]').count(),0)
     await button('Close finder').click()
   }

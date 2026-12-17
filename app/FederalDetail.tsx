@@ -1,6 +1,8 @@
 'use client'
 
 import Disclosure from './Disclosure'
+import Monthly from './Monthly'
+import {support} from '../lib/support.mjs'
 
 import {useEffect,useState} from 'react'
 import {ArrowLeft,ArrowUpRight,Info,Printer} from 'lucide-react'
@@ -79,6 +81,7 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred,rel
   }
   const [routeId,pick]=useState(previous?.routeId??match.routeId??'')
   const immediate=family.priority==='Immediate'
+  const value=support(family.id)
   const multiple=family.routes.length>1
   const canGuide=!immediate&&!family.warning
   useEffect(()=>{
@@ -120,7 +123,7 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred,rel
     <div className="detailArt"><OutcomeArt id={family.id}/></div>
     <p className="eyebrow">{family.authority} · {family.id}</p>
     <h2 tabIndex={-1}>{family.name}</h2>
-    {!family.warning&&<Disclosure id={family.id} detail/>}
+    {!family.warning&&<Disclosure id={family.id} route={routeId} detail/>}
     {['H41','H42','H43','H46','H47'].includes(family.id)&&<a className="btn secondary print:hidden" href="/tools/housing#housing-guide">Explore housing options and estimates</a>}
     {immediate&&<Contact family={family}/>}
     <Warning family={family}/>
@@ -134,6 +137,8 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred,rel
       <p className="printSource">{step.url}</p>
     </div>}
     {family.warning&&<Disclosure id={family.id} detail noteOnly/>}
+    {value&&<p className="federalFine"><strong>{value.label}. </strong>{value.note}</p>}
+    {canGuide&&<Monthly key={family.id+routeId} id={family.id} route={routeId}/>}
     {timing&&<p className="timingNote"><strong>Check timing. </strong>{timing}</p>}
     <p className="federalFine">Reviewed {asOf}. Only the agency can confirm eligibility, deadlines and availability.</p>
     {failed?<div role="alert">More details didn’t load. Use the official guidance above or <button onClick={()=>{

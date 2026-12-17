@@ -1,5 +1,15 @@
 # Private preview verification
 
+## Monthly estimates and family coverage · local
+
+2026-12-17 [FIND] PASS — From 7ba9d2f, extended disclosure to all 258 families and added five scoped monthly calculations. Checked with npm test (78 passed), npm run check, npm run build, node tests/monthly.browser.mjs, node tests/financial.browser.mjs and node tests/outcomes.browser.mjs --lan.
+
+Build gCFSzUICwLwGLzBCau2WV served all nine tools on the password-free LAN. Ran financial, federal, discovery, visit and housing browser checks on loopback. Replayed the monthly suite through LAN HTTPS with a fixed December 17 clock at 360px. Inspected mobile results and verified keyboard, scoped axe checks, route resets and the caregiver plan export. The first federal check used a generic select locator that matched the new fields too. Scoped it to the route selector. An initial timed-out keyboard journey passed on rerun. All 44 guarded families and both 49-query runs passed.
+
+Synthetic monthly outputs were $4,474.47 for 100% with spouse and one child, $2,119.84 for Chicago Level One, $1,005 and $510 for standard veteran and spouse pensions with $6,000 countable income and no dependents, and $2,570.52 for spouse DIC with confirmed eight-year and Aid and Attendance additions. Checked source table extraction for 58 OPM localities, grade 4 step 1. Table traversal tests check monotonicity and representative amounts, not independent adjudication of every award.
+
+See [scope and sources](design.md). Family classification is complete for this snapshot. 232 descriptions carry no numeric schedule. Testing used synthetic inputs, not a physical phone or user acceptance. The hosted preview was unchanged.
+
 ## Published amounts and personal estimates · local
 
 2026-12-17 [FIND] PASS — From f182802, verified separate published amounts and housing estimates. Checked with npm test (73 passed), npm run check, npm run build, node tests/financial.browser.mjs, node tests/housing.browser.mjs and node tests/outcomes.browser.mjs --lan. Local build hN-GBC2y7wKwhEI_q2hkd served all nine tools over password-free HTTPS. Also exercised federal, discovery and visit browser suites using loopback ports 3198 and 3196.
