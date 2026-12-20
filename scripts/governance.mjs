@@ -61,20 +61,29 @@ function checkedIndex() {
   return git('ls-files', '--stage', '-z')
 }
 
-function check(id) {
+async function check(id) {
   const index = checkedIndex()
   git('diff', '--cached', '--check')
-  for (const rev of ['HEAD:', ':']) checkTask(id, git('show', rev + 'BACKLOG.md'))
-  checkProof(id, git('show','HEAD:docs/verification.md'), git('show',':docs/verification.md'))
+  if (id !== null) {
+    for (const rev of ['HEAD:', ':']) checkTask(id, git('show', rev + 'BACKLOG.md'))
+    checkProof(id, git('show','HEAD:docs/verification.md'), git('show',':docs/verification.md'))
+  }
   const {scripts} = JSON.parse(git('show',':package.json'))
   requireGate(scripts.test === 'node --test tests/*.test.mjs' && scripts.check === 'tsc --noEmit',
     'Review changes to the required unit or type checks with the governance script.')
+  const files = git('ls-files', '-z').split('\0').filter(Boolean)
+  const required = ['domain-laws','governance','backlog','commerce','hosted','financial','federal-web','federal-review']
+  const missing = required.filter(name => !files.includes('tests/' + name + '.test.mjs'))
+  requireGate(!missing.length, 'Required domain checks missing: ' + missing.join(', '))
+  const {verifyLaws} = await import('./domain-laws.mjs')
+  await verifyLaws(files)
   // Only fixed commands reach the shell. npm.cmd on Windows needs a command interpreter.
   for (const command of ['npm test', 'npm run check']) {
     execSync(command, {stdio:'inherit', env:{...process.env, npm_config_offline:'true'}})
   }
   requireGate(index === checkedIndex(), 'Index changed during verification. Run the gate again.')
-  console.log('Local iteration checks passed for [' + id + ']')
+  console.log(id === null ? 'Domain checks passed. No task or release approval.' :
+    'Local iteration checks passed for [' + id + ']')
 }
 
 if (relative(process.argv[1], script) === '') {
@@ -83,9 +92,10 @@ if (relative(process.argv[1], script) === '') {
     requireGate(!git('rev-parse','--show-prefix').trim() && relative(process.cwd(), resolve(dirname(script),'..')) === '',
       'Run from the Warriorfund Git root.')
     if (command === 'install') install()
-    else if (command === 'check') check(arg)
-    else if (command === 'commit-msg') check(taskId(read(arg).split(/\r?\n/,1)[0]))
-    else throw new Error('Use install or check ID')
+    else if (command === 'check') await check(arg)
+    else if (command === 'commit-msg') await check(taskId(read(arg).split(/\r?\n/,1)[0]))
+    else if (command === 'verify') await check(null)
+    else throw new Error('Use install, check ID or verify')
   } catch (error) {
     console.error('Warriorfund gate blocked. ' + error.message)
     process.exitCode = 1

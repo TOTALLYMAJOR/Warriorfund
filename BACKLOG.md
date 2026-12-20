@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [BASE] The [local commit check](docs/agile.md#domain-checks-for-base) rejected ten isolated violations and accepted the corrected change. See [verification](docs/verification.md) for the tested scope. Hosted enforcement remains unverified. RELEASE stays held.
+
 - [FIND] From f182802, surface dated public limits, rates and coverage on discovery, details and plans. Show a separate housing estimate only with sufficient inputs. Verify unknown history, expired rates, mobile and exports.
 
 - [HOUSE] From e51811c, route home access needs through a reusable, anonymous decision engine. Verify conditional FY 2027 ceilings and gaps against federal sources, stop on incomplete history, and export the housing plan. Preserve the existing records checklist and LAN access.

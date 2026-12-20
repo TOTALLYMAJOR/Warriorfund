@@ -4,6 +4,7 @@
   "scripts": {
     "agile:install": "node scripts/governance.mjs install",
     "agile:check": "node scripts/governance.mjs check",
+    "laws": "node scripts/governance.mjs verify",
     "predev": "node scripts/federal-web.mjs",
     "dev": "next dev --webpack -H 127.0.0.1",
     "prebuild": "node scripts/federal-web.mjs",

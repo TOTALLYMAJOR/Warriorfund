@@ -19,6 +19,23 @@ From the inner Warriorfund checkout, with project dependencies and Git installed
 4. Stage only related files, including the evidence. Keep unrelated work isolated. Run `npm run agile:check -- FIND` for a preflight. Use a commit subject such as `[FIND] Route respite searches to VA support`. The installed hook repeats the checks before Git accepts the commit.
 5. Review the result against the task’s acceptance criteria. Record unresolved blockers or failed checks separately in the existing verification history. Never use PASS for an untested result. Reprioritize the next task based on the remaining user impact.
 
+## Domain checks for BASE
+
+The [local commit check](../scripts/governance.mjs) and [CI job](../.github/workflows/warriorfund.yml) run the same [Warriorfund rules](../scripts/domain-laws.mjs), unit tests and type check. A normal local commit also requires the existing task, dependency and fresh proof checks. For a repeatable technical check on a clean checkout or fully staged change, run `npm run laws`. On a fresh checkout, use Node 22.23.5, install the lockfile with `npm ci --ignore-scripts --no-audit --no-fund` and generate the browser files with `node scripts/federal-web.mjs` first. Review any differences before regenerating stale local files.
+
+Warriorfund applies the following checks from WALE's engineering law catalog 1.0.0, SHA-256 `59d260dffdf62a0dee3764c45f87b4546f0607d2d61ab7167aae0ed3634bffb7`. The codes below describe their local scope. No installed WALE package or network lookup is required.
+
+| Rule | What fails verification |
+| --- | --- |
+| TS-001, TS-002, TS-007 | Non-strict or disabled type checking, disabled strict null checks, tracked TypeScript outside the compiler input, or a failed type check. |
+| NEXT-013, NEXT-043, REACT-014 | Unreviewed values in Next's public env configuration, ignored type errors during builds or disabled React strict mode. |
+| TS-011, NEXT-011 | The commerce tests accept unexpected fields, a client price override, malformed input or live checkout. |
+| NEXT-006, NEXT-016, NEXT-044 | Owner data functions open the ledger on rejected reads, return data without authorization or omit private, no-store caching on either view. Hosted access must still pass the separate preview tests. |
+| RULES, BOUNDARY | Either generated browser projection differs from reviewed federal records, or a restricted environment, ledger or key path enters the index. The financial tests still check expired and uncertain figures. |
+| GHA-001, GHA-003, GHA-022 | CI uses a read-only token, fixed action revisions and a locked install. Review these settings on workflow changes. |
+
+These checks do not validate every legal claim, find every secret, grant release authority or make a hosted check mandatory. Keep RELEASE held. A local hook can be bypassed. A future authorized remote must require the `domain-laws` job separately.
+
 ## Review and adaptation
 
 The developer responsible for the primary ID keeps one iteration goal in the backlog, identifies the people doing content, implementation and review work and checks blockers at the start of each working day. Contributors may work in parallel on that goal. Keep a failing result open and record the reason. A local engineering pass requires the recorded checks and a successful gate.
