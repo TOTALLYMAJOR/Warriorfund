@@ -36,6 +36,13 @@ test('private records and configuration cannot become tracked or public', () => 
   assert.throws(() => checkNext({...config,reactStrictMode:false}), /REACT-014/)
 })
 
+test('BOUNDARY: reject environment startup files and SSH credentials in the index', () => {
+  checkFiles(['config/.env.example','docs/id_rsa.pub','lib/identity.ts'])
+  for (const path of ['.envrc','config/.envrc.local','.ssh/config','nested/.ssh/id_custom','id_rsa','ci/id_ed25519','id_ecdsa','id_dsa','ID_ED25519_SK']) {
+    assert.throws(() => checkFiles([path]), /BOUNDARY/, path)
+  }
+})
+
 test('RULES: a change to reviewed data invalidates the browser copy', () => {
   const current = {families:[{id:'demo', hold:true}]}
   checkProjection(current,JSON.stringify(current))

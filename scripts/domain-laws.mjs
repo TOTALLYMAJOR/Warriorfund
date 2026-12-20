@@ -37,7 +37,9 @@ export function checkNext(config) {
 
 export function checkFiles(files) {
   for (const file of files) {
-    if (/(^|\/)(\.private\/|\.env(?!\.example$)(?:\.|$))|\.(?:pem|key|p12|pfx|db|sqlite3?)(?:[-.].*)?$/i.test(file)) {
+    if (/(^|\/)(\.private\/|\.ssh\/|\.envrc(?:\.|$)|\.env(?!\.example$)(?:\.|$))/i.test(file) ||
+        /(^|\/)id_(?:rsa|dsa|ecdsa|ed25519|xmss)(?:_sk)?$/i.test(file) ||
+        /\.(?:pem|key|p12|pfx|db|sqlite3?)(?:[-.].*)?$/i.test(file)) {
       throw new Error('BOUNDARY: private data or credentials in the index')
     }
   }

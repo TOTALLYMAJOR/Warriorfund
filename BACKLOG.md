@@ -1,6 +1,6 @@
 # Web application acceptance backlog
 
-- [BASE] The [local commit check](docs/agile.md#domain-checks-for-base) rejected ten isolated violations and accepted the corrected change. See [verification](docs/verification.md) for the tested scope. Hosted enforcement remains unverified. RELEASE stays held.
+- [BASE] The [local commit check](docs/agile.md#domain-checks-for-base) rejected ten isolated violations. On the private repository, GitHub required the domain check and blocked the TS-007 test PR. See [verification](docs/verification.md). Keep the workflow and its checks under owner review. RELEASE stays held.
 
 - [FIND] From f182802, surface dated public limits, rates and coverage on discovery, details and plans. Show a separate housing estimate only with sufficient inputs. Verify unknown history, expired rates, mobile and exports.
 

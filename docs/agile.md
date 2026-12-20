@@ -34,7 +34,9 @@ Warriorfund applies the following checks from WALE's engineering law catalog 1.0
 | RULES, BOUNDARY | Either generated browser projection differs from reviewed federal records, or a restricted environment, ledger or key path enters the index. The financial tests still check expired and uncertain figures. |
 | GHA-001, GHA-003, GHA-022 | CI uses a read-only token, fixed action revisions and a locked install. Review these settings on workflow changes. |
 
-These checks do not validate every legal claim, find every secret, grant release authority or make a hosted check mandatory. Keep RELEASE held. A local hook can be bypassed. A future authorized remote must require the `domain-laws` job separately.
+The private repository's [main ruleset](https://github.com/TOTALLYMAJOR/Warriorfund/rules/30075360) requires a pull request, resolved review threads and a passing `domain-laws` check from GitHub Actions against the current base. Force pushes and deletion are blocked. Verify the live rules and the exact PR head with `gh pr checks NUMBER --required` and `gh pr view NUMBER --json headRefOid,mergeStateStatus`. A failure on a required job must leave the PR blocked.
+
+The check identifies the Actions app and job name. It does not authenticate the workflow contents. Before approving changes, inspect the diff for edits to workflows, checks, tests and package scripts that could turn a failure into a pass. For the limits observed during setup, see [verification](verification.md). A local hook can be bypassed. Neither check establishes legal compliance, detects every secret or grants release authority. Keep RELEASE held.
 
 ## Review and adaptation
 

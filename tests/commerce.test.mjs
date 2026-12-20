@@ -93,6 +93,14 @@ test('NEXT-006/016/044: both owner views isolate authorized and rejected reads',
     const text=await result.text()
     for(const value of [token,event.event,event.tab]) assert.ok(!text.includes(value))
     assert.ok(text.includes('No data'))
+    if(html) {
+      assert.match(text,/\b2 page views\b/)
+      assert.match(text,/\b1 approximate tab sessions?\b/)
+    } else {
+      const activity=JSON.parse(text)
+      assert.equal(activity.views,2)
+      assert.equal(activity.sessions,1)
+    }
     privateResponse(owner(new Request(url),html,unopened),401)
   }
   assert.equal(report(db).views,2)
