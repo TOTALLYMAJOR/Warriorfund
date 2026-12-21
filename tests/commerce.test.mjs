@@ -64,7 +64,7 @@ test('support bounds, amount mismatch and irreversible cancellation',async t=>{
   assert.equal(report(db).support.canceled,1)
   assert.equal(report(db).desktop.total,0)
 })
-test('owner rejects anonymous reads and shows only coarse deduplicated counts',async t=>{
+test('NEXT-006/016/044: both owner views isolate authorized and rejected reads',async t=>{
   const {post,db,open}=setup(t)
   const event={event:randomUUID(),tab:randomUUID()}
   assert.equal((await post({...event,url:'/tools'},'metrics')).status,400)
@@ -74,18 +74,34 @@ test('owner rejects anonymous reads and shows only coarse deduplicated counts',a
   const before=process.env.OWNER_TOKEN
   t.after(()=>{if(before===undefined) delete process.env.OWNER_TOKEN;else process.env.OWNER_TOKEN=before})
   delete process.env.OWNER_TOKEN
-  assert.equal(owner(new Request(url),true,open).status,403)
+  function privateResponse(response,status) {
+    assert.equal(response.status,status)
+    const directives=response.headers.get('cache-control')?.toLowerCase().split(/,\s*/)
+    assert.ok(directives?.includes('private') && directives.includes('no-store'))
+    assert.ok(!directives.includes('public'))
+  }
+  const unopened=()=>assert.fail('A rejected request opened the owner ledger')
+  for(const html of [false,true]) privateResponse(owner(new Request(url),html,unopened),403)
   const token=randomUUID()
   process.env.OWNER_TOKEN=token
   for(const html of [false,true]) {
-    assert.equal(owner(new Request(url),html,open).status,401)
-    assert.equal(owner(new Request(url,{headers:{authorization:'Bearer wrong'}}),html,open).status,401)
+    privateResponse(owner(new Request(url),html,unopened),401)
+    privateResponse(owner(new Request(url,{headers:{authorization:'Bearer wrong'}}),html,unopened),401)
     const authorization=html?'Basic '+Buffer.from('owner:'+token).toString('base64'):'Bearer '+token
     const result=owner(new Request(url,{headers:{authorization}}),html,open)
-    assert.equal(result.status,200)
+    privateResponse(result,200)
     const text=await result.text()
     for(const value of [token,event.event,event.tab]) assert.ok(!text.includes(value))
     assert.ok(text.includes('No data'))
+    if(html) {
+      assert.match(text,/\b2 page views\b/)
+      assert.match(text,/\b1 approximate tab sessions?\b/)
+    } else {
+      const activity=JSON.parse(text)
+      assert.equal(activity.views,2)
+      assert.equal(activity.sessions,1)
+    }
+    privateResponse(owner(new Request(url),html,unopened),401)
   }
   assert.equal(report(db).views,2)
   assert.equal(report(db).sessions,1)

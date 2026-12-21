@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [BASE] The [local commit check](docs/agile.md#domain-checks-for-base) rejected ten isolated violations. On the private repository, GitHub required the domain check and blocked the TS-007 test PR. See [verification](docs/verification.md). Keep the workflow and its checks under owner review. RELEASE stays held.
+
 - [FIND] From f182802, surface dated public limits, rates and coverage on discovery, details and plans. Show a separate housing estimate only with sufficient inputs. Verify unknown history, expired rates, mobile and exports.
 
 - [HOUSE] From e51811c, route home access needs through a reusable, anonymous decision engine. Verify conditional FY 2027 ceilings and gaps against federal sources, stop on incomplete history, and export the housing plan. Preserve the existing records checklist and LAN access.
