@@ -186,6 +186,18 @@ First proof requires a real desktop and mobile capture of purchase comparison. W
 
 Provisional identity from the brief is Veterans Benefits Guide. Brand clearance, production pricing, mobile terms, giving policy, referral attribution and public release remain open. Preserve the separate desktop themes and size settings by leaving its files untouched.
 
+## HOME · Needs first · December 27, 2026
+
+The owner selected search, situations and guided help first, with crisp, spacious type across the guide. They selected loading the existing Three.js map as it approaches the viewport. These choices replace the initial map placement and display italics from WEB-03 through WEB-06. Keep the illustrated tools, controls, independent identity, private plan and urgency safeguards. No participant was available. Visual acceptance remains open.
+
+Use the existing navy and teal, white search field, local Manrope and a decorative mountain skyline. A visitor can type a need, ask for guidance or browse. Expose all eight situations directly, followed by related resources and the map. On desktop use a secondary column for related paths. On phones stack them after the situations. A plus or minus and aria-expanded communicate state. Keep the first answer in view and restore the original action after a guide closes. Unknown queries retain the existing recovery choices.
+
+[211](https://211.org/) groups common needs and [USA.gov](https://www.usa.gov/benefit-finder) offers category choices. The earlier home hid every life change behind a single closed control. On build HNJCy_4p5KUnJF6_TU2sx that control began at y=835 on a 360 × 800 viewport. On desktop the review action began at y=952 on a 900-pixel screen. A local interim check on NwCrrAMDRE73pIp9xIxMs verified that the disclosure and focus repair alone still left the extra navigation step.
+
+Keep Next.js, React, the poster, direct links, reduced motion and SVG fallback. A separate proximity observer adds maintenance and a fast scroll can show the poster briefly. Deferring 3D work should benefit visits that stay above the map. Runtime, download and battery savings are unmeasured. No new dependencies, licensed assets, hosting or tracking. The home composition and loading trigger can be reverted independently.
+
+On the first rendered pass, the tablet subtitle crossed the bright sky. A darker backdrop at that width restored separation. The [revised local build](verification.md#needs-first-home) showed four complete situations on a 360 × 800 screen. The map stays below them and begins loading within 160 CSS pixels of the viewport. This threshold is an implementation choice. Review the generated home, visit and terrain captures in output/playwright. The decorative skyline is an original local SVG. The guide still uses the existing illustrated miniatures.
+
 ## HOME · Layout review · December 26, 2026
 
 The owner asked for an app-wide audit and delegated visual judgment, including looking at other sites. This refinement keeps WEB-01 through WEB-06. The question, anonymous search, illustrated terrain and nine-tool directory still lead. The existing Next.js and React components use CSS Grid for the home actions. No added dependency, asset, license, tracking, service, motion or hosting change. The layout can be reverted independently of the search engine. Runtime and battery impact are unmeasured.

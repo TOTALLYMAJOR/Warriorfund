@@ -3,7 +3,7 @@
 .toolIntro>a{width:fit-content;font-size:.94rem;min-height:44px}
 .toolIntro h1{text-wrap:balance}
 .toolIntro h1{max-width:29ch;font-size:clamp(2.1rem,3.7cqi,3.35rem);letter-spacing:-.052em;line-height:1.07;margin:13px 0 0}
-.toolIntro em{font:italic 400 1.18em/.95 'Instrument Serif',Georgia,serif;color:var(--green);letter-spacing:-.015em;margin-inline:.045em}
+.toolIntro em{font-style:normal;color:var(--green);margin-inline:.05em}
 .toolIntro p{max-width:68ch;line-height:1.5}
 .toolArt{grid-area:1/2/4;display:grid;place-items:center;position:relative;isolation:isolate}
 .toolArt:before{content:"";position:absolute;inset:-5% 0;background:radial-gradient(ellipse,var(--wash) 25%,transparent 70%),repeating-radial-gradient(ellipse,#21534e22 0 1px,transparent 1px 11px);mask-image:radial-gradient(ellipse,#000 44%,transparent 72%);z-index:-1}

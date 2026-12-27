@@ -1,7 +1,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-:root{--ink:#102e43;--green:#006861;--body:#3e5665;--edge:#d4dfdd;--paper:#faf9f4}
+:root{--ink:#102e43;--green:#006861;--body:#3e5665;--edge:#d4dfdd;--paper:#fff}
 *{box-sizing:border-box}
 body{container-type:inline-size;margin:0;color:var(--ink);background:var(--paper);font:17px/1.55 "Manrope Variable","Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
 .wrap{width:min(1160px,89%);margin:auto}
@@ -114,8 +114,7 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--green);width:21px;heig
 .directoryHead{background:var(--paper)}
 .directoryHead .wrap{padding:44px 0 26px;border-bottom:1px solid var(--edge)}
 .directoryHead .intro{display:grid;grid-template-columns:1fr 44%;align-items:center}
-.directoryHead h1{margin:8px 0 0;font-size:clamp(2.4rem,4.5cqi,4.1rem);letter-spacing:-.06em}
-.directoryHead em{font:italic 400 1.16em/1 'Instrument Serif',Georgia,serif;color:var(--green);letter-spacing:-.02em}
+.directoryHead h1{margin:8px 0 0;font-size:clamp(2rem,3.5cqi,3.25rem)}
 .directoryHead .search{grid-area:1/2/3;align-self:end;margin:0 0 5px}
 .directoryHead+.directory{padding-top:22px;position:relative}
 .directoryHead+.directory .filters{margin:0 0 22px}

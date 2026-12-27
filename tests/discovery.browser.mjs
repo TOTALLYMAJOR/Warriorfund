@@ -113,7 +113,7 @@ try {
   for(const [route,guide,id] of [['/tools','survivor','dic'],['/','family','respite']]){
     await p.goto(base+route,{waitUntil:'networkidle'})
     await field.focus()
-    if(route==='/')await activate(p.locator('.morePaths summary'))
+    if(route==='/')assert.ok(await button('I received a denial').isVisible())
     await activate(button('Guide me'))
     await activate(p.locator(`[data-guide="${guide}"]`))
     await activate(p.locator(`[data-choice="${id}"]`))

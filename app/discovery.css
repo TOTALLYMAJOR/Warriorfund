@@ -4,10 +4,8 @@
 .guideLabel,.guideBar,.needChoices button{justify-content:space-between}
 .chooseGuide{font-size:.96rem;font-weight:800;white-space:nowrap}
 .directoryHead .guideLabel{padding-right:24px;margin-block:-12px}
-.guideHero.exploring .explore,.guideHero.exploring .intro>p,.guideHero.exploring .intro>h1 br{display:none}
 .guideHero.exploring .wrap{display:block;max-width:800px;padding-block:24px 8px}
 .guideHero.exploring h1{font-size:2.5rem;margin:12px 0 20px}
-.guideHero.exploring h1 em{margin-left:.18em}
 .guideHero.exploring .search{max-width:none;margin:0}
 .guideHero.exploring+.directory{max-width:800px;padding-top:16px}
 .exploring+.directory .headingRow{margin-bottom:10px}
@@ -72,7 +70,6 @@
   .toolGuide .guideShortcut svg:first-child{display:none}
 }
 @container(max-width:520px){
-  .guideHero:not(.exploring) .wrap{padding-top:16px;gap:14px}
   .nextAction .sourceNote{font-size:.83rem}
 }
 @container(max-width:370px){

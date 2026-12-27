@@ -62,19 +62,30 @@ export default function Explorer({topics}:{topics:string[][]}){
      setFallback(true)
    }
    function restored(){queueMicrotask(()=>{if(live&&renderer){settle();setReady(true)}})}
+   if(!('IntersectionObserver' in window)){
+     setFallback(true)
+     return
+   }
    const visibility=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;settle()})
    visibility.observe(el)
    document.addEventListener('visibilitychange',settle)
    reduce.addEventListener('change',settle)
    el.addEventListener('webglcontextlost',lost)
    el.addEventListener('webglcontextrestored',restored)
-   import('./terrain').then(({createTerrain})=>{
-     if(!live)return
-     renderer=createTerrain(el,position.current,el.parentElement!.querySelectorAll<HTMLAnchorElement>('.pin'))
-     setReady(true)
-   }).catch(()=>{if(live)setFallback(true)})
+   // Start loading just before arrival. Only actual visibility allows motion.
+   const nearby=new IntersectionObserver(entries=>{
+     if(!live||!entries.some(entry=>entry.isIntersecting))return
+     nearby.disconnect()
+     import('./terrain').then(({createTerrain})=>{
+       if(!live)return
+       renderer=createTerrain(el,position.current,el.parentElement!.querySelectorAll<HTMLAnchorElement>('.pin'))
+       setReady(true)
+     }).catch(()=>{if(live)setFallback(true)})
+   },{rootMargin:'160px 0px'})
+   nearby.observe(el)
    return ()=>{
      live=false
+     nearby.disconnect()
      cancel()
      visibility.disconnect()
      document.removeEventListener('visibilitychange',settle)
@@ -108,7 +119,7 @@ export default function Explorer({topics}:{topics:string[][]}){
      <div className="topography" aria-hidden="true"/>
      {!ready && (fallback || selected!==0
        ? <div className="backup" data-stop={selected}><Landscape/><Icon size={42}/></div>
-       : <img className="terrainPoster" fetchPriority="high" src="/terrain.webp" alt="" /> )}
+       : <img className="terrainPoster" loading="lazy" src="/terrain.webp" alt="" /> )}
      <canvas ref={canvas} aria-hidden="true"/>
      {topics.map(([id,name],i)=><a key={id} className="pin" draggable={false} href={'/tools/'+id} aria-label={name} title={name}
        onPointerEnter={event=>{if(event.pointerType==='mouse'&&!drag.current&&selected!==i)change(i)}}

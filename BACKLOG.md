@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [HOME] December 27, 2026 · Verified locally from c37b3d9. The [needs-first home](docs/verification.md#needs-first-home) exposes all eight situations before the map. Search, guidance, focus return, deferred rendering, fallback links, urgent help and the private plan were exercised. QA retains physical-device and screen-reader checks. SCORE needs a consenting participant. Owner visual acceptance and RELEASE remain open.
+
 - [FIND] December 26, 2026 · Verified locally from 45dee96. Both home finders keep urgent help and the exit in view on entry and return focus on close. A saved respite step survived browsing and suggestions. See [discovery checks](docs/verification.md#discovery-entry-and-return). SCORE still needs [uncoached observations](docs/benefits/audit.md#uncoached-discovery-walkthrough) with consenting veterans and caregivers before interpreting the labels as understood.
 
 - [HOME] December 26, 2026 · Verified locally from e8ece31. All four home actions stay readable, both search examples fit and lead to results, and the four topic controls fit at 360 × 800. See the [layout audit](docs/verification.md#layout-audit) across 22 routes. QA retains physical device and screen reader checks. SCORE retains independent review. RELEASE stays held.

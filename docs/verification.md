@@ -1,5 +1,22 @@
 # Private preview verification
 
+## Needs-first home
+
+2026-12-27 [HOME] PASS — From c37b3d9, a visitor can select a life change without opening a menu, see the first next step and return to the same visible action after closing the denial or loss guide. Checked with npm run build and the visit, site, discovery, reveal, zoom and federal Chrome suites on local build `OMmcQc0bV1r1PmeinEMxD`.
+
+| Same task in local Chrome | Before | After |
+| --- | --- | --- |
+| Find “I received a denial” at 360 × 800 | Hidden. The closed control began at y=835. | The first of four complete situations starts at y=500. |
+| Open the denial at 1440 × 900 | The review button started at y=952. | The button starts at y=700. |
+| Close the decision or loss guide with Enter | Focus fell back to the page body. | The action that opened the guide has focus and fits on screen at 320, 360 and 1440 pixels. |
+| Open the home page at 390 × 900 | The terrain was in the initial viewport. | The poster is present with zero observed WebGL draws. Scrolling to the map activates the renderer. |
+
+The old visit test scrolled the choices into view itself. Its replacement checks for visible controls before a click or Tab could bring them onscreen. On the first revision the previous long answer collapsed and moved the selected row above the viewport. The check now switches through all eight rows. The first desktop loss-guide return also restored focus below the screen at y=939. A separate “Guide me” return with a long answer expanded landed at y=807 on a phone. The corrected return explicitly positions the action. At 360 × 800 the denial, loss and general guide returned to y=372, 479 and 377 respectively. A separate exercise at widths of 320, 360, 390, 768 and 1440 pixels covered all eight situations and those three returns.
+
+The site check covers 22 routes and retains checks for four readable home actions, four usable map controls together after scrolling and four illustrated directory choices on a 360 × 800 screen. The first-screen check now targets situations in accordance with the owner's selection. The map check exercises keyboard, touch emulation, reduced motion, idle drawing, context loss, a missing WebGL context and links with JavaScript disabled. The visit check also covers urgent contacts, keyboard exits, plan download and navigation protection.
+
+These are synthetic desktop Chrome checks with simulated viewports. QA retains physical-device and screen-reader checks. SCORE retains the [uncoached walkthrough](benefits/audit.md#uncoached-discovery-walkthrough). No participant was available. No measurement of battery savings, owner acceptance or release is implied.
+
 ## Discovery entry and return
 
 2026-12-26 [FIND] PASS — From 45dee96, opening either home finder keeps urgent help, Close finder and the focused heading visible. Closing restores the initiating button. Checked with npm run build, tests/visit.browser.mjs, tests/site.browser.mjs, tests/browse.browser.mjs and tests/federal.browser.mjs in local Chrome on build `HNJCy_4p5KUnJF6_TU2sx`.

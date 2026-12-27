@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import Metrics from './Metrics'
 import '@fontsource-variable/manrope'
-import '@fontsource/instrument-serif/latin-400-italic.css'
 import './globals.css'
 import './explorer.css'
 import './planning.css'

@@ -1,7 +1,7 @@
 /* Private previews and referral pages. Keep printed reports plain. */
 @media screen {
   .supporting h1 { font-size:clamp(2rem,4.1cqi,3.65rem); line-height:1.12; letter-spacing:-.055em }
-  .supporting h1 em { font:italic 400 1.17em/.98 'Instrument Serif',Georgia,serif; color:var(--green); letter-spacing:-.018em }
+  .supporting h1 em { font-style:normal; color:var(--green) }
   .supporting h1 + p { max-width:68ch; text-wrap:pretty }
   .supporting .eyebrow::before { content:""; width:26px; height:2px; flex:none; background:var(--green) }
   .supporting .panel { border-radius:20px; box-shadow:0 4px 14px #173d4306 }
