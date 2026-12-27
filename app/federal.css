@@ -24,7 +24,7 @@
   .familyResults button:has(.guideArt) .guideArt{transition:transform .22s ease}
   .familyResults button:hover .guideArt{transform:translateY(-3px)}
 }
-.federal{max-width:820px;margin:16px auto 0;line-height:1.5}
+.federal{max-width:51.25rem;margin:1rem auto 0;line-height:1.5}
 .federal h2,.federal [data-program]{scroll-margin-block:24px}
 .federal h2{font-size:clamp(1.55rem,4cqi,2.25rem);margin:14px 0 10px}
 .federal h3{margin:0 0 8px}
@@ -60,7 +60,7 @@
 .verifyFirst svg{margin-top:3px}
 .familyResults .verifyFirst{margin:4px 0 0}
 .moreFederal{margin:14px auto}
-.federalDetail{max-width:710px;margin:auto}
+.federalDetail{max-width:44.375rem;margin:auto}
 .federalDetail .eyebrow{margin-top:10px}
 .federalDetail .federalFine{margin:14px 0}
 .personalStep p,.routeNote p{margin-top:6px}

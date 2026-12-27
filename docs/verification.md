@@ -1,5 +1,20 @@
 # Private preview verification
 
+## Result navigation and wide displays
+
+2026-12-27 [FIND] PASS — Visitors can remove one active filter, return to the same open benefit and navigate tool sections while the illustrated layout scales on large screens. Checked with npm run build and the navigation and browse Chrome suites against local build TBRCPnRsAThvO31mbWV2T.
+
+The starting revision was 4fa0081. The first navigation test could not find an individual search filter removal button. Opening a filtered vehicle tool offered All tools and Switch tools, with no direct route to those results or section menu. On the initial implementation the expanded housing benefit returned at y=2056 after a departure at y=1774. Figures appeared after the page had scrolled. The menu also leaked into print. Reuse the current visit date on the first render and explicitly exclude the controls from print.
+
+| Visitor task | Replayed locally with fictional inputs |
+| --- | --- |
+| Change one constraint | Removing search kept Vehicles. Removing Vehicles kept the search. Removing Housing left the audience selected. The emergency, crisis and housing numbers retained keyboard priority in the urgent search. |
+| Return from a tool | The phone check focused the same tile and restored the open housing row, both selected filters, the estimate link and its scroll position. Reloading the tool removed the shortcut. A return to a blank list or a search in a request would fail the check. |
+| Use In this tool | Keyboard activation moved focus to every listed section across nine tools, including inside the collapsed grant records. The menu closes after a selection. Print omits navigation. |
+| Resize the window | Home, free tools and housing all started at a fixed 1160 px. At 1440, 1920, 2560, 3440, 3840 and 5120 CSS pixels, their shared frame measured 1160, 1392, 1701, 2127, 2320 and 2610 px respectively. The 3840 × 2160 housing round trip returned to y=2284. No sideways overflow at the measured sizes. |
+
+To repeat the focused check, serve the build on loopback port 3187 and run `node tests/navigation.browser.mjs`. The return point lives in tab memory. It does not save calculator answers or replace the existing checklist exit warning. Chrome viewports do not establish physical monitor, screen reader or participant acceptance.
+
 ## Illustrated tools and filter return
 
 2026-12-27 [FIND] PASS — From 4753c48, both directories and all nine tool introductions share the responsive panorama. A visitor can reach a different tool directly, return to search or focus the first filter without clearing results. Checked with npm run build and the tools, browse, reveal, visit, site, zoom, discovery, federal and housing Chrome suites on local build `lBLGol0At4pgOkC0aTd_w`.

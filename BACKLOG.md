@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [FIND] December 27, 2026 · Verified locally from 4fa0081. [Result navigation and wide displays](docs/verification.md#result-navigation-and-wide-displays) covers individual filter removal, the return trip to an open benefit and section links on nine tools. Monitor widths are simulated. Physical-device and assistive technology checks stay with QA, user observation with SCORE and deployment with RELEASE.
+
 - [FIND] December 27, 2026 · Verified locally from 4753c48. The [illustrated directory and tool checks](docs/verification.md#illustrated-tools-and-filter-return) cover all nine tools. Visitors can switch directly, dismiss without losing entered values or move back to filters without resetting the list. Four complete choices still fit at 360 × 800. Physical devices and assistive technology remain under QA. SCORE and RELEASE remain open.
 
 - [HOME] December 27, 2026 · Verified locally from ca396a2. The [responsive panorama](docs/verification.md#responsive-ridgeline) keeps the sun, peak and lake visible at 4K. A 360 × 800 phone at 2× requested one smaller crop. Search, four situations and keyboard return remained available with images blocked. QA retains physical device and screen reader checks. SCORE needs a consenting reviewer. Owner acceptance and RELEASE remain open.

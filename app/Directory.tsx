@@ -8,6 +8,8 @@ import {Answer, NeedGuide, References, type Topic} from './NeedGuide'
 import {entries,discover,groupOf} from '../lib/discovery.mjs'
 import FederalFinder,{Browse,federalSearch,isImmediate,Picks} from './FederalFinder'
 import Ridgeline from './Ridgeline'
+import FilterChips from './FilterChips'
+import {useResults} from './VisitEstimates'
 import {exampleFor} from '../lib/federal-examples.mjs'
 import {OutcomeAssets} from './FederalExamples'
 
@@ -34,11 +36,12 @@ const lifeEvents=[
 ]
 const categories=['All',...new Set(entries.map(t=>t[3]))]
 export default function Directory({home=false}:{home?:boolean}){
- const [q,setQ]=useState(''),[cat,setCat]=useState('All')
+ const {previous,openTool}=useResults()
+ const [q,setQ]=useState(previous?.query??''),[cat,setCat]=useState(previous?.category??'All')
  const [guide,setGuide]=useState<Topic|'start'|null>(null)
- const [browsing,browse]=useState(false)
- const [finding,setFinding]=useState(false)
- const [audience,prioritize]=useState('')
+ const [browsing,browse]=useState(!!previous?.browse)
+ const [finding,setFinding]=useState(!!previous?.browse||!!previous?.finder?.finding)
+ const [audience,prioritize]=useState(previous?.audience??'')
  const [event,setEvent]=useState<number>()
  const expandedChange=useRef<HTMLDivElement>(null)
  useEffect(()=>{
@@ -179,6 +182,10 @@ export default function Directory({home=false}:{home?:boolean}){
  {!home&&!guided&&!finding&&<div className="actions filters">{categories.map(c=><button key={c} aria-pressed={cat===c} onClick={()=>setCat(c)}>{c}</button>)}</div>}
  <div className="headingRow"><h2 className={finding?'sr-only':''} tabIndex={-1} id="results" aria-live="polite">{status}</h2>
  {finding?<button onClick={clear}>Close finder</button>:!guided&&(q||cat!=='All')&&<button onClick={clear}>Clear filters</button>}</div>
+ {!finding&&!guided&&!urgent&&<FilterChips filters={[
+   {label:q.trim()?'Search':undefined,remove:()=>setQ(''),focus:'.search input'},
+   {label:cat==='All'?undefined:cat,remove:()=>setCat('All'),focus:'.filters [aria-pressed=true]'}
+ ]}/>}
  {browsing?<Browse query={q} urgent={urgent} reset={()=>setQ('')} audience={audience} prioritize={prioritize} plan={steps}/>:guided?<NeedGuide plan={steps} key={guide??q} find={find} initial={guided==='start'?undefined:guided} close={()=>{
    if(group)setQ('')
    setGuide(null)
@@ -194,11 +201,12 @@ export default function Directory({home=false}:{home?:boolean}){
  </div>}
  {!finding&&!!items.length&&<div className="cards">{items.map(row=>{
  const i=entries.indexOf(row)
- return <a key={row[0]} href={'/tools/'+row[0]} className={'tile tone'+i%4}>
+ return <a key={row[0]} id={'tile-'+row[0]} href={'/tools/'+row[0]} className={'tile tone'+i%4}
+   onClick={e=>openTool(e,{query:q,category:cat,audience},e.currentTarget.id)}>
  <Miniature index={i}/>
  <div><h3>{row[1]}</h3><p><span className="purpose">{row[2]}</span><span className="shortPurpose">{mobilePurpose[row[0]]}</span></p></div><ArrowRight aria-hidden="true" className="go"/></a>
  })}</div>}
- {showFederal&&!(finding&&answer&&!hits.length)&&<FederalFinder explore={explore} key={q+':'+searchId}
+ {showFederal&&!(finding&&answer&&!hits.length)&&<FederalFinder category={cat} finding={finding} explore={explore} key={q+':'+searchId}
    audience={audience} prioritize={prioritize} plan={steps} hits={hits} query={q} compact={!!direct||(!finding&&!!items.length)}
    show={label=>{setQ(label);find()}} notice={()=>open('notice')} expand={find} clearQuery={()=>{if(active){setQ('');setFinding(true)}focusResults()}}/>}
  {!home&&!finding&&!q.trim()&&<aside className="strip"><BookOpen size={32}/><div><h2>Helping someone else?</h2><p>Prepare a clean, printable guide for a veteran or family member.</p></div><a className="btn secondary" href="/resources">Explore resources <ArrowRight/></a></aside>}

@@ -2,8 +2,9 @@
 
 import {outcomes} from '../lib/browseOutcomes'
 import styles from './browse.module.css'
+import FilterChips from './FilterChips'
+import {useResults} from './VisitEstimates'
 import Disclosure from './Disclosure'
-import useLocalDay from './useLocalDay'
 import {applies,fiscal,published} from '../lib/financial.mjs'
 import {exampleForFamily} from '../lib/federalExamples.mjs'
 import {schedule} from '../lib/vehicleSchedule.mjs'
@@ -281,7 +282,7 @@ function FederalList({matches,compact,select,expand,initial,secondary}:{
       {shown.map((m,i)=>{
         const f=index.get(m.id)!
         const variant=f.routes.find(r=>r.id===m.routeId)
-        return <button key={m.id} data-program={m.id} onClick={()=>select(m)}>
+        return <button key={m.id} id={'match-'+m.id} data-program={m.id} onClick={()=>select(m)}>
           <span>
             {i===0&&!compact&&!secondary&&<Illustration id={topics[f.id].needs[0]}/>}
             <span className="matchReason">{i===0&&!compact&&!secondary&&!f.warning?'Start here · ':''}{m.reason.split(' · ')[0]}</span>
@@ -349,9 +350,10 @@ function SearchReturn(){
 }
 
 export function Browse({query,urgent,reset,plan,audience,prioritize}:{query:string,urgent:boolean,reset:()=>void,plan:PlanControls,audience:string,prioritize:(role:string)=>void}){
-  const [need,setNeed]=useState('')
-  const [held,filter]=useState(false)
-  const day=useLocalDay()
+  const {previous,openTool,day}=useResults()
+  const listY=useRef(0)
+  const [need,setNeed]=useState(previous?.browse?.need??'')
+  const [held,filter]=useState(previous?.browse?.held??false)
   const [item,pick]=useState<Match>()
   const matches:Match[]=matchFamilies(families,{query,need:need||undefined,audience,guardedOnly:held})
   const phrase=query.trim().toLowerCase()
@@ -366,7 +368,9 @@ export function Browse({query,urgent,reset,plan,audience,prioritize}:{query:stri
     prioritize('')
     reset()
   }
-  return <section className="federal" aria-label="Explore all benefits">
+  const filters={query,audience,browse:{need,held}}
+  return <section className="federal" aria-label="Explore all benefits"
+    onClick={e=>{if(item)openTool(e,filters,'program-'+item.id,listY.current)}}>
     {item&&<Trail initial={item} plan={plan} back={()=>{
       pick(undefined)
       requestAnimationFrame(()=>document.querySelector<HTMLElement>('[data-preview="'+item.id+'"] summary')?.focus())
@@ -380,11 +384,17 @@ export function Browse({query,urgent,reset,plan,audience,prioritize}:{query:stri
           <option value="">All needs</option>
           {needs.map(n=><option key={n.id} value={n.id}>{n.label}</option>)}
         </select>
-        <select aria-label="Show first for" value={audience} onChange={e=>prioritize(e.target.value)}>
+        <select id="benefit-audience" aria-label="Show first for" value={audience} onChange={e=>prioritize(e.target.value)}>
           <option value="">Everyone</option>
           {audiences.map(a=><option key={a.id} value={a.id}>{a.label} first</option>)}
         </select>
       </div>
+      <FilterChips filters={[
+        {label:query.trim()?'Search':undefined,remove:reset,focus:'.search input'},
+        {label:needs.find(n=>n.id===need)?.label,remove:()=>setNeed(''),focus:'#benefit-need'},
+        {label:audience?audiences.find(a=>a.id===audience)?.label+' first':undefined,remove:()=>prioritize(''),focus:'#benefit-audience'},
+        {label:held?'Agency check':undefined,remove:()=>filter(false),focus:'#benefit-need'}
+      ]}/>
       <div className={styles.count}>
         <strong role="status">{rows.length} {rows.length===1?'program':'programs'}</strong>
         {(flags>0||held)&&<button aria-pressed={held} onClick={()=>filter(!held)}>{held?'Show all results':'Check with agency ('+flags+')'}</button>}
@@ -400,8 +410,8 @@ export function Browse({query,urgent,reset,plan,audience,prioritize}:{query:stri
           const research=immediate?undefined:exampleForFamily(f.id,day,m.routeId)
           const info=research??programFigure(f.id,day,m.routeId)
           const figure=f.id==='M66'?undefined:info
-          return <details className={styles.row} key={m.id} data-preview={m.id}>
-            <summary>
+          return <details className={styles.row} key={m.id} data-preview={m.id} id={'preview-'+m.id}>
+            <summary id={'program-'+m.id}>
               <span className={styles.title}>{f.name}</span>
               <ChevronDown aria-hidden size={20}/>
               <span>{outcomes[f.id]}</span>
@@ -430,8 +440,10 @@ export function Browse({query,urgent,reset,plan,audience,prioritize}:{query:stri
                 <p>{f.unsure}</p>
                 <a href={f.url} target="_blank" rel="noopener noreferrer">{f.authority} guidance <span className="sr-only">(opens in a new tab)</span>↗</a>
               </>}
-              {['V01','V03','H41','H42','H43','H46'].includes(f.id)&&<a href={f.id.startsWith('V')?'/tools/auto#vehicle-guide':'/tools/housing#housing-guide'}>Check an estimate <ArrowRight size={16} aria-hidden/></a>}
-              <button className="btn secondary" onClick={()=>pick(m)}>View full guide <ArrowRight size={17} aria-hidden/></button>
+              {['V01','V03','H41','H42','H43','H46'].includes(f.id)&&<a id={'estimate-'+m.id}
+                onClick={e=>openTool(e,filters,e.currentTarget.id)}
+                href={f.id.startsWith('V')?'/tools/auto#vehicle-guide':'/tools/housing#housing-guide'}>Check an estimate <ArrowRight size={16} aria-hidden/></a>}
+              <button className="btn secondary" onClick={()=>{listY.current=window.scrollY;pick(m)}}>View full guide <ArrowRight size={17} aria-hidden/></button>
             </div>
           </details>
         })}
@@ -441,16 +453,19 @@ export function Browse({query,urgent,reset,plan,audience,prioritize}:{query:stri
   </section>
 }
 
-type Options={explore:()=>void,show:(label:string)=>void,audience:string,prioritize:(role:string)=>void,plan:PlanControls,query:string,hits:Match[],compact:boolean,expand:()=>void,clearQuery:()=>void,notice:()=>void}
-export default function FederalFinder({explore,query,hits,compact,expand,clearQuery,notice,plan,audience,prioritize,show}:Options){
+type Options={category:string,finding:boolean,explore:()=>void,show:(label:string)=>void,audience:string,prioritize:(role:string)=>void,plan:PlanControls,query:string,hits:Match[],compact:boolean,expand:()=>void,clearQuery:()=>void,notice:()=>void}
+export default function FederalFinder({category,finding,explore,query,hits,compact,expand,clearQuery,notice,plan,audience,prioritize,show}:Options){
   const [checking,check]=useState(false)
-  const [need,setNeed]=useState('')
-  const [guardedOnly,limit]=useState(false)
+  const {previous,openTool}=useResults()
+  const from=previous?.finder
+  const listY=useRef(0)
+  const [need,setNeed]=useState(from?.need??'')
+  const [guardedOnly,limit]=useState(from?.guardedOnly??false)
   const [selected,select]=useState<Match>()
-  const [moreResults,setMoreResults]=useState(false)
-  const [goal,requestGoal]=useState('')
+  const [moreResults,setMoreResults]=useState(from?.moreResults??false)
+  const [goal,requestGoal]=useState(from?.goal??'')
   const pointer=useRef('')
-  const shown=useRef(3)
+  const shown=useRef(from?.shown??3)
   const root=useRef<HTMLElement>(null)
   const topic=needs.find(n=>n.id===need)
   const searching=!!query.trim()
@@ -491,7 +506,12 @@ export default function FederalFinder({explore,query,hits,compact,expand,clearQu
     limit(false)
     focus()
   }
-  return <section className="federal" ref={root} aria-label="Federal benefits">
+  return <section className="federal" ref={root} aria-label="Federal benefits"
+    onClickCapture={()=>{if(!selected)listY.current=window.scrollY}}
+    onClick={e=>{
+      if(selected)openTool(e,{query,category,audience,finder:{finding,need,guardedOnly,goal,moreResults,shown:shown.current}},
+        'match-'+selected.id,listY.current)
+    }}>
     {selected?<Trail initial={selected} plan={plan}
       preferred={(featured?.id==='care-at-home'&&selected.id==='C07')||selected.id===priority?.[0]}
       back={()=>{
@@ -543,6 +563,12 @@ export default function FederalFinder({explore,query,hits,compact,expand,clearQu
           {priority&&<p role="status">{priority[1]} is your priority. Urgent contacts stay available.</p>}
         </fieldset>}
         </details>
+        <FilterChips filters={[
+          {label:topic?.label,remove:()=>{requestGoal('');setNeed('all')},focus:'.matchFilters summary'},
+          {label:audiences.find(a=>a.id===audience)?.label,remove:()=>prioritize(''),focus:'.matchFilters summary'},
+          {label:priority?.[1],remove:()=>requestGoal(''),focus:'.matchFilters summary'},
+          {label:guardedOnly?'Agency check':undefined,remove:()=>limit(false),focus:'.matchFilters summary'}
+        ]}/>
         {compare&&<button className="moreFederal" aria-expanded={moreResults} onClick={()=>setMoreResults(!moreResults)}>
           {moreResults?'Show fewer options':'Explore other programs'} <ChevronDown size={17} aria-hidden/>
         </button>}

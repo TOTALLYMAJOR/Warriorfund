@@ -7,11 +7,11 @@
 .guideHero.exploring .wrap{padding-block:24px}
 .guideHero.exploring h1{font-size:2.5rem;margin:12px 0 20px}
 .guideHero.exploring .search{max-width:none;margin:var(--scene-gap,0) 0 0}
-.guideHero.exploring+.directory{max-width:800px;padding-top:16px}
+.guideHero.exploring+.directory{max-width:50rem;padding-top:1rem}
 .exploring+.directory .headingRow{margin-bottom:10px}
 .exploring+.directory #results{position:static;font-size:1.1rem;line-height:1.5;letter-spacing:0;scroll-margin-top:20px}
 .directory:has(.needGuide) .headingRow{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.needGuide,.nextAction,.referenceList,.recoverSearch{max-width:960px;margin:0 auto}
+.needGuide,.nextAction,.referenceList,.recoverSearch{max-width:60rem;margin:0 auto}
 .needGuide h2{font-size:clamp(1.5rem,3.4cqi,2.2rem);max-width:36ch;margin:10px 0 16px;scroll-margin-top:76px}
 .guideBar button:last-child{margin-left:auto}
 .guideBar button,.moreHelp :is(a,button){font-size:.94rem}

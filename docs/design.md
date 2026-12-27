@@ -1,5 +1,13 @@
 # Private web preview
 
+## FIND · Return to results · December 27, 2026
+
+Keep the approved illustrated layout and existing navy and teal controls. Visitors should be able to remove a single applied filter, open a tool and return to the same result and scroll position. Show a compact In this tool menu for the sections each tool actually offers. Move keyboard focus to the selected section. Keep urgent numbers first, the unfiltered phone grid at four complete cards and tool navigation out of print.
+
+The owner selected all three improvements. Use the existing Next.js and React navigation and short-lived memory in this tab. No saved history of searches, answers or plans. Keep queries out of URLs, storage and network requests. A fresh load or direct link must offer a safe route to all tools. Compare a filtered phone journey with 4fa0081, including a return to an expanded program.
+
+The owner requested dynamic sizing on very large displays. Keep the same ordering and artwork. Use the existing CSS layout with a fluid type scale and proportional content widths above 1440 CSS pixels at default browser settings. Cap growth on ultrawides. Preserve narrow layouts, print sizing, keyboard return and agency links. The original content width measured 1160 pixels at all six widths from 1440 through 5120.
+
 ## FIND · Illustrated directories and tools · December 27, 2026
 
 The owner asked to extend the approved 4K WebP look throughout the benefits directory and tools, and requested navigation ideas. Reuse the original local panels and responsive crops. Keep the summit visible where space allows, the forest behind white type and the controls on a solid surface. Preserve the nine miniature landmarks as identifiers. Separate decorative artwork from the readable HTML and hide it in print. No new visual direction, data collection, hosting, motion, asset service or dependency.

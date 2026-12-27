@@ -10,8 +10,29 @@ import useLocalDay from './useLocalDay'
 import styles from './summary.module.css'
 
 type Row={id:string,cents:number,day:string}
-type Visit={rows:Row[],show:()=>void,save:(id:string,cents:number)=>void}
+type Filters={
+  query:string,category?:string,audience?:string,
+  browse?:{need:string,held:boolean},
+  finder?:{finding:boolean,need:string,guardedOnly:boolean,goal:string,moreResults:boolean,shown:number}
+}
+type ReturnPoint=Filters&{path:string,y:number,focus:string,expanded:string[]}
+type Visit={day:string,rows:Row[],show:()=>void,save:(id:string,cents:number)=>void,previous?:ReturnPoint,remember:(point:ReturnPoint)=>void}
 const Context=createContext<Visit|null>(null)
+
+// One return point for this visit. Never put filters, plans or form fields in history.
+export function useResults(){
+  const visit=useContext(Context)
+  function openTool(event:React.MouseEvent,filters:Filters,focus:string,y=window.scrollY){
+    if(!visit||event.defaultPrevented||event.button||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+    const link=event.target instanceof Element?event.target.closest('a'):null
+    if(!link||link.target||link.origin!==location.origin||link.search||!isSlug(toolName(link.pathname)))return
+    event.preventDefault()
+    const expanded=Array.from(document.querySelectorAll<HTMLDetailsElement>('#browse-list details[open]'),row=>row.id)
+    visit.remember({...filters,path:location.pathname,y,focus,expanded})
+    move(link.pathname+link.hash)
+  }
+  return {previous:visit?.previous,day:visit?.day??'',openTool}
+}
 const money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
 const names:Record<string,string[]>=labels
 const toolName=(path:string)=>path.startsWith('/tools/')?path.slice(7):''
@@ -42,6 +63,7 @@ export function SaveEstimate({id,cents}:{id:string,cents?:number}){
 
 export default function VisitEstimates({children}:{children:ReactNode}){
   const [saved,set]=useState<Row[]>([])
+  const [previous,remember]=useState<ReturnPoint>()
   const [hasPlan,checkPlan]=useState(false)
   const day=useLocalDay()
   const path=usePathname()
@@ -67,13 +89,28 @@ export default function VisitEstimates({children}:{children:ReactNode}){
     set(previous=>saveEstimate(previous,id,cents,day))
   }
   useEffect(()=>{
-    if(!active(path))set([])
+    if(!active(path)){set([]);remember(undefined)}
     dialog.current?.close()
     if(!active(path)||(!switched.current&&initial===path))return
     switched.current=true
     document.title=(isSlug(slug)?topics[slug][0]:path==='/'?'Veterans Benefits Guide':'All free tools')+' | Warriorfund'
     const content=document.getElementById('content')!
     function focus(){
+      if(previous?.path===path){
+        if(!content.querySelector('.directory'))return false
+        for(const id of previous.expanded){
+          const row=document.getElementById(id)
+          if(row instanceof HTMLDetailsElement)row.open=true
+        }
+        const target=document.getElementById(previous.focus)??content.querySelector<HTMLElement>('#results')
+        target?.focus({preventScroll:true})
+        window.scrollTo(0,previous.y)
+        const box=target?.getBoundingClientRect()
+        if(box&&(box.top<0||box.bottom>window.innerHeight))target?.scrollIntoView({block:'center'})
+        remember(undefined)
+        return true
+      }
+      if(!slug&&previous)remember(undefined)
       const guide=['#housing-guide','#vehicle-guide'].includes(location.hash)
       const target=content.querySelector<HTMLElement>(guide?location.hash.replace('-guide','-question'):'h1')
       if(!target)return false
@@ -89,8 +126,9 @@ export default function VisitEstimates({children}:{children:ReactNode}){
     return ()=>observer.disconnect()
   },[path,initial,slug])
   useEffect(()=>{
-    if(!saved.length)return
+    if(!saved.length&&!previous)return
     function clear(){
+      remember(undefined)
       set([])
       dialog.current?.close()
     }
@@ -101,7 +139,10 @@ export default function VisitEstimates({children}:{children:ReactNode}){
       const link=e.target instanceof Element?e.target.closest('a'):null
       if(!link||link.target||link.hasAttribute('download')||link.origin!==location.origin||
          !active(link.pathname)||link.pathname===location.pathname||link.search)return
+      const keepResults=isSlug(toolName(link.pathname))||link.hasAttribute('data-return-results')
+      if(!saved.length&&!keepResults)return
       e.preventDefault()
+      if(!keepResults)remember(undefined)
       move(link.pathname+link.hash)
     }
     const midnight=new Date()
@@ -114,12 +155,12 @@ export default function VisitEstimates({children}:{children:ReactNode}){
       window.removeEventListener('pagehide',clear)
       document.removeEventListener('click',navigate)
     }
-  },[saved])
+  },[saved,previous])
   const focusTitle=()=>requestAnimationFrame(()=>title.current?.focus())
   if(!active(path))return children
   const housing=path==='/tools/housing'
   const destination=housing?'/':'/tools/housing#housing-guide'
-  return <Context.Provider value={active(path)&&day?{rows,save,show}:null}>
+  return <Context.Provider value={active(path)&&day?{day,rows,save,show,previous,remember}:null}>
     {active(path)&&rows.length>0&&<div className={styles.bar}>
       <button type="button" onClick={show}><Calculator size={18} aria-hidden/>My estimates ({rows.length}) <ArrowRight size={16} aria-hidden/></button>
     </div>}

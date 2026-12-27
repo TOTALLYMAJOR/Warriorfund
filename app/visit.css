@@ -2,7 +2,7 @@
 .quickNav{gap:clamp(10px,2.1cqi,32px)}
 .urgentTrigger{min-height:44px;gap:7px;color:#81401f;font-weight:750;font-size:.94rem;white-space:nowrap}
 .urgentTrigger:hover,.crisisChat:hover{text-decoration:underline;text-underline-offset:4px}
-.visitDialog{color:var(--ink);background:white;border:0;border-radius:22px;padding:clamp(18px,5cqi,32px);width:min(460px,92vw);max-height:88dvh;margin:auto;overflow:auto;overscroll-behavior:contain;line-height:1.5;box-shadow:0 20px 75px #0b263e3d}
+.visitDialog{color:var(--ink);background:white;border:0;border-radius:1.375rem;padding:clamp(1.125rem,5cqi,2rem);width:min(28.75rem,92vw);max-height:88dvh;margin:auto;overflow:auto;overscroll-behavior:contain;line-height:1.5;box-shadow:0 1.25rem 4.6875rem #0b263e3d}
 .visitDialog::backdrop{background:#0b263e99}
 body:has(.visitDialog[open]){overflow:hidden}
 .visitTitle{justify-content:space-between;gap:10px;margin-bottom:14px}
@@ -41,9 +41,9 @@ body:has(.visitDialog[open]){overflow:hidden}
 .exitActions>*{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
 .lifeEvents h2{margin:0 0 20px}
 .lifeEvents>div{border-top:1px solid var(--edge)}
-.lifeEvents>div>div{scroll-margin-block:12px;border-bottom:1px solid var(--edge)}
-.lifeEvents .changeToggle{min-height:72px;border:0;gap:16px;padding-block:10px;font-weight:650}
-.lifeEvents .changeToggle svg:first-child{width:38px;height:38px;padding:8px;border-radius:11px;background:#e6f5f1}
+.lifeEvents>div>div{scroll-margin-block:0.75rem;border-bottom:1px solid var(--edge)}
+.lifeEvents .changeToggle{min-height:4.5rem;border:0;gap:1rem;padding-block:0.625rem;font-weight:650}
+.lifeEvents .changeToggle svg:first-child{width:2.375rem;height:2.375rem;padding:.5rem;border-radius:.7rem;background:#e6f5f1}
 .lifeEvents .changeToggle[aria-expanded=true] svg:first-child{color:white;background:var(--green)}
 .lifeEvents .changeToggle[aria-expanded=true]+div{margin:0 0 16px}
 .lifeEvents .changeToggle+div>p{max-width:54ch}
@@ -90,8 +90,8 @@ body:has(.visitDialog[open]){overflow:hidden}
 }
 .homePaths{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:7%;align-items:start}
 .homePaths aside{min-width:0}
-.guideCard{padding:clamp(22px,2.2cqi,36px);background:#edf5f8;border-radius:18px}
-.guideCard .miniature{display:block;width:106px;margin:-8px 0 16px}
+.guideCard{padding:clamp(1.375rem,2.2cqi,2.25rem);background:#edf5f8;border-radius:1.125rem}
+.guideCard .miniature{display:block;width:6.625rem;margin:-0.5rem 0 1rem}
 .guideCard h2{font-size:1.42rem}
 .guideCard p{font-size:1rem;margin:10px 0 18px}
 .moreOptions{margin-top:16px}
@@ -103,7 +103,7 @@ body:has(.visitDialog[open]){overflow:hidden}
  .guideCard .miniature{float:right;margin:0 0 8px 12px;width:clamp(68px,20cqi,110px)}
 }
 .lifeEvents>div>div>button,.picks button[data-pick]{width:100%}
-.toolIdeas,.quickCheck,.picks.federal{max-width:690px;margin:24px auto;text-align:left}
+.toolIdeas,.quickCheck,.picks.federal{max-width:43.125rem;margin:1.5rem auto;text-align:left}
 .picks button[data-pick],.quickAnswers button{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;padding:12px 16px;background:white;color:var(--ink);border:1px solid #abc6c0;border-radius:12px;text-align:left;font-weight:500;line-height:1.45}
 .picks button[data-pick]:is(:hover,:focus-visible),.quickAnswers button:is(:hover,:focus-visible){border-color:var(--green);background:#edf7f3}
 .picks button[data-pick] svg{flex:none;color:var(--green)}
