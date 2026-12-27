@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [HOME] December 27, 2026 · Verified locally from ca396a2. The [responsive panorama](docs/verification.md#responsive-ridgeline) keeps the sun, peak and lake visible at 4K. A 360 × 800 phone at 2× requested one smaller crop. Search, four situations and keyboard return remained available with images blocked. QA retains physical device and screen reader checks. SCORE needs a consenting reviewer. Owner acceptance and RELEASE remain open.
+
 - [HOME] December 27, 2026 · Verified locally from c37b3d9. The [needs-first home](docs/verification.md#needs-first-home) exposes all eight situations before the map. Search, guidance, focus return, deferred rendering, fallback links, urgent help and the private plan were exercised. QA retains physical-device and screen-reader checks. SCORE needs a consenting participant. Owner visual acceptance and RELEASE remain open.
 
 - [FIND] December 26, 2026 · Verified locally from 45dee96. Both home finders keep urgent help and the exit in view on entry and return focus on close. A saved respite step survived browsing and suggestions. See [discovery checks](docs/verification.md#discovery-entry-and-return). SCORE still needs [uncoached observations](docs/benefits/audit.md#uncoached-discovery-walkthrough) with consenting veterans and caregivers before interpreting the labels as understood.

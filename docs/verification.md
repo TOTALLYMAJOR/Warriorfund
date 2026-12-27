@@ -1,5 +1,26 @@
 # Private preview verification
 
+## Responsive ridgeline
+
+2026-12-27 [HOME] PASS — From ca396a2, the sun, summit and lake fit beside search on a 4K display and below both entry actions on the phone. A cold phone visit loaded one small landscape and kept four complete situations in view. Checked with npm run build and the reveal, visit, site and zoom Chrome suites on local build `4GBLC4qW9dN41dcZL-cA7`.
+
+The new responsive-image assertion failed on `OMmcQc0bV1r1PmeinEMxD` at 360 px. The former SVG transferred 1,559 encoded bytes at every size tested. At 3840 px the crop lost the summit and the sun. At 360 px the actions overlapped the peak. The new local WebPs cost more bytes for the illustrated detail.
+
+| Cold Chrome visit | Landscape request | Encoded bytes | Observed result |
+| --- | --- | ---: | --- |
+| 360 × 800 at 2× | ridgeline-phone-800.webp | 77,004 | Summit below the buttons, four complete situations and map poster |
+| 1440 × 900 at 1× | ridgeline-1920.webp | 186,800 | Lake, summit and cabin in view |
+| 1920 × 1080 at 2× | ridgeline-3840.webp | 586,810 | 4K source, map poster |
+| 3840 × 2160 at 1× | ridgeline-3840.webp | 586,810 | Hero grew from 391 to 672 px to keep the horizon and peaks. Map in view with WebGL |
+
+The built-in image generator produced two 1983 × 793 panels. Chrome rendered the panels at natural size with a 126 px overlap to make a 3840 × 793 banner. Sharp encoded five panorama sizes and four sizes of a 1983 × 700 phone crop from the right edge. The shipped images contain no EXIF. The phone cutoff is 500 CSS pixels. The test projects three reference points through the cover crop. Check them again if the art changes.
+
+On the first WebP build, the lowest subtitle contrast sample at 961 px was 4.49:1. Extending the darker overlay raised that sample to 6.12:1. With text hidden, the brightest backdrop pixel in each subtitle text rectangle gave a minimum ratio of 5.68:1 across 16 sampled widths on the final build. This is a spot check in Chrome.
+
+An initial visit run on `L4mTYBqTu3Ghv0Uz1scRI` timed out at the “Monthly income” button. The unchanged visit suite passed alone on the same build and again on the final build. The cause is unconfirmed. Keep this sequence under QA.
+
+At 320, 360, 500, 501, 760, 768, 1024, 1440, 1920 and 3840 CSS pixels Chrome requested one landscape without horizontal page overflow. With SVG, WebP and PNG requests blocked, the same keyboard sequence from search through the finder and back returned focus to its opener before and after this change at 360 and 3840 px. A missing landmark, an extra 4K request on the tested phone or lost focus would contradict this result. Local browser emulation leaves physical-device performance, assistive technology, participant review and visual acceptance open. No release.
+
 ## Needs-first home
 
 2026-12-27 [HOME] PASS — From c37b3d9, a visitor can select a life change without opening a menu, see the first next step and return to the same visible action after closing the denial or loss guide. Checked with npm run build and the visit, site, discovery, reveal, zoom and federal Chrome suites on local build `OMmcQc0bV1r1PmeinEMxD`.

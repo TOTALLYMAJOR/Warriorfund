@@ -1,7 +1,12 @@
 .intro,.explore{min-width:0}
 .guideHero:not(.exploring){
-  background:linear-gradient(90deg,#102e43 30%,#102e43e8 42%,#102e4300 70%),
-    url('/ridgeline.svg') right bottom / 66% 100% no-repeat,#102e43
+  position:relative;display:grid;align-items:center;min-height:17.5cqi;background:#102e43
+}
+/* Keep a visible horizon on wide screens without growing the navigation or type. */
+.ridgeline,.ridgeline::after{position:absolute;inset:0;pointer-events:none}
+.ridgeline img{width:100%;height:100%;object-fit:cover;object-position:85% 38%}
+.ridgeline::after{
+  content:"";background:linear-gradient(90deg,#102e4380,#102e43c9 34%,#102e43b8 53%,#102e4300 70%)
 }
 .guideHero:not(.exploring) .wrap{padding-block:clamp(38px,4cqi,64px)}
 .guideHero:not(.exploring) .intro{max-width:min(600px,58%)}
@@ -23,14 +28,14 @@
 @container (max-width:960px){
  .toolMap .wrap{grid-template-columns:100%;max-width:530px;gap:18px}
  .guideHero:not(.exploring) .intro{max-width:66%}
- .guideHero:not(.exploring){background-image:linear-gradient(90deg,#102e43 35%,#102e43db 57%,#102e4300 80%),url('/ridgeline.svg')}
+ .ridgeline img{object-position:72% 38%}
+ .ridgeline::after{background:linear-gradient(90deg,#102e43ba,#102e43de 48%,#102e43ab 62%,#102e4300 78%)}
 }
 @container (max-width:760px){
- .guideHero:not(.exploring){
-   background-size:100% 100%,100% auto;
-   background-image:linear-gradient(#102e43 calc(100% - min(39cqi,165px)),#102e43ba calc(100% - min(32cqi,138px)),#102e4300 calc(100% - min(20cqi,88px))),url('/ridgeline.svg')
- }
- .guideHero:not(.exploring) .wrap{padding-block:28px clamp(94px,29cqi,124px)}
+ .ridgeline{top:auto;height:min(35cqi,170px)}
+ .ridgeline img{object-position:right top}
+ .ridgeline::after{background:linear-gradient(#102e43,#102e4300 24%)}
+ .guideHero:not(.exploring) .wrap{padding-block:28px clamp(94px,31cqi,150px)}
  .guideHero:not(.exploring) .intro{max-width:none}
  .guideHero:not(.exploring) h1{font-size:clamp(1.9rem,9cqi,2.65rem)}
  .guideHero p{margin-top:8px;max-width:38ch}

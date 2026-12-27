@@ -1,5 +1,15 @@
 # Private web preview
 
+## HOME · Responsive ridgeline · December 27, 2026
+
+The owner chose a detailed illustrated mountain and lake panorama with separate phone framing, then responsive WebP images from a 4K render. Preserve the needs-first order, type, navy background and accessible HTML. Keep light and detail away from the search copy. On a phone the peaks belong below the buttons. The scenery is decorative and conveys no benefits information.
+
+The previous bottom-aligned SVG lost its peaks and sun on a 3840 × 2160 viewport. At 360 × 800 the actions covered the summit. Compare the same controls and first four situations, with and without artwork. Check which file the browser requests. Keep map loading independent of the header. The owner accepted additional sizes to maintain and potentially larger downloads for texture and predictable rendering. Keep assets local and use the existing build and hosting. No new library, tracking, paid stock or animation. Revert the art and its responsive framing together if needed. Physical-device performance and battery impact remain unknown.
+
+Two original illustrated panels meet in the trees. The forest carries the heading and the sunlit lake stays clear of the controls. The first 1440 px draft clipped the cabin. Shifting the desktop crop left retained it. Below 961 px the crop favors the summit and sun. At 500 px and narrower a dedicated lake crop keeps the summit below the actions. Use the [full panorama](../public/ridgeline-3840.webp) for wide displays and check a [phone example](../public/ridgeline-phone-800.webp) at 360 × 800 and 2× density. The previous SVG remains available in the repository.
+
+On the [local build](verification.md#responsive-ridgeline), the summit, sun and lake stayed in view at 3840 × 2160. A fresh 360 × 800 visit at 2× requested one 77,004-byte landscape. It still showed four complete situations. Owner visual approval is open.
+
 ## Returning from benefits discovery · December 26, 2026
 
 FIND keeps the three home choices distinct. Find my benefits begins with a question. Explore all benefits opens the directory without requiring answers. Benefits you might miss expands a short list on the home page. Whether the labels communicate those differences to a first-time visitor remains a research question.
