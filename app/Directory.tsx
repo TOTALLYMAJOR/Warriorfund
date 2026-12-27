@@ -1,6 +1,6 @@
 'use client'
 import {useState,useRef,useEffect} from 'react'
-import {ArrowRight, Search, X, BookOpen, Compass, Mail, Heart, BriefcaseBusiness, HeartPulse} from 'lucide-react'
+import {ArrowRight, ChevronDown, Search, X, BookOpen, Compass, Mail, Heart, BriefcaseBusiness, HeartPulse} from 'lucide-react'
 import ActionPlan,{addTask,type Task} from './ActionPlan'
 import Explorer from './Explorer'
 import Miniature from './Miniature'
@@ -51,6 +51,7 @@ export default function Directory({home=false}:{home?:boolean}){
  const [searchId,submit]=useState(0)
  const ref=useRef<HTMLInputElement>(null)
  const trigger=useRef<HTMLButtonElement>(null)
+ const suggestions=useRef<HTMLButtonElement>(null)
  const section=useRef<HTMLElement>(null)
  const active=!!q.trim()
  const {tools,answer,group,references,filtered}=discover(q,cat)
@@ -107,26 +108,26 @@ export default function Directory({home=false}:{home?:boolean}){
    {!home&&!guided&&!finding&&<button ref={trigger} className="chooseGuide" onClick={()=>open('start')}><Compass size={17} aria-hidden/>Guide me</button>}
  </div>
  <h1 className={finding?'sr-only':''}>{finding?<>Find <em>federal benefits</em></>:home?<>What do you need<br/><em>help with today?</em></>:<>Explore <em>free tools</em></>}</h1>
- {home&&!finding&&<p>Explore federal benefits for veterans and families.</p>}
+ {home&&!finding&&<p>Federal benefits for veterans and families.</p>}
  <form role="search" className="search" onSubmit={e=>{e.preventDefault();submit(n=>n+1);focusResults()}}>
  <Search size={23} aria-hidden="true"/><input type="text" autoComplete="off" spellCheck={false} maxLength={160} ref={ref} value={q}
- onChange={e=>{setGuide(null);setQ(e.target.value)}} aria-label="Search benefits and tools" placeholder="Try trouble getting up stairs"/>
+ onChange={e=>{setGuide(null);setQ(e.target.value)}} aria-label="Search benefits and tools" placeholder={home?'Try “rent help”':'Try “a van”'}/>
  {q&&<button type="button" aria-label="Clear search" onClick={()=>{setQ('');prioritize('');setGuide(null);ref.current?.focus()}}><X/></button>}<button type="submit" className="btn">Search</button></form>
  {!!plan.length&&<button className="planShortcut" onClick={()=>document.getElementById('my-steps')?.focus()}>My next steps ({plan.length}) <ArrowRight size={16} aria-hidden/></button>}
- {popular&&<div className="promises" style={{marginTop:12}}>
-   <button className="chooseGuide findFederal" onClick={find}>Find my benefits <ArrowRight aria-hidden/></button>
-   <button className="chooseGuide" onClick={explore}>Explore all benefits <ArrowRight aria-hidden/></button>
-   <button className="chooseGuide" aria-expanded={ideas} onClick={()=>{setIdeas(!ideas);setEvent(undefined);if(!ideas)requestAnimationFrame(()=>document.getElementById('hidden-ideas')?.focus())}}>Benefits you might miss</button>
-   <div className="entryLinks"><a href="/tools">Explore free tools <ArrowRight aria-hidden/></a></div>
+ {popular&&<div className="entryLinks">
+   <button className="findFederal" onClick={find}><Compass aria-hidden/>Find my benefits</button>
+   <button className="browseFederal" onClick={explore}>Explore all benefits <ArrowRight aria-hidden/></button>
+   <button ref={suggestions} aria-expanded={ideas} onClick={()=>{setIdeas(!ideas);setEvent(undefined);if(!ideas)requestAnimationFrame(()=>document.getElementById('hidden-ideas')?.focus())}}>Benefits you might miss <ChevronDown aria-hidden/></button>
+   <a href="/tools">Explore free tools <ArrowRight aria-hidden/></a>
  </div>}
  </div>{home&&<Explorer topics={entries.slice(0,4)}/>}</div></section>
  <section className="wrap directory" ref={section}>
  {popular?ideas?<div className="morePaths">
    <h2 id="hidden-ideas" tabIndex={-1}>Benefits you might miss</h2>
    <Picks ids={['M44','P04','M66']} plan={steps}/>
-   <button className="chooseGuide" onClick={()=>{setIdeas(false);requestAnimationFrame(()=>document.querySelector<HTMLButtonElement>('.promises button[aria-expanded]')?.focus())}}>Close suggestions</button>
+   <button className="chooseGuide" onClick={()=>{setIdeas(false);suggestions.current?.focus()}}>Close suggestions</button>
  </div>:<details className="morePaths">
-   <summary>Something changed in my life</summary>
+   <summary>Something changed in my life <ChevronDown size={20} aria-hidden/></summary>
    <section className="lifeEvents" aria-labelledby="recent-change">
    <h2 className="sr-only" id="recent-change">Recent changes</h2>
    <div>{lifeEvents.map(({label,icon:Icon,ids},i)=>

@@ -178,6 +178,16 @@ First proof requires a real desktop and mobile capture of purchase comparison. W
 
 Provisional identity from the brief is Veterans Benefits Guide. Brand clearance, production pricing, mobile terms, giving policy, referral attribution and public release remain open. Preserve the separate desktop themes and size settings by leaving its files untouched.
 
+## HOME · Layout review · December 26, 2026
+
+The owner asked for an app-wide audit and delegated visual judgment, including looking at other sites. This refinement keeps WEB-01 through WEB-06. The question, anonymous search, illustrated terrain and nine-tool directory still lead. The existing Next.js and React components use CSS Grid for the home actions. No added dependency, asset, license, tracking, service, motion or hosting change. The layout can be reverted independently of the search engine. Runtime and battery impact are unmeasured.
+
+I compared four live service sites in Chrome. [VA.gov](https://www.va.gov/) keeps urgent assistance distinct. [USA.gov](https://www.usa.gov/benefit-finder) and [GOV.UK](https://www.gov.uk/browse/benefits) let visitors recognize a life circumstance before they know a program name. [Medicare](https://www.medicare.gov/) separates its leading action from quick tasks. Use those relationships while retaining the independent identity, local type and artwork. Keep commercial paths secondary.
+
+Give visitors who know what they need a search example they can actually try. Pair guided help with browsing immediately below search. Give suggestions and tools their own row. Keep life changes as a clearly labeled disclosure. One flexible row collapsed a link into a column of letters. A vertical list would push the illustrated shortcuts down on phones. The two-column layout can reflow when text grows, and keyboard order follows reading order.
+
+First proof on local Chrome from e8ece31 showed the tools link at 34 × 417 CSS pixels on desktop. The first revision restored it to 267 × 44. A 360 × 800 phone capture then showed the topic controls extending 10 pixels past the fold. The [layout audit](verification.md#layout-audit) records the follow-up and remaining human checks. Owner visual acceptance remains open.
+
 ## HOME · WEB-03 and WEB-04 · December 16, 2026
 
 The owner requested dimensional reveals comparable to the sculpture observed in Chrome on [MBMApps](https://mbmapps.com/). An original terrain model uses a cabin, van, lighthouse and summit flag to introduce four free tools. Changing topics reveals a question and direct link. Search stays first. Manrope and italic Instrument Serif run locally under the SIL Open Font License. Warm ivory, navy and teal retain the guide identity. Brass picks out the route.

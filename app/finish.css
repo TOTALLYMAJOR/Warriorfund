@@ -17,12 +17,6 @@
   @container sample (width < 51.2rem) {
     .sampleGrid .resultJump { display:inline-flex; align-self:start }
   }
-  .entryLinks { align-items:center; gap:16px }
-  .entryLinks a { display:inline-flex; align-items:center; gap:7px; text-decoration:none; min-height:44px }
-  .entryLinks a:first-child { background:var(--ink); color:white; border-radius:32px; padding:10px 19px }
-  .entryLinks svg { width:17px; height:17px }
-  .entryLinks a:first-child:hover { background:var(--green) }
-  .entryLinks a:last-child:hover { text-decoration:underline }
   .after { display:flex; gap:clamp(16px,4vw,48px); align-items:center }
   .after .miniature { width:clamp(110px,14vw,170px); flex:none }
   .planning .panel.outcome[aria-label] {
@@ -57,11 +51,6 @@
   .sampleTour > .stack { min-height:var(--scene) }
 }
 @media screen and (max-width:760px) {
-  .entryLinks { gap:12px; margin-top:5px }
-  .entryLinks a:first-child { padding:6px 12px }
-  .entryLinks a { gap:4px; font-size:clamp(.8rem,3.65vw,.98rem) }
-  .entryLinks svg { width:14px }
-  .entryLinks a:last-child svg { display:none }
   .after { flex-direction:column; align-items:start }
   .siteFoot nav { display:grid; grid-template-columns:1fr 1fr; gap:4px 16px; font-size:1rem }
   .siteFoot .fine span { align-items:start }
@@ -77,13 +66,11 @@
   .recordScene svg { right:15px; top:17px }
 }
 @media screen and (max-width:365px) {
-  .entryLinks { gap:8px }
-  .entryLinks svg { display:none }
   .softwareTour.section a.panel:has(.recordScene) { grid-template-columns:64px 1fr }
 }
 @media screen and (prefers-reduced-motion:no-preference) {
-  .entryLinks svg,.after svg,.headingRow svg { transition:transform .22s ease-out }
-  :is(.entryLinks,.after,.headingRow) a:is(:hover,:focus-visible) svg { transform:translateX(4px) }
+  .after svg,.headingRow svg { transition:transform .22s ease-out }
+  :is(.after,.headingRow) a:is(:hover,:focus-visible) svg { transform:translateX(4px) }
   .softwareTour a.panel:is(:hover,:focus-visible) .miniature,.after:has(a:is(:hover,:focus-visible)) .miniature { transform:translateY(-4px) scale(1.05) }
   .supporting > .miniature,.sampleTour .recordArt,.toolArt .miniature,.assignment { animation:sceneArrival .42s cubic-bezier(.22,.75,.23,1) }
   @keyframes sceneArrival { from { opacity:.45; transform:translateY(9px) scale(.95) } }

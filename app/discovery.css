@@ -4,8 +4,6 @@
 .guideLabel,.guideBar,.needChoices button{justify-content:space-between}
 .chooseGuide{font-size:.96rem;font-weight:800;white-space:nowrap}
 .directoryHead .guideLabel{padding-right:24px;margin-block:-12px}
-.guideHero .promises:has(.chooseGuide){justify-content:space-between;max-width:546px;margin:4px 0}
-.guideHero .promises .chooseGuide{font-size:inherit}
 .guideHero.exploring .explore,.guideHero.exploring .intro>p,.guideHero.exploring .intro>h1 br{display:none}
 .guideHero.exploring .wrap{display:block;max-width:800px;padding-block:24px 8px}
 .guideHero.exploring h1{font-size:2.5rem;margin:12px 0 20px}
@@ -75,8 +73,6 @@
 }
 @container(max-width:520px){
   .guideHero:not(.exploring) .wrap{padding-top:16px;gap:14px}
-  .guideHero .promises:has(.chooseGuide){margin-block:0}
-  .guideHero .entryLinks{margin-top:0}
   .nextAction .sourceNote{font-size:.83rem}
 }
 @container(max-width:370px){

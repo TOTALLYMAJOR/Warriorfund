@@ -1,8 +1,3 @@
-.guideHero .promises:has(.findFederal){margin:9px 0 6px}
-.findFederal{background:var(--green);color:white;padding:8px 16px;border-radius:24px}
-.guideHero .entryLinks a:first-child{background:none;color:var(--green);padding-inline:0}
-.guideHero .entryLinks a:first-child:hover{text-decoration:underline}
-.guideHero .entryLinks{max-width:546px;justify-content:space-between}
 .planShortcut{display:flex;align-items:center;gap:8px}
 .visitPlan{padding-bottom:36px}
 .visitPlan .stepPlan a{display:inline-flex;gap:6px;align-items:center;min-height:44px}
@@ -29,8 +24,6 @@
   .familyResults button:has(.guideArt) .guideArt{transition:transform .22s ease}
   .familyResults button:hover .guideArt{transform:translateY(-3px)}
 }
-.guideHero .promises .findFederal svg{color:inherit}
-.findFederal:hover{background:var(--ink);text-decoration:none}
 .federal{max-width:820px;margin:16px auto 0;line-height:1.5}
 .federal h2,.federal [data-program]{scroll-margin-block:24px}
 .federal h2{font-size:clamp(1.55rem,4cqi,2.25rem);margin:14px 0 10px}
@@ -109,7 +102,6 @@
   .verifyFirst{padding:10px}
 }
 @container(max-width:370px){
-  .findFederal{padding-inline:10px}
   .familyResults button{padding:12px}
   .federalQuestion .actions{display:grid;grid-template-columns:1fr 1fr}
   .federalQuestion button{justify-content:center}

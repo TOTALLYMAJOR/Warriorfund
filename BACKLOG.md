@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [HOME] December 26, 2026 · Verified locally from e8ece31. All four home actions stay readable, both search examples fit and lead to results, and the four topic controls fit at 360 × 800. See the [layout audit](docs/verification.md#layout-audit) across 22 routes. QA retains physical device and screen reader checks. SCORE retains independent review. RELEASE stays held.
+
 - [FIND] December 26, 2026 · Verified locally from fc33637. People who cannot stay safe or have nowhere to sleep can reach the relevant call links before program filters. The agency filter still limits the rows. See [urgent search checks](docs/verification.md#urgent-searches). The search implementer owns follow-up on unrecognized language. Physical device and human acceptance remain open.
 
 - [BASE] The [local commit check](docs/agile.md#domain-checks-for-base) rejected ten isolated violations. On the private repository, GitHub required the domain check and blocked the TS-007 test PR. See [verification](docs/verification.md). Keep the workflow and its checks under owner review. RELEASE stays held.

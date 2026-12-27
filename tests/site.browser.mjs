@@ -20,12 +20,60 @@ try{
    assert.equal(await p.locator('h1').count(),1)
    await p.waitForLoadState('networkidle')
  }
+ // A page can fit the viewport even if one action has collapsed to a column of letters.
+ for(const route of ['/','/tools']){
+   await open(route)
+   for(const width of [320,360,390,760,768,900,960,961,1024,1440]){
+     await p.setViewportSize({width,height:800})
+     await p.evaluate(()=>document.fonts.ready)
+     const label=route+' at '+width
+     const fits=await field.evaluate(input=>{
+       const style=getComputedStyle(input)
+       const context=document.createElement('canvas').getContext('2d')
+       context.font=style.font
+       return context.measureText(input.placeholder).width<=input.clientWidth-parseFloat(style.paddingInlineStart)-parseFloat(style.paddingInlineEnd)
+     })
+     assert.ok(fits,label+' search example')
+     if(route==='/'){
+       const actions=p.locator('.entryLinks button,.entryLinks a')
+       assert.equal(await actions.count(),4)
+       assert.ok(await actions.evaluateAll(items=>items.every(el=>{
+         const box=el.getBoundingClientRect()
+         const column=el.closest('.intro').getBoundingClientRect()
+         const range=document.createRange()
+         range.selectNodeContents([...el.childNodes].find(n=>n.nodeType===Node.TEXT_NODE))
+         return box.height>=44 && box.left>=column.left-1 && box.right<=column.right+1 &&
+           el.scrollWidth<=el.clientWidth+1 && range.getClientRects().length<=2
+       })),label+' readable home actions')
+       if(width===360)assert.ok(await p.locator('.routePicker').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),label+' all four topics visible')
+     }
+   }
+   const example=(await field.getAttribute('placeholder')).match(/“(.+)”/)?.[1]
+   assert.ok(example,route+' has a search example')
+   await field.fill(example)
+   await field.press('Enter')
+   if(route==='/')await p.getByRole('heading',{name:'Help staying in your home'}).waitFor()
+   else assert.deepEqual(await p.locator('.tile').evaluateAll(links=>links.map(link=>link.pathname)),['/tools/auto','/tools/purchase'])
+ }
  await open('/')
  await p.keyboard.press('Tab')
  assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Skip to content')
  await p.keyboard.press('Enter')
  await p.keyboard.press('Tab')
  assert.equal(await field.evaluate(e=>e===document.activeElement),true)
+ await field.press('Tab')
+ await p.getByRole('button',{name:'Search',exact:true}).press('Tab')
+ for(const name of ['Find my benefits','Explore all benefits','Benefits you might miss']){
+   assert.equal(await p.locator(':focus').innerText(),name)
+   if(name==='Benefits you might miss'){
+     await p.keyboard.press('Enter')
+     await p.locator('#hidden-ideas:focus').waitFor()
+     await p.getByRole('button',{name:'Close suggestions'}).press('Enter')
+     assert.equal(await p.locator(':focus').innerText(),name)
+   }
+   await p.keyboard.press('Tab')
+ }
+ assert.equal(await p.locator(':focus').getAttribute('href'),'/tools')
  for(const [q,n] of [['van',2],['wheelchair',4],['wheelchair van',2],['rugby',1],['privateCANARY',9]]){
    await field.fill(q)
    await p.waitForFunction(n=>document.querySelectorAll('.tile').length===n,n)

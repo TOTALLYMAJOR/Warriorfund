@@ -97,11 +97,17 @@ body:has(.visitDialog[open]){overflow:hidden}
 .quickCheck .actions{display:flex;flex-wrap:wrap;gap:8px 24px;margin:20px 0;color:var(--green);font-weight:700}
 .quickCheck:has([data-family])>.moreFederal{display:none}
 .quickCheck .actions button{min-height:44px}
-.morePaths summary{padding:14px 0;cursor:pointer;font-weight:750;color:var(--green);font-size:1.12rem}
+.guideHero:not(.exploring)+.directory{padding-block:20px 32px}
+.morePaths summary{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px clamp(12px,2cqi,24px);border:1px solid var(--edge);border-radius:14px;
+  background:white;color:var(--ink);font-size:clamp(1rem,2cqi,1.16rem);font-weight:750;text-wrap:balance;cursor:pointer
+}
+.morePaths summary::-webkit-details-marker{display:none}
+.morePaths summary:is(:hover,:focus-visible),.morePaths[open] summary{border-color:var(--green);color:var(--green)}
+.morePaths[open] summary svg{transform:rotate(180deg)}
 .morePaths .lifeEvents{margin:8px 0 0}
 .morePaths .chooseGuide{border:none;color:var(--green)}
-.guideHero .promises .entryLinks{margin:0}
-.guideHero .promises .entryLinks a{color:var(--green);background:none;font-weight:750}
 .firstNeeds{grid-template-columns:repeat(3,minmax(0,1fr))}
 .firstNeeds button{flex-direction:column;align-items:flex-start}
 .firstNeeds button .guideArt{align-self:center;width:96px;height:96px}

@@ -1,5 +1,31 @@
 # Private preview verification
 
+## Layout audit
+
+2026-12-26 [HOME] PASS — From e8ece31, the four home actions fit the search column, keyboard focus returns after suggestions, and the examples reach rent guidance or both vehicle tools. Checked with npm run build and local Chrome on build `SMVQhFpc4WJ2rXFno3g2w` using tests/site.browser.mjs, tests/zoom.browser.mjs, tests/reveal.browser.mjs and tests/browse.browser.mjs.
+
+The target is a usable first step whether someone can name a program or only describe a need. A collapsed link, a clipped example, a lost keyboard return or an unreachable urgent contact would disprove success. See the [design rationale](design.md#home--layout-review--december-26-2026).
+
+| Check in CSS pixels | Baseline | Final local build |
+| --- | --- | --- |
+| Home at 1440 | “Explore free tools” wrapped vertically in a 34 × 417 link. The same collapse appeared at 768 and 1024. | 267 × 44 at 1440. The link is 44 high at all three widths. |
+| Search at 320 | The example exceeded the input by about 46 on both pages. | About 54 spare on home and 82 on tools. “Rent help” opens “Help staying in your home”. “A van” returns Accessible vehicles and Compare vehicle quotes. |
+| Tools at 768 | The example exceeded the field by about 75. | About 61 spare. The guide, categories and direct tool links remain available. |
+| Phone at 360 × 800 | Four directory cards fit. The home topic controls extended below the fold, even by 10 after the first fix. | All four home topics and the first four directory cards fit on their respective pages. |
+
+The page itself fit before and after. A local Playwright sweep found no horizontal page overflow across 22 routes at 320, 360, 768, 1024 and 1440, and no axe violations in their 360-wide starting states. Those checks missed the collapsed link. The added browser regression first failed on the original 320-wide search. It measures control bounds, label lines and text width at ten sizes, submits both examples and checks the keyboard sequence. Local captures and measurements are in `output/playwright/audit-{before,after}-*.png` and `audit-sweep-{before,after}.json`.
+
+| Area | Decision and safeguard |
+| --- | --- |
+| HOME and FIND | Replace competing flex and spacing rules with one grid. Keep search first, a distinct life-change disclosure, the existing urgent entry and four keyboard and touch destinations. |
+| Nine tools | Keep illustrated links and filters. Preserve the single question sequence for housing and the wide comparison with stacked mobile results. Separate examples, uncertain assistance and personal estimates. |
+| Resources and privacy | Keep the topic next to the draft when space permits. Explain the local copy and leave private answers out of referrals. |
+| Software and six previews, support and checkout | Retain secondary navigation, fictional records and test order labels. No live payments, attribution or provider work. |
+
+The [domain checks](agile.md#domain-checks-for-base) cover typing, framework configuration, data boundaries and related tests. They cannot establish visual usability. DIRECT_SOURCE_VERIFIED covers the two entry pages, Directory, related styles and browser checks inspected here. GRAPH_COVERAGE_BLOCKED applies to complete impact analysis because the refreshed index still reported metadata drift and partial coverage for finish.css.
+
+QA follow-up is physical-device and screen reader testing. For SCORE, observe a veteran or caregiver finding rent help and returning from suggestions without coaching. Check whether people distinguish guided help from browsing. No independent score, owner acceptance, hosted check or release is claimed.
+
 ## Urgent searches
 
 2026-12-26 [FIND] PASS — From fc33637, personal safety and shelter searches surfaced the appropriate call links on the home and tools pages and before filters in the finder. Checked with node --test tests/backlog.test.mjs tests/discovery.test.mjs tests/event-language.test.mjs tests/federal-match.test.mjs, npm run build and local Chrome on build `lS87_iI9DBJ8inGxikUcl` using tests/discovery.browser.mjs, tests/federal.browser.mjs, tests/browse.browser.mjs, tests/visit.browser.mjs and tests/housing.browser.mjs.
