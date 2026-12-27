@@ -1,5 +1,20 @@
 # Private preview verification
 
+## Illustrated tools and filter return
+
+2026-12-27 [FIND] PASS — From 4753c48, both directories and all nine tool introductions share the responsive panorama. A visitor can reach a different tool directly, return to search or focus the first filter without clearing results. Checked with npm run build and the tools, browse, reveal, visit, site, zoom, discovery, federal and housing Chrome suites on local build `lBLGol0At4pgOkC0aTd_w`.
+
+| Journey | Before | Observed on the revised local build |
+| --- | --- | --- |
+| Find a tool on a 360 × 800 phone | Four complete cards, plain header | Four complete cards with the fourth ending at y=788. The heading clears the sky. |
+| Choose another tool | Follow All tools, then choose from the list | Each switcher contained eight other destinations. Enter opened housing from vehicle comparison. Escape preserved the test value and returned focus to Switch tools. |
+| Refine a long list | One return action focused the search field | Back to filters focused Filter by need and kept the 44 filtered results. Back to search focused the search input. Reset restored 258 programs. |
+| Navigate with the landscape unavailable | No landscape on these routes | With landscape requests blocked, keyboard navigation from the directory to housing to life insurance worked. Print hid the artwork and switching controls. |
+
+The initial regression failed on the vehicle comparison page of `4GBLC4qW9dN41dcZL-cA7` because it had no landscape. In `Jq89CsYgYEw3eJbmNuFJ5` the phone title crossed the bright sky and the desktop housing badge covered the sun. After repositioning, the lowest sampled contrast was 5.58:1 across the free tools and housing headers at 14 widths from 320 to 3840. The open switcher had no reported axe violations. One landscape was requested in the tested directory and tool views, including the 800 px file at 360 × 800 with 2× density and the 3840 px file at 3840 × 2160.
+
+A hidden fourth card, focus at the wrong control, changed filter count or an input in a link would contradict the intended result. Switching pages can discard unsaved answers. These are local Chrome checks with synthetic inputs. Physical devices, screen readers, participant observation, visual approval and release remain open.
+
 ## Responsive ridgeline
 
 2026-12-27 [HOME] PASS — From ca396a2, the sun, summit and lake fit beside search on a 4K display and below both entry actions on the phone. A cold phone visit loaded one small landscape and kept four complete situations in view. Checked with npm run build and the reveal, visit, site and zoom Chrome suites on local build `4GBLC4qW9dN41dcZL-cA7`.

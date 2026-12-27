@@ -3,10 +3,10 @@
 }
 .guideLabel,.guideBar,.needChoices button{justify-content:space-between}
 .chooseGuide{font-size:.96rem;font-weight:800;white-space:nowrap}
-.directoryHead .guideLabel{padding-right:24px;margin-block:-12px}
-.guideHero.exploring .wrap{display:block;max-width:800px;padding-block:24px 8px}
+.directoryHead .guideLabel{margin-block:-8px}
+.guideHero.exploring .wrap{padding-block:24px}
 .guideHero.exploring h1{font-size:2.5rem;margin:12px 0 20px}
-.guideHero.exploring .search{max-width:none;margin:0}
+.guideHero.exploring .search{max-width:none;margin:var(--scene-gap,0) 0 0}
 .guideHero.exploring+.directory{max-width:800px;padding-top:16px}
 .exploring+.directory .headingRow{margin-bottom:10px}
 .exploring+.directory #results{position:static;font-size:1.1rem;line-height:1.5;letter-spacing:0;scroll-margin-top:20px}
@@ -53,10 +53,11 @@
   .needGuide,.nextAction,.needChoices,.guideTopics{animation:arrive .25s ease-out}
 }
 @container(max-width:760px){
-  .directoryHead .guideLabel{padding-right:0;margin-block:-10px}
+  .directoryHead .guideLabel{margin-block:-10px}
+  .guideHero.exploring .wrap{padding-block:0 12px}
   .guideLabel .eyebrow{letter-spacing:.09em;font-size:.73rem}
   .directoryHead .guideLabel .rule{display:none}
-  .guideHero.exploring h1{font-size:1.8rem}
+  .guideHero.exploring h1:not(.sr-only){font-size:1.8rem;margin:16px 0 0}
   .exploring+.directory .headingRow{gap:4px}
   .guideTopics,.needChoices,.nextAction{grid-template-columns:minmax(0,1fr);gap:10px}
   .needChoices button,.guideShortcut{padding:14px}

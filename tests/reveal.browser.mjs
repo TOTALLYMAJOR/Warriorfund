@@ -154,6 +154,9 @@ try {
  assert.equal(await p.locator('.miniature').evaluateAll(list=>new Set(list.map(e=>getComputedStyle(e).backgroundPosition)).size),9)
  await p.setViewportSize({width:360,height:800})
  assert.ok(await p.locator('.tile').nth(3).evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight))
+ assert.ok(await p.locator('.directoryHead h1').evaluate(title=>
+   title.getBoundingClientRect().bottom<=document.querySelector('.directoryHead picture').getBoundingClientRect().top+1
+ ),'keep the phone heading above the bright sky')
  await p.locator('.miniature').nth(4).tap()
  await p.waitForURL(base+'tools/purchase')
  const fallback=await browser.newPage({viewport:{width:390,height:900}})

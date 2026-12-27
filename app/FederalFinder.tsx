@@ -335,10 +335,17 @@ function SearchReturn(){
     window.addEventListener('scroll',update,{passive:true})
     return ()=>window.removeEventListener('scroll',update)
   },[])
-  return deep?<button className={styles.jump} onClick={()=>{
-    document.querySelector<HTMLInputElement>('.search input')?.focus({preventScroll:true})
-    window.scrollTo(0,0)
-  }}>Back to search and filters ↑</button>:null
+  return deep?<div className={styles.jump}>
+    <button onClick={()=>{
+      document.querySelector<HTMLInputElement>('.search input')?.focus({preventScroll:true})
+      window.scrollTo(0,0)
+    }}>Back to search ↑</button>
+    <button onClick={()=>{
+      const filter=document.getElementById('benefit-need')
+      filter?.focus({preventScroll:true})
+      filter?.scrollIntoView({block:'center'})
+    }}>Back to filters ↑</button>
+  </div>:null
 }
 
 export function Browse({query,urgent,reset,plan,audience,prioritize}:{query:string,urgent:boolean,reset:()=>void,plan:PlanControls,audience:string,prioritize:(role:string)=>void}){
@@ -369,7 +376,7 @@ export function Browse({query,urgent,reset,plan,audience,prioritize}:{query:stri
       {urgent&&<UrgentLinks/>}
       <p>Explore without answering questions. Agencies decide eligibility and actual payments.</p>
       <div className={styles.filters}>
-        <select aria-label="Filter by need" value={need} onChange={e=>setNeed(e.target.value)}>
+        <select id="benefit-need" aria-label="Filter by need" value={need} onChange={e=>setNeed(e.target.value)}>
           <option value="">All needs</option>
           {needs.map(n=><option key={n.id} value={n.id}>{n.label}</option>)}
         </select>

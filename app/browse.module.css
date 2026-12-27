@@ -1,6 +1,10 @@
 .browse{max-width:46rem;margin:auto;overflow-wrap:anywhere;color:var(--ink)}
 .browse h2{scroll-margin-top:11rem}
-.jump{position:sticky;bottom:0;display:block;width:100%;padding:.75rem;background:var(--ink);color:white;min-height:48px;font-weight:700}
+.jump{position:sticky;bottom:0;display:flex;border-radius:12px 12px 0 0;background:var(--ink)}
+.jump button{flex:1;min-height:48px;font-size:.93rem;font-weight:700;color:white;padding:.5rem .25rem}
+.jump button+button{border-left:1px solid #668493}
+.jump button:focus-visible{outline-color:#ffd187;outline-offset:-4px}
+@media print{.jump{display:none}}
 .row summary,.preview>*{scroll-margin-block:6rem}
 .browse[hidden]{display:none}
 .browse p{margin:.3rem 0;line-height:1.5}

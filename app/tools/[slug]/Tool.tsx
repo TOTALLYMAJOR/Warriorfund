@@ -1,7 +1,9 @@
 'use client'
 
 import {useEffect, useState} from 'react'
-import {Download, Printer, RotateCcw, ArrowLeft, ArrowDown, ArrowUp, ExternalLink, Check, CalendarDays, CircleDashed, Coins, ClipboardList, Wrench} from 'lucide-react'
+import {Download, Printer, RotateCcw, ArrowLeft, ArrowRight, LayoutGrid, X, ArrowDown, ArrowUp, ExternalLink, Check, CalendarDays, CircleDashed, Coins, ClipboardList, Wrench} from 'lucide-react'
+import Ridgeline from '../../Ridgeline'
+import {entries} from '../../../lib/discovery.mjs'
 import ActionPlan,{addTask,type Task} from '../../ActionPlan'
 import {Picks,bundles} from '../../FederalFinder'
 import Miniature from '../../Miniature'
@@ -126,13 +128,31 @@ export default function Tool({slug}: {slug: Slug}) {
   }
 
   const Records=slug==='housing'?'details':'div'
-  return <div className={'wrap section planning tone'+index%4}>
+  return <div className={'tone'+index%4}>
     <header className="toolIntro">
-      <a className="inline-flex items-center gap-2 print:hidden" href="/tools"><ArrowLeft size={17} aria-hidden/>All tools</a>
-      <div className="toolArt"><Miniature index={index}/></div>
-      <h1>{before}{after!==undefined&&<><em className={statement?'whitespace-nowrap':undefined}>{accent}</em>{after}</>}</h1>
-      <p>{intro} Free, no account required.</p>
+      <Ridgeline/>
+      <div className="wrap relative">
+        <div className="toolLinks print:hidden">
+          <a href="/tools"><ArrowLeft size={17} aria-hidden/>All tools</a>
+          <button popoverTarget="switch-tools"><LayoutGrid size={17} aria-hidden/>Switch tools</button>
+        </div>
+        <div className="toolArt"><Miniature index={index}/></div>
+        <h1>{before}{after!==undefined&&<><em className={statement?'whitespace-nowrap':undefined}>{accent}</em>{after}</>}</h1>
+        <p>{intro} Free, no account required.</p>
+      </div>
     </header>
+    <div id="switch-tools" popover="auto" className="toolSwitcher print:hidden">
+      <div className="flex items-center justify-between">
+        <strong>Switch tools</strong>
+        <button popoverTarget="switch-tools" popoverTargetAction="hide" aria-label="Close tool list"><X aria-hidden size={20}/></button>
+      </div>
+      <p>Switching tools may discard unsaved answers.</p>
+      <nav aria-label="Other tools">
+        {entries.filter(([id])=>id!==slug).map(([id,label])=>
+          <a key={id} href={'/tools/'+id}>{label}<ArrowRight size={16} aria-hidden/></a>)}
+      </nav>
+    </div>
+    <div className="wrap section planning">
     {(slug==='housing'||slug==='auto')&&<GrantGuide auto={slug==='auto'}/>}
     <ToolGuide slug={slug}/>
     <Records className={slug==='housing'?'toolRecords mt-6':'toolRecords contents'}>
@@ -245,6 +265,7 @@ export default function Tool({slug}: {slug: Slug}) {
       {purchase && <a href="/tools/auto">Check vehicle timing</a>}
       {slug==='auto' && <a href="/tools/purchase">Compare vehicle quotes</a>}
       <a href="/software">Preview record keeping</a>
+    </div>
     </div>
   </div>
 }

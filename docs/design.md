@@ -1,5 +1,15 @@
 # Private web preview
 
+## FIND · Illustrated directories and tools · December 27, 2026
+
+The owner asked to extend the approved 4K WebP look throughout the benefits directory and tools, and requested navigation ideas. Reuse the original local panels and responsive crops. Keep the summit visible where space allows, the forest behind white type and the controls on a solid surface. Preserve the nine miniature landmarks as identifiers. Separate decorative artwork from the readable HTML and hide it in print. No new visual direction, data collection, hosting, motion, asset service or dependency.
+
+At 4753c48 the two directories and all tool introductions used plain backgrounds. Compare the same journeys at 360 × 800 and 3840 × 2160. Preserve the first four complete tool cards on the phone, working search and filters, urgent contacts before refinements when needed, visible first questions and a clear route back.
+
+The owner selected both shortcuts. Keep the All tools link and add a native Switch tools popover with eight direct links, a visible close control and an unsaved-answer reminder. Opening it or pressing Escape keeps the current answers. Following a link leaves the page. No transfer of private fields or changes to the visit plan. Split the existing long-list return bar into Back to search and Back to filters, with keyboard focus at the selected destination and the list unchanged.
+
+The first phone draft placed the title across bright clouds. Reserve the strip between title and search for the art. Keep tool text above the mobile illustration. A smaller desktop miniature sits lower to leave the sun visible. At 360 × 800 the fourth tool ends at y=788. Chrome selected the existing 800 px image at 2× and the 3840 px source for the wide layout. The [verification record](verification.md#illustrated-tools-and-filter-return) covers keyboard and filter return. Older browsers without popover support retain All tools.
+
 ## HOME · Responsive ridgeline · December 27, 2026
 
 The owner chose a detailed illustrated mountain and lake panorama with separate phone framing, then responsive WebP images from a 4K render. Preserve the needs-first order, type, navy background and accessible HTML. Keep light and detail away from the search copy. On a phone the peaks belong below the buttons. The scenery is decorative and conveys no benefits information.

@@ -31,7 +31,6 @@ nav a{color:var(--ink);font-weight:600}
 .navToggle{display:none}
 .siteFoot{border-top:1px solid var(--edge);padding:14px 0 28px}
 .fine{font-size:.91rem;color:var(--body);border-top:1px solid var(--edge);padding-top:22px}.fine a{white-space:nowrap}
-.directoryHead{position:relative;overflow:hidden;background:#f3f5ec}
 
 
 
@@ -42,7 +41,6 @@ nav a{color:var(--ink);font-weight:600}
 
 
 .directoryHead p{font-size:1.16rem;max-width:540px}
-.directoryHead .wrap{padding:42px 0}.directoryHead h1{margin:14px 0}
 .search{margin-top:27px;max-width:546px;background:white;border:1px solid #c4d2cf;padding:7px 7px 7px 18px;border-radius:13px;color:#49626d;box-shadow:0 4px 16px #13354110}
 .search input{background:transparent;min-width:0;flex:1;padding:8px 0;color:var(--ink)}
 .search input::placeholder{color:#60727d}
@@ -111,11 +109,19 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--green);width:21px;heig
 .pin:is(:hover,:focus-visible):before{scale:1.45}
 .pin:is(:hover,:focus-visible){z-index:2}
 .pin:is(:hover,:focus-visible):after{content:attr(aria-label);position:absolute;top:80%;width:max-content;pointer-events:none;font-size:.8rem;background:var(--ink);color:white;padding:5px 10px;border-radius:7px}
-.directoryHead{background:var(--paper)}
-.directoryHead .wrap{padding:44px 0 26px;border-bottom:1px solid var(--edge)}
-.directoryHead .intro{display:grid;grid-template-columns:1fr 44%;align-items:center}
-.directoryHead h1{margin:8px 0 0;font-size:clamp(2rem,3.5cqi,3.25rem)}
-.directoryHead .search{grid-area:1/2/3;align-self:end;margin:0 0 5px}
+/* Shorter than the home banner. Keep the reading column dark over the trees. */
+:is(.directoryHead,.guideHero.exploring,.toolIntro){
+  position:relative;background:var(--ink);display:grid;align-items:center;min-height:15cqi
+}
+:is(.directoryHead,.guideHero.exploring,.toolIntro) :is(h1,.chooseGuide,.planShortcut){color:white}
+:is(.directoryHead,.guideHero.exploring,.toolIntro) :is(:focus-visible,.search:focus-within){outline-color:#ffd187}
+.directoryHead .wrap{padding-block:30px}
+.directoryHead .eyebrow{color:#a3e8d4}
+.directoryHead .rule{background:currentColor}
+.directoryHead .chooseGuide{gap:6px}
+.directoryHead h1{margin:10px 0 0;font-size:clamp(2rem,3.5cqi,3.25rem)}
+.directoryHead .search{max-width:none;margin:18px 0 0}
+:is(.directoryHead,.guideHero.exploring) .intro{max-width:min(580px,56%)}
 .directoryHead+.directory{padding-top:22px;position:relative}
 .directoryHead+.directory .filters{margin:0 0 22px}
 .directoryHead+.directory .headingRow{margin:0}
@@ -142,10 +148,15 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--green);width:21px;heig
 .filters button{font-size:.91rem;padding:6px 13px}
 }
 @container (max-width:760px){
-.directoryHead .intro{display:block}
-.directoryHead .wrap{padding:24px 0 16px;border:0}
-.directoryHead .search{margin:17px 0 0;max-width:none}
-.directoryHead+.directory{padding-top:0}
+:is(.directoryHead,.guideHero.exploring) .intro{max-width:none}
+.directoryHead .wrap{padding:22px 0 12px}
+:is(.directoryHead,.guideHero.exploring){--scene-gap:clamp(56px,17cqi,98px)}
+.directoryHead .search{margin-top:var(--scene-gap)}
+/* Leave the sky between the title and the search field, above any plan shortcut. */
+:is(.directoryHead,.guideHero.exploring) .ridgeline{height:var(--scene-gap);bottom:74px}
+:is(.directoryHead,.guideHero.exploring):has(.planShortcut) .ridgeline{bottom:118px}
+:is(.directoryHead,.guideHero.exploring) .ridgeline img{object-position:right 25%}
+.directoryHead+.directory{padding-top:12px}
 .directoryHead+.directory .filters{margin-bottom:12px;gap:6px}
 .filters button{font-size:.86rem;min-height:44px;padding:6px 11px}
 .tile{padding:14px 8px}
@@ -156,16 +167,19 @@ input:is([type=checkbox],[type=radio]){accent-color:var(--green);width:21px;heig
 }
 @container (max-width:520px){
 .directoryHead .wrap{padding:16px 0 12px}
-.directoryHead .search{margin-top:12px}
 .directoryHead+.directory .filters{display:grid;grid-template-columns:1fr 1.3fr 1fr}
 .filters button{padding-inline:2px}
 .directoryHead+.directory .headingRow button{min-height:44px}
 .tile p{text-wrap:pretty;line-height:1.35}
 .tile .purpose{display:none}
 .tile .shortPurpose{display:inline}
-.tile .miniature{width:min(68%,94px)}
+.tile .miniature{width:min(60%,76px)}
 .tile{padding:11px 8px;justify-content:flex-start}
 .tile h3{margin-top:6px}
 }
-
+@media print{
+ .ridgeline{display:none}
+ :is(.directoryHead,.guideHero.exploring,.toolIntro){background:white;min-height:0}
+ :is(.directoryHead,.guideHero.exploring,.toolIntro) h1{color:var(--ink)}
+}
 @media print{.siteHead,.siteFoot,.skip,.actions,.btn,button,.landscape{display:none!important}.wrap{width:100%}.section{padding:0}.panel{break-inside:avoid}body{background:white;color:black;font-size:11pt}}

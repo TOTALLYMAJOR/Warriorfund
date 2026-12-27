@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [FIND] December 27, 2026 · Verified locally from 4753c48. The [illustrated directory and tool checks](docs/verification.md#illustrated-tools-and-filter-return) cover all nine tools. Visitors can switch directly, dismiss without losing entered values or move back to filters without resetting the list. Four complete choices still fit at 360 × 800. Physical devices and assistive technology remain under QA. SCORE and RELEASE remain open.
+
 - [HOME] December 27, 2026 · Verified locally from ca396a2. The [responsive panorama](docs/verification.md#responsive-ridgeline) keeps the sun, peak and lake visible at 4K. A 360 × 800 phone at 2× requested one smaller crop. Search, four situations and keyboard return remained available with images blocked. QA retains physical device and screen reader checks. SCORE needs a consenting reviewer. Owner acceptance and RELEASE remain open.
 
 - [HOME] December 27, 2026 · Verified locally from c37b3d9. The [needs-first home](docs/verification.md#needs-first-home) exposes all eight situations before the map. Search, guidance, focus return, deferred rendering, fallback links, urgent help and the private plan were exercised. QA retains physical-device and screen-reader checks. SCORE needs a consenting participant. Owner visual acceptance and RELEASE remain open.

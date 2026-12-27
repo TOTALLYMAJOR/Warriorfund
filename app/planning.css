@@ -1,13 +1,36 @@
 .planning.section{padding-top:26px;container:planner / inline-size}
-.toolIntro{display:grid;grid-template-columns:minmax(0,1fr) 24%;column-gap:3%;align-items:center;margin-bottom:24px}
-.toolIntro>a{width:fit-content;font-size:.94rem;min-height:44px}
-.toolIntro h1{text-wrap:balance}
-.toolIntro h1{max-width:29ch;font-size:clamp(2.1rem,3.7cqi,3.35rem);letter-spacing:-.052em;line-height:1.07;margin:13px 0 0}
-.toolIntro em{font-style:normal;color:var(--green);margin-inline:.05em}
-.toolIntro p{max-width:68ch;line-height:1.5}
-.toolArt{grid-area:1/2/4;display:grid;place-items:center;position:relative;isolation:isolate}
-.toolArt:before{content:"";position:absolute;inset:-5% 0;background:radial-gradient(ellipse,var(--wash) 25%,transparent 70%),repeating-radial-gradient(ellipse,#21534e22 0 1px,transparent 1px 11px);mask-image:radial-gradient(ellipse,#000 44%,transparent 72%);z-index:-1}
-.toolArt .miniature{width:clamp(130px,14cqi,188px)}
+.toolIntro .wrap{padding-block:20px 32px}
+.toolLinks,.toolLinks :is(a,button){display:flex;align-items:center;gap:8px;color:white;font-size:.95rem;min-height:44px}
+.toolLinks{gap:24px}
+.toolLinks button{border:1px solid #9ac1c5;border-radius:10px;padding-inline:13px}
+.toolLinks button:hover{background:#183e53}
+.toolIntro h1{max-width:min(56%,27ch);font-size:clamp(2rem,3.3cqi,2.9rem);line-height:1.1;margin:14px 0 0}
+.toolIntro em{font-style:normal;color:#a3e8d4}
+.toolIntro p{max-width:min(55%,58ch);line-height:1.5;margin-top:14px;color:#e1f0f3}
+.toolArt{position:absolute;right:0;bottom:-16px;display:grid;place-items:center;border-radius:50%;background:var(--wash);border:3px solid white;box-shadow:0 5px 18px #102e4344}
+.toolArt .miniature{width:clamp(76px,7.6cqi,104px);margin:5px}
+.toolSwitcher{width:min(28rem,92vw);max-height:90dvh;overflow:auto;margin:auto;padding:12px 20px 18px;border:none;border-radius:18px;color:var(--ink);background:white}
+.toolSwitcher::backdrop{background:#071e32aa}
+.toolSwitcher strong{font-size:1.35rem}
+.toolSwitcher button{width:44px;display:grid;place-items:center}
+.toolSwitcher p{margin:4px 0 14px;font-size:1rem}
+.toolSwitcher nav{display:grid;gap:0}
+.toolSwitcher a{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-block:10px;min-height:46px;color:var(--green);border-top:1px solid var(--edge)}
+@supports not selector(:popover-open){.toolLinks button,.toolSwitcher{display:none}}
+@container (max-width:760px){
+ .toolIntro .wrap{padding-block:12px min(30cqi,145px)}
+ .toolIntro .ridgeline{height:min(30cqi,145px)}
+ .toolLinks{justify-content:space-between;gap:4px}
+ .toolLinks button{padding-inline:9px}
+ .toolIntro h1{max-width:26ch;font-size:clamp(1.72rem,7.4cqi,2.35rem);margin-top:12px}
+ .toolIntro p{max-width:48ch;font-size:.97rem;margin-top:10px}
+ .toolArt{bottom:8px;border-width:2px}
+ .toolArt .miniature{width:clamp(58px,16cqi,84px);margin:2px}
+}
+@media print{
+ .toolIntro .wrap{padding:0}
+ .toolIntro :is(h1,em,p){max-width:none;color:var(--ink)}
+}
 .planning .panel{border-radius:21px;box-shadow:0 5px 18px #11394906}
 .planning .panel.outcome[aria-label]{background:linear-gradient(155deg,var(--wash),#fff 55%);border-color:#163b4926}
 .planning .panel h2{font-size:clamp(1.3rem,6.2cqi,1.75rem)}
@@ -59,22 +82,11 @@
 .planning .jump{display:none}
 .planning .panel:focus{outline:3px solid var(--green);outline-offset:4px}
 @container planner (max-width:760px){
- .toolIntro{grid-template-columns:1fr 86px;margin-bottom:16px}
- .toolArt{grid-area:1/2/3}
- .toolArt .miniature{width:82px}
- .planning .toolIntro{margin-top:-10px}
- .toolIntro h1{font-size:clamp(1.7rem,8cqi,2.45rem);line-height:1.1;margin-top:6px}
- .toolIntro p{margin-top:14px}
  .planning .outcome .jump{min-height:44px;min-width:60px;justify-content:end}
- .toolIntro p{grid-column:1/-1;font-size:.97rem}
  .planning .jump{display:inline-flex;align-items:center;gap:5px}
  .planning .actions{gap:8px}
  .planning .btn{padding:10px;gap:5px;font-size:.9rem}
  .planning .panel{scroll-margin-top:12px}
-}
-@container planner (max-width:315px){
- .toolIntro{grid-template-columns:1fr 64px}
- .toolArt .miniature{width:64px}
 }
 @container (max-width:16rem){
  .planning .amountFields{grid-template-columns:1fr}
