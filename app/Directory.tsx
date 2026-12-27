@@ -51,6 +51,10 @@ export default function Directory({home=false}:{home?:boolean}){
  const [searchId,submit]=useState(0)
  const ref=useRef<HTMLInputElement>(null)
  const trigger=useRef<HTMLButtonElement>(null)
+ const guidedEntry=useRef<HTMLButtonElement>(null)
+ const browseEntry=useRef<HTMLButtonElement>(null)
+ // The home buttons unmount while the finder is open. Keep the ref, not the old node.
+ const finderReturn=useRef<typeof guidedEntry|null>(null)
  const suggestions=useRef<HTMLButtonElement>(null)
  const section=useRef<HTMLElement>(null)
  const active=!!q.trim()
@@ -66,38 +70,41 @@ export default function Directory({home=false}:{home?:boolean}){
  const items=popular?[]:missed&&!filtered?entries:entries.filter(row=>tools.includes(row[0]))
  const status=finding?'Federal benefits':guided?'Guided help':answer?'Suggested next step':showFederal&&!tools.length?'Find a program':references.length?'Related resources':
    missed?filtered?'No matches in this topic':'No matches. Try another phrase.':tools.length+(tools.length===1?' tool':' tools')
- function focusResults(){
+ function focusResults(keepHeader=false){
    requestAnimationFrame(()=>{
      const heading=section.current?.querySelector<HTMLElement>('.needGuide h2, .headingRow:has(#results.sr-only) ~ .federal h2')??section.current?.querySelector<HTMLElement>('#results')
      heading?.focus({preventScroll:true})
-     heading?.scrollIntoView({block:'start'})
+     if(keepHeader)window.scrollTo(0,0)
+     heading?.scrollIntoView({block:keepHeader?'nearest':'start'})
    })
  }
  function open(topic:Topic|'start'){
+   finderReturn.current=null
    setFinding(false)
    setGuide(topic)
    focusResults()
  }
- function find(){
+ function startFinder(all:boolean){
+   if(popular)finderReturn.current=all?browseEntry:guidedEntry
+   if(all)setQ('')
+   browse(all)
    setGuide(null)
    setFinding(true)
    setCat('All')
-   focusResults()
+   focusResults(popular||all)
  }
- function explore(){
-   setQ('')
-   browse(true)
-   find()
-   requestAnimationFrame(()=>window.scrollTo(0,0))
- }
+ const find=()=>startFinder(false)
+ const explore=()=>startFinder(true)
  function clear(){
+   const returnTo=finderReturn.current
+   finderReturn.current=null
    browse(false)
    prioritize('')
    setFinding(false)
    setGuide(null)
    setQ('')
    setCat('All')
-   requestAnimationFrame(()=>ref.current?.focus())
+   requestAnimationFrame(()=>(returnTo?.current??ref.current)?.focus())
  }
  return <>
  <OutcomeAssets/>
@@ -115,8 +122,8 @@ export default function Directory({home=false}:{home?:boolean}){
  {q&&<button type="button" aria-label="Clear search" onClick={()=>{setQ('');prioritize('');setGuide(null);ref.current?.focus()}}><X/></button>}<button type="submit" className="btn">Search</button></form>
  {!!plan.length&&<button className="planShortcut" onClick={()=>document.getElementById('my-steps')?.focus()}>My next steps ({plan.length}) <ArrowRight size={16} aria-hidden/></button>}
  {popular&&<div className="entryLinks">
-   <button className="findFederal" onClick={find}><Compass aria-hidden/>Find my benefits</button>
-   <button className="browseFederal" onClick={explore}>Explore all benefits <ArrowRight aria-hidden/></button>
+   <button ref={guidedEntry} className="findFederal" onClick={find}><Compass aria-hidden/>Find my benefits</button>
+   <button ref={browseEntry} className="browseFederal" onClick={explore}>Explore all benefits <ArrowRight aria-hidden/></button>
    <button ref={suggestions} aria-expanded={ideas} onClick={()=>{setIdeas(!ideas);setEvent(undefined);if(!ideas)requestAnimationFrame(()=>document.getElementById('hidden-ideas')?.focus())}}>Benefits you might miss <ChevronDown aria-hidden/></button>
    <a href="/tools">Explore free tools <ArrowRight aria-hidden/></a>
  </div>}

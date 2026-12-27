@@ -1,5 +1,13 @@
 # Private web preview
 
+## Returning from benefits discovery · December 26, 2026
+
+FIND keeps the three home choices distinct. Find my benefits begins with a question. Explore all benefits opens the directory without requiring answers. Benefits you might miss expands a short list on the home page. Whether the labels communicate those differences to a first-time visitor remains a research question.
+
+When either finder opens from home, focus the new heading and keep the top of the page in view. If space is limited, scroll just enough to reveal keyboard focus. Keep Urgent help and Close finder in the initial phone view. Closing returns to the initiating button so Tab reaches the next choice. Closing suggestions already follows that pattern. Search submissions still move to results and clearing ordinary filters returns to search. Save no answers or navigation state outside the current visit.
+
+First evidence from 45dee96 showed the guided view scrolling the exit above the top edge on a 360 × 800 screen. Reuse the existing buttons, heading and focus treatment. No new navigation controls, visual direction, dependencies or data collection. See [discovery verification](verification.md#discovery-entry-and-return).
+
 ## Urgent searches · December 26, 2026
 
 Keep the existing contact links immediately after the focused results heading. A keyboard user can reach the call options before filters or program questions. In Explore all benefits, use the first unfiltered search result to decide when to show urgent links above the filters. The program count still reflects the selected filters. Reuse the existing contact guidance, colors, and layout. Keep the search on the page.

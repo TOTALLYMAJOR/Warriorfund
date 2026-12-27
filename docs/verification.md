@@ -1,5 +1,22 @@
 # Private preview verification
 
+## Discovery entry and return
+
+2026-12-26 [FIND] PASS — From 45dee96, opening either home finder keeps urgent help, Close finder and the focused heading visible. Closing restores the initiating button. Checked with npm run build, tests/visit.browser.mjs, tests/site.browser.mjs, tests/browse.browser.mjs and tests/federal.browser.mjs in local Chrome on build `HNJCy_4p5KUnJF6_TU2sx`.
+
+**What changed.** On build `SMVQhFpc4WJ2rXFno3g2w` the new visit check failed at 360 × 800 before any click could scroll the controls back into view. Guided entry aligned the heading to the top. Browsing separately scrolled back to the page header. Both paths returned focus to search. The revised behavior uses one opening sequence and remembers the home button for the visit.
+
+| Local observation | Before | After |
+| --- | --- | --- |
+| Guided entry at 360 × 800, top edge of Urgent help and Close finder | −209 and −40 CSS pixels | 13 and 182 |
+| Browsing at 360 × 800, same controls | 13 and 182 | 13 and 182 |
+| Tab after closing guided help or browsing | Both went to Search | Explore all benefits or Benefits you might miss, respectively |
+| Saved respite step after switching paths | Checked | Still checked. Reload removed the plan. |
+
+Additional keyboard checks at 320, 360, 768 and 1440 verified both openings and the next Tab destination. Clearing an unmatched search restored the field. The guided housing path reached H11. A fictional caregiver chose Caregiving → Take a break → Not sure, checked a preparation item and added M57 to the plan. Filtering by Caregiving and prioritizing caregivers opened the same item through the full guide. Back returned to the expanded row. Visiting the M44 travel suggestion and closing it left the plan unchanged. No agency was contacted. Local phone captures are `output/playwright/paths-find.png`, `paths-guided-final.png` and `paths-browse-final.png`.
+
+**Limits.** DIRECT_SOURCE_VERIFIED for Directory, its finder integration and the relevant tests. GRAPH_COVERAGE_BLOCKED for complete impact analysis after one refresh left metadata drift and exact-path verification could not confirm the full scope. The checks cover local Chrome with synthetic inputs. The [uncoached session](benefits/audit.md#uncoached-discovery-walkthrough) is prepared. No participant comprehension, physical-device test, independent score, hosted check or approval is claimed.
+
 ## Layout audit
 
 2026-12-26 [HOME] PASS — From e8ece31, the four home actions fit the search column, keyboard focus returns after suggestions, and the examples reach rent guidance or both vehicle tools. Checked with npm run build and local Chrome on build `SMVQhFpc4WJ2rXFno3g2w` using tests/site.browser.mjs, tests/zoom.browser.mjs, tests/reveal.browser.mjs and tests/browse.browser.mjs.

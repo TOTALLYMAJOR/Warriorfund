@@ -31,6 +31,22 @@ try{
   }
   await page.goto(root,{waitUntil:'networkidle'})
   await page.addScriptTag({path:createRequire(import.meta.url).resolve('axe-core/axe.min.js')})
+  for(const width of [360,1440]){
+    await page.setViewportSize({width,height:width===360?800:900})
+    for(const name of ['Find my benefits','Explore all benefits']){
+      await button(name).press('Enter')
+      const heading=page.locator('.federal h2:focus')
+      await heading.waitFor()
+      // Check before interacting. Playwright would scroll a hidden exit into view.
+      for(const control of [button('Urgent help'),button('Close finder'),heading]){
+        const box=await control.boundingBox()
+        assert.ok(box.y>=0&&box.y+box.height<=page.viewportSize().height,
+          name+' at '+width+' clipped '+await control.innerText())
+      }
+      await button('Close finder').press('Enter')
+      await button(name).and(page.locator(':focus')).waitFor()
+    }
+  }
   for(const width of [320,390,940,1440]){
     await page.setViewportSize({width,height:840})
     assert.ok((await button('Urgent help').boundingBox()).y<100)
