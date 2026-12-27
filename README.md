@@ -50,6 +50,14 @@ Use `npm run check` and `npm test` for types and unit checks. With Chrome instal
 
 Checkout defaults to mock locally. CHECKOUT_MODE=disabled turns orders off. Other values refuse startup. Never tunnel or expose the local process.
 
+## Read-only public beta
+
+The owner approved a public, read-only Warriorfund beta only on financialcopilot.mbmapps.com in the separate mbmapps/warriorfund-financialcopilot project. Use WF_SITE_HOST=financialcopilot.mbmapps.com, WF_PUBLIC_BETA=1, WF_HOSTED=1 and CHECKOUT_MODE=disabled for the production build and runtime. Do not configure a preview digest there. The original private deployment keeps its login and hostname. Never enable the beta flag there.
+
+Regenerate the two reviewed lib/federal-*.generated.json projections from the clean commit with node scripts/federal-web.mjs and verify them with npm run laws. Include only those generated files alongside the archive described below, also excluding app/checkout and app/support. Omit research and scripts. Install with npm ci --ignore-scripts --no-audit --no-fund and build with next build --webpack.
+
+Check unauthenticated HTTPS access, the guide and tools, the public beta notice, noindex, no-store, blocked writes and excluded routes. To withdraw the beta, detach only financialcopilot.mbmapps.com from its project. The general release stays held.
+
 ## Invited review
 
 The [private guide](https://warriorfund.mbmapps.com/) uses HTTPS and a shared browser login. Give the login only to invited testers using a private channel. Use fictional examples. Close the private browser window after testing. There is no feedback form. Ask testers what they tried, what they expected, and where they got stuck. Exclude personal and medical details.

@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [BOUNDARY] December 27, 2026 · The owner approved the full read-only, noncommercial public beta only at financialcopilot.mbmapps.com. See [host isolation checks](docs/verification.md#delivery-to-a-second-hostname). Preserve the existing private deployment. RELEASE retains branding, corrections and policy review. QA retains outstanding device checks. General release and commercial terms stay held.
+
 - [FIND] December 27, 2026 · Verified locally from 4fa0081. [Result navigation and wide displays](docs/verification.md#result-navigation-and-wide-displays) covers individual filter removal, the return trip to an open benefit and section links on nine tools. Monitor widths are simulated. Physical-device and assistive technology checks stay with QA, user observation with SCORE and deployment with RELEASE.
 
 - [FIND] December 27, 2026 · Verified locally from 4753c48. The [illustrated directory and tool checks](docs/verification.md#illustrated-tools-and-filter-return) cover all nine tools. Visitors can switch directly, dismiss without losing entered values or move back to filters without resetting the list. Four complete choices still fit at 360 × 800. Physical devices and assistive technology remain under QA. SCORE and RELEASE remain open.

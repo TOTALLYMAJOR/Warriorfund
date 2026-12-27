@@ -1,5 +1,13 @@
 # Private preview verification
 
+## Delivery to a second hostname
+
+2026-12-27 [BOUNDARY] PASS — The public beta accepts anonymous HTTPS reads only on financialcopilot.mbmapps.com with explicit beta configuration and disabled checkout. The existing private site still requires credentials. Checked with node --test tests/hosted.test.mjs and synthetic request headers.
+
+On 0eded15 the new configuration ignored the site selection and returned 200 for the old address. With the change, the same request returns 403. Tests also cover an unknown configured host, missing authentication, origin mismatch, HTTP, owner access and writes. This records local request checks only. Hosted delivery, public release and device acceptance are separate.
+
+With host selection alone the new site still returned 403 to anonymous visitors. After the owner approved public beta access, the explicit switch changed those reads to 200. Mixed preview credentials, the original hostname in beta mode and mock checkout still fail closed. Orders, support, metrics and the owner dashboard are outside the beta.
+
 ## Result navigation and wide displays
 
 2026-12-27 [FIND] PASS — Visitors can remove one active filter, return to the same open benefit and navigate tool sections while the illustrated layout scales on large screens. Checked with npm run build and the navigation and browse Chrome suites against local build TBRCPnRsAThvO31mbWV2T.

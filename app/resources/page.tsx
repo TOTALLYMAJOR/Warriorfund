@@ -16,7 +16,9 @@ export default function Resources() {
   const [slug,setSlug] = useState<keyof typeof options>('purchase')
   const [title,intro,source,url] = topics[slug]
   const disclaimer = 'Independent educational resource. No VA affiliation, endorsement or eligibility decision.'
-  const path = 'Proposed path /tools/' + slug + ' • Private preview only'
+  const path = process.env.NEXT_PUBLIC_WF_HOSTED==='1'
+    ? 'Tool /tools/' + slug + ' • Draft for private review'
+    : 'Proposed path /tools/' + slug + ' • Private preview only'
   const draft = ['Referral draft',options[slug],title,intro,path,disclaimer,'VA reference reviewed December 16, 2026',source,url]
   return <div className="wrap section supporting referralGuide">
     <Miniature key={slug} index={{purchase:4,housing:0,'adaptive-sports':3}[slug]} />
@@ -36,7 +38,7 @@ export default function Resources() {
         <p className="eyebrow">Referral draft</p>
         <h2>{title}</h2>
         <p>{intro}</p>
-        <p className="notice">Private preview only. Check current guidance with VA before making a decision.</p>
+        <p className="notice">Draft for private review. Check current guidance with VA before making a decision.</p>
         <span className="hidden print:block">{path}</span>
         <a href={url} rel="noreferrer">VA · {source}</a>
         <span className="hidden print:block break-all">{url}</span>
