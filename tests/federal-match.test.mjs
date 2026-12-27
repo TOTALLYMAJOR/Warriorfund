@@ -84,6 +84,32 @@ test('urgent searches survive a wrong topic or audience',()=>{
   ])assert.equal(search(query,{need:'education',audience:'caregiver'})[0]?.id,first,query)
 })
 
+test('personal safety and shelter requests reach the right contact across topics',()=>{
+  for(const [intent,first,queries] of [
+    ['crisis','M15',[
+      'I can’t keep myself safe','I cannot stay safe tonight',"I don't feel safe",
+      'I am going to take my own life','My son wants to end his own life',
+      'I need help with rent and I do not feel safe'
+    ]],
+    ['shelter','H02',[
+      'I don’t have anywhere to stay','We do not have a place to sleep',
+      'My family has no place to go','I have no place to live',
+      'I’m sleeping outside tonight','We are living in our van and need help'
+    ]]
+  ]){
+    for(const q of queries){
+      assert.equal(discover(q,'Vehicles').answer?.id,intent,q)
+      assert.equal(search(q,{need:'education',audience:'caregiver'})[0]?.id,first,q)
+    }
+  }
+  for(const q of ['I feel safe','How can I keep myself safe?','I have a place to stay',
+    'I want to take my life insurance with me','I need a place to live','Sleeping outside is not allowed at work']){
+    assert.ok(!['crisis','shelter'].includes(discover(q).answer?.id),q)
+    assert.ok(!ids(search(q)).some(id=>['M15','H02'].includes(id)),q)
+  }
+  assert.equal(discover('I am sleeping outside tonight and need emergency care').answer?.id,'emergency')
+})
+
 test('crisis language takes precedence over unrelated references to death and payment',()=>{
   for(const query of ['I want to die','I might hurt myself',"I don't want to live",'I want to end it all',
     'My son says he wants to die','My husband needs help with rent and is suicidal','988']){

@@ -144,7 +144,7 @@ export default function Directory({home=false}:{home?:boolean}){
  {!home&&!guided&&!finding&&<div className="actions filters">{categories.map(c=><button key={c} aria-pressed={cat===c} onClick={()=>setCat(c)}>{c}</button>)}</div>}
  <div className="headingRow"><h2 className={finding?'sr-only':''} tabIndex={-1} id="results" aria-live="polite">{status}</h2>
  {finding?<button onClick={clear}>Close finder</button>:!guided&&(q||cat!=='All')&&<button onClick={clear}>Clear filters</button>}</div>
- {browsing?<Browse query={q} reset={()=>setQ('')} audience={audience} prioritize={prioritize} plan={steps}/>:guided?<NeedGuide plan={steps} key={guide??q} find={find} initial={guided==='start'?undefined:guided} close={()=>{
+ {browsing?<Browse query={q} urgent={urgent} reset={()=>setQ('')} audience={audience} prioritize={prioritize} plan={steps}/>:guided?<NeedGuide plan={steps} key={guide??q} find={find} initial={guided==='start'?undefined:guided} close={()=>{
    if(group)setQ('')
    setGuide(null)
    requestAnimationFrame(()=>{(trigger.current??ref.current)?.focus()})

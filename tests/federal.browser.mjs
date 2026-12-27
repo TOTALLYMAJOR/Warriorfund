@@ -125,11 +125,24 @@ try{
   await detail.locator('.federalSelect select').selectOption('P16')
   assert.ok(await detail.locator('.routeNote').first().isVisible())
   await capture('survivor')
-  for(const query of ['I want to die','I need a place tonight','emergency care']){
+  for(const [query,phone] of [
+    ['I want to die','988'],['I need a place tonight','8774243838'],['emergency care','911'],
+    ['I can’t keep myself safe','988'],['I don’t have anywhere to stay','8774243838']
+  ]){
     await search(query)
+    await page.locator('section.federal > h2:focus').waitFor()
     const contact=page.locator('.urgentContact')
-    await contact.waitFor()
-    assert.match(await contact.innerText(),/988|911|877-424-3838/)
+    const link=contact.locator('a[href="tel:'+phone+'"]')
+    await link.waitFor()
+    assert.ok((await link.innerText()).replace(/-/g,'').includes(phone),query)
+    assert.ok(await link.evaluate(el=>{
+      const box=el.getBoundingClientRect()
+      return box.top>=0&&box.bottom<=innerHeight
+    }),query)
+    await page.keyboard.press('Tab')
+    assert.ok(await contact.locator('a:focus').isVisible(),query)
+    if(phone==='988')await page.keyboard.press('Tab')
+    assert.equal(await link.evaluate(el=>el===document.activeElement),true,query)
   }
   await search('V02')
   await card('V01').getByText(/Vehicle allowance maximum/).waitFor()

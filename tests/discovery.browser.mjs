@@ -68,10 +68,15 @@ try {
       ['I am a caregiver and got a bill from VA','bill'],
       ['I received an eviction notice','shelter'],['pay for a funeral','burialCosts'],
       ['I need emergency care','emergency'],
+      ['I can’t keep myself safe','crisis'],['I don’t have anywhere to stay','shelter'],
       ['VA denied my health care treatment','treatment'],['respite','respite']
     ]){
       await submit(term)
       await answer(id)
+      if(id==='crisis'||id==='shelter'){
+        const phone=id==='crisis'?'988':'8774243838'
+        await p.locator(`[data-need="${id}"] a[href="tel:${phone}"]`).waitFor()
+      }
     }
     await axe()
     await submit(canary)

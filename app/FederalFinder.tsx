@@ -341,7 +341,7 @@ function SearchReturn(){
   }}>Back to search and filters ↑</button>:null
 }
 
-export function Browse({query,reset,plan,audience,prioritize}:{query:string,reset:()=>void,plan:PlanControls,audience:string,prioritize:(role:string)=>void}){
+export function Browse({query,urgent,reset,plan,audience,prioritize}:{query:string,urgent:boolean,reset:()=>void,plan:PlanControls,audience:string,prioritize:(role:string)=>void}){
   const [need,setNeed]=useState('')
   const [held,filter]=useState(false)
   const day=useLocalDay()
@@ -366,6 +366,7 @@ export function Browse({query,reset,plan,audience,prioritize}:{query:string,rese
     }}/>}
     <div hidden={!!item} className={styles.browse}>
       <h2 tabIndex={-1}>Explore all benefits</h2>
+      {urgent&&<UrgentLinks/>}
       <p>Explore without answering questions. Agencies decide eligibility and actual payments.</p>
       <div className={styles.filters}>
         <select aria-label="Filter by need" value={need} onChange={e=>setNeed(e.target.value)}>
@@ -382,8 +383,9 @@ export function Browse({query,reset,plan,audience,prioritize}:{query:string,rese
         {(flags>0||held)&&<button aria-pressed={held} onClick={()=>filter(!held)}>{held?'Show all results':'Check with agency ('+flags+')'}</button>}
         {(need||held||query||audience)&&<button onClick={clear}>Reset filters</button>}
       </div>
-      {!rows.length&&<p><strong>No matching benefits</strong> · Try a shorter phrase or reset filters.</p>}
-      {rows.some(m=>isImmediate(m.id))&&<UrgentLinks/>}
+      {!rows.length&&(urgent?<p>No programs match the current filters.</p>:
+        <p><strong>No matching benefits</strong> · Try a shorter phrase or reset filters.</p>)}
+      {!urgent&&rows.some(m=>isImmediate(m.id))&&<UrgentLinks/>}
       <div id="browse-list">
         {rows.map(m=>{
           const f=index.get(m.id)!
@@ -492,11 +494,11 @@ export default function FederalFinder({explore,query,hits,compact,expand,clearQu
       }}/>:
     !searching&&checking?<QuickCheck plan={plan} exit={()=>{check(false);focus()}}/>:
     !searching&&!need?<ByNeed check={()=>{check(true);focus()}} choose={choose} notice={notice} show={show}/>:<>
-      {searching&&first?.priority==='Immediate'&&!compact&&<Contact family={first}/>}
       {(!compact&&!searching)&&<button className="backResults" onClick={()=>choose('')}><ArrowLeft size={17} aria-hidden/> All needs</button>}
       {searching&&!compact&&<button className="editSearch" onClick={()=>document.querySelector<HTMLInputElement>('.search input')?.focus()}>Edit search · “{query.trim()}”</button>}
       {!!topic&&!searching&&<p className="eyebrow">Step 2 · {topic.label}</p>}
       <h2 tabIndex={-1}>{compare?group.title:compact?'Related federal programs':topic?.label??(searching?'Federal results':'All federal programs')}</h2>
+      {searching&&first?.priority==='Immediate'&&!compact&&<Contact family={first}/>}
       {!compact&&<>
         {!searching&&(!topic||topic.id==='care')&&<UrgentLinks/>}
         {!searching&&topic?.id==='housing'&&<a className="housingCall" href="tel:8774243838">At risk of losing housing? Call VA now at 877-424-3838</a>}

@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [FIND] December 26, 2026 · Verified locally from fc33637. People who cannot stay safe or have nowhere to sleep can reach the relevant call links before program filters. The agency filter still limits the rows. See [urgent search checks](docs/verification.md#urgent-searches). The search implementer owns follow-up on unrecognized language. Physical device and human acceptance remain open.
+
 - [BASE] The [local commit check](docs/agile.md#domain-checks-for-base) rejected ten isolated violations. On the private repository, GitHub required the domain check and blocked the TS-007 test PR. See [verification](docs/verification.md). Keep the workflow and its checks under owner review. RELEASE stays held.
 
 - [FIND] From f182802, surface dated public limits, rates and coverage on discovery, details and plans. Show a separate housing estimate only with sufficient inputs. Verify unknown history, expired rates, mobile and exports.

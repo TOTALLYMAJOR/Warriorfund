@@ -1,5 +1,9 @@
 # Private web preview
 
+## Urgent searches · December 26, 2026
+
+Keep the existing contact links immediately after the focused results heading. A keyboard user can reach the call options before filters or program questions. In Explore all benefits, use the first unfiltered search result to decide when to show urgent links above the filters. The program count still reflects the selected filters. Reuse the existing contact guidance, colors, and layout. Keep the search on the page.
+
 ## Financial context in Explore all benefits · 17 December 2026
 
 Continue the existing inline layout. Keep the recipient, period and cost type beside any dollar figure. Distinguish a cost cap, fee exemption, loan or comparison from an award. Put the Chicago caregiver calculation inside its preview with both rate sources. Leave urgent contacts first and preserve separate agency warnings. Never feed directory examples into personal totals. See the [234-family review](federal-value-review.md) for evidence and display cutoffs.
