@@ -6,6 +6,10 @@
   .siteFoot .brand span span,.siteFoot .fine a,.siteFoot a:hover { color:#93e4cf }
   .siteFoot .brand path:first-child { stroke:#93e4cf; stroke-width:1.5 }
   .siteFoot .fine { color:#d0dee2; border-color:#ffffff36 }
+  .siteFoot .betaNotice { margin-block:1rem; max-width:75ch; overflow-wrap:anywhere }
+  .siteFoot .betaNotice p { color:#d0dee2; margin-top:.75rem }
+  .siteFoot .betaNotice a { text-decoration:underline; text-underline-offset:.18em }
+  .siteFoot .betaNotice strong { color:#fffaf1 }
   .siteFoot .fine svg { flex:none }
   .siteFoot :focus-visible { outline-color:#ffc17c }
   .siteFoot nav a { padding-block:10px }

@@ -1,5 +1,11 @@
 # Web application acceptance backlog
 
+- [QA] December 27, 2026 · See the [free beta review](docs/verification.md#free-beta-release-review) for the new illustrations, housing search, correction address and device checks. The owner confirmed the inbox and authorized a separate candidate push and a beta update after GitHub checks pass. RELEASE retains policy and brand acceptance. QA retains physical devices and screen readers. SCORE retains independent feedback. The older deployment remains the rollback target.
+
+- [QA] December 27, 2026 · Free beta review from 5afd554. A visitor should recognize an independent guide, read the review limits and reach urgent help without sharing details. Recheck the nine tools, benefits, tours, privacy, keyboard return, small screens and hosted restrictions. Keep participant feedback with SCORE and release decisions with RELEASE.
+
+- [FIND] December 27, 2026 · Show the approved [everyday help](docs/design.md#everyday-help) scenes with search and urgent help intact. Check the exact audience on return and show a VA contact for urgent sleeping-place searches even with unrelated filters. Keep ordinary sleep treatment questions separate.
+
 - [BOUNDARY] December 27, 2026 · The owner approved the full read-only, noncommercial public beta only at financialcopilot.mbmapps.com. See [host isolation checks](docs/verification.md#delivery-to-a-second-hostname). Preserve the existing private deployment. RELEASE retains branding, corrections and policy review. QA retains outstanding device checks. General release and commercial terms stay held.
 
 - [FIND] December 27, 2026 · Verified locally from 4fa0081. [Result navigation and wide displays](docs/verification.md#result-navigation-and-wide-displays) covers individual filter removal, the return trip to an open benefit and section links on nine tools. Monitor widths are simulated. Physical-device and assistive technology checks stay with QA, user observation with SCORE and deployment with RELEASE.

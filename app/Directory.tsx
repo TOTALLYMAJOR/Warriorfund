@@ -136,7 +136,7 @@ export default function Directory({home=false}:{home?:boolean}){
    {!guided&&!finding&&<button ref={trigger} className="chooseGuide" onClick={()=>open('start')}><Compass size={17} aria-hidden/>Guide me</button>}
  </div>}
  <h1 className={finding?'sr-only':''}>{finding?'Find federal benefits':home?'How can we help?':'Explore free tools'}</h1>
- {popular&&<p>Find federal benefits for veterans, families and caregivers.</p>}
+ {popular&&<p>Free, independent benefits guide for veterans, families and caregivers.</p>}
  <form role="search" className="search" onSubmit={e=>{e.preventDefault();submit(n=>n+1);focusResults()}}>
  <Search size={23} aria-hidden="true"/><input type="text" autoComplete="off" spellCheck={false} maxLength={160} ref={ref} value={q}
  onChange={e=>{setGuide(null);setQ(e.target.value)}} aria-label="Search benefits and tools" placeholder={home?'Try “rent help”':'Try “a van”'}/>

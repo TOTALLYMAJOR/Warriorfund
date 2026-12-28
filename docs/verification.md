@@ -1,5 +1,37 @@
 # Private preview verification
 
+## Free beta release review
+
+2026-12-27 [QA] PASS — A visitor could read the beta notice, reach urgent help by keyboard and find VA outreach for “where can I sleep” and “somewhere to sleep”. Checked with node tests/public-beta.browser.mjs against the isolated hosted build, node --test tests/federal-match.test.mjs and browser comparisons against 5afd554.
+
+### What changed
+
+- [GitHub snapshot](https://github.com/TOTALLYMAJOR/Warriorfund/pull/3) preserves the earlier beta at 5afd554. Its domain check passed. Its original footer paragraph measured 1.82:1 contrast on 25 Chrome scans. The candidate paragraph uses #d0dee2 on #102e43, approximately 10.19:1. A regression includes the notice, corrections destination, four visible mobile choices and Escape returning focus to Urgent help.
+- Replayed three automated review concerns. The three reported phrases “a place to sleep”, “somewhere tonight” and “a place tonight” already showed a direct VA housing link. Two neighboring phrases failed on the live revision. The candidate handles all five, plus “I need somewhere for tonight” and “I need somewhere to stay”. Removing Housing in the guided finder already restored all 258 programs because only a valid topic ID reaches the matcher. The directory test now requires the exact service member option after removing a need and returning from the housing tool.
+- The new artwork is static, optional and hidden from assistive technology. The initial tablet render obscured a face. Phone badges obscured the ramp. The first short-screen run clipped a choice at 320 × 568 and 760 × 800. After those widths passed, the desktop run showed the third choice ending at 821 pixels in a 1440 × 800 window. Adjusted the artwork, caption and spacing and reran the same checks.
+
+Isolated Next builds used the full local package and a separate public allowlist. Chrome and Edge each checked 40 page and width combinations with axe-core on the latter. Both runs covered all nine tools and six tour details at 360 pixels and selected routes at 320, 768, 1440 and 3840. No flagged violations, horizontal overflow, script errors, failed resources, external requests or write requests appeared in these runs. The fixture routed the beta host to a loopback server. It did not test physical devices or production routing. npm audit --omit=dev reported zero known vulnerabilities for this lockfile.
+
+For the hosted regression, run the isolated build with the [beta configuration](../README.md#read-only-public-beta) on 127.0.0.1 only, set BETA_PORT to its port, then run node tests/public-beta.browser.mjs from the checkout. The test simulates the HTTPS edge, never sends a correction and never calls a phone number.
+
+### Decisions and open checks
+
+| Scope | Evidence and next check |
+| --- | --- |
+| Branding and SCORE | The owner chose everyday help illustrations. A free, independent guide is identified before search. The notice states Warriorfund does not pay benefits or determine eligibility. Ask a consenting veteran or caregiver who makes the decision, where they would go next and whether they expect a direct payment. No participant, trademark clearance, endorsement or final approval is claimed. |
+| Corrections | The owner confirmed flightcontrol@quietpilot.us is monitored for Warriorfund. The visible address and subject-only mail link support copying or drafting a correction without attaching answers. Verify receipt and handling with a nonpersonal test before general release. No email sent. The inbox operator should triage urgent errors first, privately remove personal details, verify the agency source, record the affected ID and fix or withhold misleading material, then retest. No response time is promised. |
+| Privacy and scope | Test the public build with counters, checkout and orders off, owner and API paths excluded, no indexing or caching. The host can log requests. The privacy page explains browser state, copies and the sender details a voluntary email discloses. Hosting log retention, inbox retention and owner policy acceptance still require review. No new account, database or paid feature. |
+| QA | Device widths, reduced motion and touch are simulated. Physical iOS and Android, assistive technology and an independent user walkthrough remain open. Check search, urgent help, tool switching, focus return, downloads and text resizing. A missing contact, hidden choice, incorrect audience or search text escaping the browser fails the review. |
+| RELEASE | Owner permits a separate candidate review and only the read-only beta update after passing GitHub checks. No change to the original protected hostname. Before switching, confirm current alias and prior deployment dpl_DZX9KcdaX8ER1uPom8W4SRvXBh6R. After switching verify the same paths, header restrictions, artwork and urgent searches. Restore the prior beta if those checks regress. No database migration. General publication and commercial approvals remain held. |
+
+### Guidance and policy scope
+
+The [discovery register](benefits/federal/discovery/README.md) still flags 52 partial fields across 40 families plus four separate cautions. These are screening and referral materials. No calculation, approval or denial rule changed.
+
+- Rechecked [VA housing outreach](https://department.va.gov/homeless/nationalcallcenter/) and [crisis call, text and chat options](https://www.veteranscrisisline.net/get-help-now/call/). The immediate partial item M15 concerns failed connection review. The available alternative contacts do not establish a formal denial process.
+- Compared the four [FY 2027 home adaptation limits](https://www.va.gov/housing-assistance/disability-housing-grants/) and the [vehicle allowance](https://www.va.gov/disability/compensation-rates/special-benefit-allowance-rates/) with the values in lib/financial.mjs. Keep the separate [vehicle approval](https://www.va.gov/disability/eligibility/special-claims/automobile-allowance-adaptive-equipment/), [training age](https://www.va.gov/education/other-va-education-benefits/vet-tec-2/) and [emergency notification](https://www.va.gov/resources/getting-emergency-care-at-non-va-facilities/) cautions. A payment limit is not an award. Notification is separate from a filing deadline.
+- The next eight time-sensitive fields are review routes I02, I18, E29, W12, F19, F26 and F27, plus F26 documentation. [Family insurance](https://www.va.gov/life-insurance/options-eligibility/fsgli/), [SpouseWorks](https://www.militaryonesource.mil/benefits/spouseworks-scholarship/), [inTransition](https://dha.mil/inTransition), [Andersonville](https://www.nps.gov/ande/planyourvisit/anc_preplanning.htm) and [MilTax](https://www.militaryonesource.mil/financial-legal/taxes/miltax-military-tax-services/) were spot checked. A program contact alone does not resolve a review route. Retain agency warnings until a qualified reviewer verifies the open fields against the cited records.
+
 ## Delivery to a second hostname
 
 2026-12-27 [BOUNDARY] PASS — The public beta accepts anonymous HTTPS reads only on financialcopilot.mbmapps.com with explicit beta configuration and disabled checkout. The existing private site still requires credentials. Checked with node --test tests/hosted.test.mjs and synthetic request headers.

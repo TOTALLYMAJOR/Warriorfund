@@ -4,11 +4,13 @@
 }
 /* Keep a visible horizon behind the responsive reading column. */
 .ridgeline,.ridgeline::after{position:absolute;inset:0;pointer-events:none}
-.ridgeline img{width:100%;height:100%;object-fit:cover;object-position:85% 38%}
+.ridgeline{overflow:hidden;background:#102e43}
+.ridgeline img{position:absolute;right:0;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:right center;mask-image:linear-gradient(90deg,transparent,black 23%)}
 .ridgeline::after{
-  content:"";background:linear-gradient(90deg,#102e4380,#102e43c9 34%,#102e43b8 53%,#102e4300 70%)
+  content:"";background:linear-gradient(90deg,#102e43 25%,#102e43eb 42%,#102e4300 65%)
 }
-.guideHero:not(.exploring) .wrap{padding-block:clamp(2.375rem,4cqi,4rem)}
+.guideHero:not(.exploring) .wrap{padding-block:clamp(2.375rem,2.8cqi,4rem)}
+.guideHero:not(.exploring) .intro>p{text-wrap:balance}
 .guideHero:not(.exploring) .intro{max-width:min(37.5rem,58%)}
 .guideHero:not(.exploring) h1{color:white;font-size:clamp(2rem,4.6cqi,4rem);line-height:1.12}
 .guideHero p{color:#e1f0f3;font-size:clamp(1rem,1.32cqi,1.17rem);margin-top:12px;line-height:1.5}
@@ -27,15 +29,16 @@
 .toolMap .wrap>div>a{display:inline-flex;gap:10px;align-items:center;min-height:44px}
 @container (max-width:960px){
  .toolMap .wrap{grid-template-columns:100%;max-width:530px;gap:18px}
- .guideHero:not(.exploring) .intro{max-width:66%}
- .ridgeline img{object-position:72% 38%}
- .ridgeline::after{background:linear-gradient(90deg,#102e43ba,#102e43de 48%,#102e43ab 62%,#102e4300 78%)}
+}
+@container (760px < width <= 1200px){
+ .guideHero:not(.exploring) .intro{max-width:56%}
+ .ridgeline img{bottom:0;width:83%;height:auto;max-height:100%;mask-image:linear-gradient(90deg,transparent,black 30%),linear-gradient(transparent,black 18%);mask-composite:intersect}
+ .ridgeline::after{background:linear-gradient(90deg,#102e43 34%,#102e43e0 48%,#102e4300 64%)}
 }
 @container (max-width:760px){
- .ridgeline{top:auto;height:min(35cqi,170px)}
- .ridgeline img{object-position:right top}
- .ridgeline::after{background:linear-gradient(#102e43,#102e4300 24%)}
- .guideHero:not(.exploring) .wrap{padding-block:28px clamp(94px,31cqi,150px)}
+ .ridgeline{top:auto;height:min(35cqi,150px)}
+ .ridgeline::after{background:linear-gradient(#102e43a8,#102e4300 16%)}
+ .guideHero:not(.exploring) .wrap{padding-block:16px calc(min(35cqi,150px) + 8px)}
  .guideHero:not(.exploring) .intro{max-width:none}
  .guideHero:not(.exploring) h1{font-size:clamp(1.9rem,9cqi,2.65rem)}
  .guideHero p{margin-top:8px;max-width:38ch}

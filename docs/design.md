@@ -1,5 +1,13 @@
 # Private web preview
 
+## Everyday help
+
+December 27, 2026 · HOME, FIND, QA. The owner found the landscape unclear for benefits help and chose illustrated everyday help with responsive WebP, a phone crop and a 4K-width option. The first scene shows a veteran and an adviser reading a letter. Use a home ramp, accessible van and family care on matching tools. Preserve the independent name pending brand review, the task-first order, the map below the choices, existing tool links and printable content. Keep artwork decorative, separate from readable controls. No new runtime, tracking, hosting or animation. Retain the prior landscape files for rollback.
+
+Generated two original sheets with two scenes each. Each source scene spans 1,536 pixels. A 3,840-pixel export is enlarged, not native 4K detail. Responsive sizes trade additional files for a smaller phone request. Check real rendering at 360 and 3,840 CSS pixels, faces and the letter clear of search, accessible names, and use with images unavailable. A browser capture cannot establish that veterans recognize the service. SCORE retains that question.
+
+First browser proof in [QA](verification.md#free-beta-release-review). Two people and the letter stayed clear of search after the tablet adjustment. The phone puts the miniature to the left of the scene. The 360px Chrome check at 1× selected a 27,134-byte letter image. The 3,840px export is 366,260 bytes. These are WebP file sizes, not page transfer measurements.
+
 ## FIND · Return to results · December 27, 2026
 
 Keep the approved illustrated layout and existing navy and teal controls. Visitors should be able to remove a single applied filter, open a tool and return to the same result and scroll position. Show a compact In this tool menu for the sections each tool actually offers. Move keyboard focus to the selected section. Keep urgent numbers first, the unfiltered phone grid at four complete cards and tool navigation out of print.

@@ -76,6 +76,14 @@ test('everyday needs distinguish housing, pending claims and VA notice types',()
   assert.equal(search('We are sleeping in our van')[0].id,'H02')
 })
 
+test('asking where to sleep reaches VA outreach without redirecting sleep care',()=>{
+  for(const query of ['a place to sleep','somewhere tonight','somewhere to sleep','Where can I sleep?','Where can we sleep tonight?']){
+    assert.equal(discover(query).answer?.id,'shelter',query)
+    assert.equal(search(query,{need:'caregiver',audience:'service'})[0]?.id,'H02',query)
+  }
+  assert.notEqual(discover('sleep apnea treatment').answer?.id,'shelter')
+})
+
 test('urgent searches survive a wrong topic or audience',()=>{
   for(const [query,first] of [
     ['I might hurt myself','M15'],['immediate danger','M15'],['need emergency care','M08'],

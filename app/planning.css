@@ -39,7 +39,7 @@
  .toolLinks button{padding-inline:9px}
  .toolIntro h1{max-width:26ch;font-size:clamp(1.72rem,7.4cqi,2.35rem);margin-top:12px}
  .toolIntro p{max-width:48ch;font-size:.97rem;margin-top:10px}
- .toolArt{bottom:8px;border-width:2px}
+ .toolArt{bottom:8px;left:0;right:auto;border-width:2px}
  .toolArt .miniature{width:clamp(58px,16cqi,84px);margin:2px}
 }
 @media print{

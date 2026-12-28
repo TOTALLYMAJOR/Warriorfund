@@ -140,7 +140,8 @@ export default function Tool({slug}: {slug: Slug}) {
   ]
   return <div className={'tone'+index%4}>
     <header className="toolIntro">
-      <Ridgeline/>
+      <Ridgeline scene={slug==='housing'?'home':slug==='auto'||slug==='purchase'?'van':
+        slug==='family'||slug==='care'?'care':'letter'}/>
       <div className="wrap relative">
         <div className="toolLinks print:hidden">
           {previous?<a href={previous.path} data-return-results=""><ArrowLeft size={17} aria-hidden/>Back to my results</a>:

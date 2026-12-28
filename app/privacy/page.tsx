@@ -23,7 +23,8 @@ export default function Privacy() {
         <h2>On the preview server</h2>
         {process.env.NEXT_PUBLIC_WF_HOSTED==='1' ? <>
           <p>App usage counters and checkout are off. The hosting service may keep technical request logs.</p>
-          <p>Use fictional details. Keep medical records and personal identifiers out of your feedback.</p>
+          {process.env.WF_PUBLIC_BETA==='1' ? <p>The corrections link opens your email app. If you send a message, the reviewer receives your email address and what you write. Include only the page title and wording to check. Leave out personal, medical and claim details.</p> :
+            <p>Use fictional details. Keep medical records and personal identifiers out of your feedback.</p>}
         </> : <DemoPrivacy>
         <h3>Anonymous counts</h3>
         <p>A random tab identifier helps estimate sessions and page views. These counts don’t identify individual people. The counter excludes your searches and answers.</p>

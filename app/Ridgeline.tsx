@@ -1,9 +1,10 @@
-export default function Ridgeline(){
+type Scene = 'letter'|'home'|'van'|'care'
+const sources=(name:string,widths:number[])=>widths.map(w=>`/help/${name}-${w}.webp ${w}w`).join(', ')
+
+export default function Ridgeline({scene='letter'}:{scene?:Scene}){
   return <picture className="ridgeline" aria-hidden="true">
-   <source media="(max-width:500px)" sizes="100vw"
-     srcSet="/ridgeline-phone-480.webp 480w, /ridgeline-phone-800.webp 800w, /ridgeline-phone-1280.webp 1280w, /ridgeline-phone-1600.webp 1600w"/>
-   <img alt="" fetchPriority="high" width={3840} height={793} src="/ridgeline-1600.webp"
-     sizes="(max-width:760px) 100vw, (max-width:1150px) 1440px, (max-width:1840px) 1840px, 100vw"
-     srcSet="/ridgeline-960.webp 960w, /ridgeline-1600.webp 1600w, /ridgeline-1920.webp 1920w, /ridgeline-2880.webp 2880w, /ridgeline-3840.webp 3840w"/>
- </picture>
+    <source media="(max-width:500px)" sizes="100vw" srcSet={sources(scene+'-phone',[480,800,1280])}/>
+    <img alt="" fetchPriority="high" width={3840} height={1270} src={`/help/${scene}-1600.webp`}
+      sizes="100vw" srcSet={sources(scene,[960,1600,2400,3840])}/>
+  </picture>
 }

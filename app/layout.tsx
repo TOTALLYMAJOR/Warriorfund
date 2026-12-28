@@ -38,7 +38,10 @@ export default function Layout({children}:{children:React.ReactNode}){
  <main id="content"><VisitEstimates>{children}</VisitEstimates></main>
  <footer className="siteFoot"><div className="wrap">
   <div className="bar"><Brand/><nav aria-label="Footer"><a href="/resources">Resources</a><a href="/software">Software preview</a>{!beta && <Link href="/support" prefetch={false}>Support development</Link>}<a href="/privacy">Privacy</a></nav></div>
-  {beta && <p><strong>Public beta.</strong> We’re still reviewing the guidance, policies, branding and how the site works on different devices. We don’t yet have a channel for corrections.</p>}
+  {beta && <div className="betaNotice">
+    <p><strong>Public beta.</strong> Warriorfund doesn’t pay benefits or decide eligibility. We’re reviewing the guidance, policies, branding and how the site works on different devices.</p>
+    <p><strong>Report a correction.</strong> Email the page title and the wording that looks wrong to <a href="mailto:flightcontrol@quietpilot.us?subject=Warriorfund%20correction">flightcontrol@quietpilot.us</a>. Leave out personal, medical and claim details. For urgent help, use the button at the top of the page.</p>
+  </div>}
   <div className="fine"><span><ShieldCheck size={19}/> Independent guide. No VA affiliation. Confirm eligibility and awards with the relevant agency.</span><a href="https://www.va.gov/">Visit VA.gov <ArrowUpRight size={16}/></a></div>
  </div></footer></body></html>
 }
