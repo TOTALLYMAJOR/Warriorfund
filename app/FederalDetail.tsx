@@ -3,6 +3,7 @@ import {landOn} from './landing'
 
 import Disclosure from './Disclosure'
 import ProgramHelp from './ProgramHelp'
+import SuggestedStep from './SuggestedStep'
 import Monthly from './Monthly'
 import {support} from '../lib/support.mjs'
 
@@ -18,7 +19,7 @@ function Official({url,label}:{url:string,label:string}){
     <span className="sr-only"> (opens in a new tab)</span></a>
 }
 
-export function Contact({family}:{family:Family}){
+export function Contact({family,selected=false}:{family:Family,selected?:boolean}){
   return <div className="urgentContact">
     <strong>{family.unsure}</strong>
     <div className="actions">
@@ -26,7 +27,9 @@ export function Contact({family}:{family:Family}){
       {['M15','M16','M17'].includes(family.id)&&<>
         <a href="tel:988">Call 988, press 1</a><a href="sms:838255">Text 838255</a>
       </>}
-      {['H02','H03','H11'].includes(family.id)&&<a href="tel:8774243838">Call 877-424-3838</a>}
+      {['H02','H03','H11'].includes(family.id)&&<SuggestedStep active={selected&&!family.warning}>
+        <a href="tel:8774243838">Call 877-424-3838</a>
+      </SuggestedStep>}
       <Official url={family.url} label={guidanceLabel(family.id)}/>
       <p className="printSource">{family.url}</p>
     </div>
@@ -127,7 +130,7 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred,rel
     <h2 tabIndex={-1}>{family.name}</h2>
     {!family.warning&&<Disclosure id={family.id} route={routeId} detail/>}
     {['H41','H42','H43','H46','H47'].includes(family.id)&&<a className="btn secondary print:hidden" href="/tools/housing#housing-guide">Explore housing options and estimates</a>}
-    {immediate&&<Contact family={family}/>}
+    {immediate&&<Contact family={family} selected/>}
     <Warning family={family}/>
     {family.warning&&<Disclosure id={family.id}/>}
     <p className="whyMatch">{family.warning?'Program':'Why this appeared'} · {family.warning&&match.routeId?family.category:match.reason}</p>
@@ -135,7 +138,9 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred,rel
       <strong>{family.warning?'What to ask about':specific?'Next step for this option':'Where to start'}</strong>
       <p>{step.text}</p>
       {phone&&<a href={'tel:'+phone.replace(/-/g,'')}>Call {phone}</a>}
-      <Official label={guidanceLabel(family.id)} url={step.url}/>
+      <SuggestedStep active={specific&&!phone}>
+        <Official label={guidanceLabel(family.id)} url={step.url}/>
+      </SuggestedStep>
       <p className="printSource">{step.url}</p>
     </div>}
     {family.warning&&<Disclosure id={family.id} detail noteOnly/>}

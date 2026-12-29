@@ -20,6 +20,45 @@ a:hover,button:hover{text-decoration:underline}
 button,a,input,select,textarea{touch-action:manipulation}
 button{min-height:44px}
 :focus-visible{outline:3px solid #ab5214;outline-offset:4px}
+.suggestedStep {
+  display:inline-flex;
+  flex-direction:column;
+  align-items:flex-start;
+  max-width:100%;
+  padding:.55rem .85rem .1rem;
+  background:#fff7dc;
+  border:1px solid #cea041;
+  border-radius:.8rem;
+  color:#714907;
+}
+.suggestedStep>span {
+  display:flex;
+  align-items:center;
+  gap:.35rem;
+  font-size:.875rem;
+  font-weight:750;
+}
+main .suggestedStep>a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  margin:0;
+  color:#10483f;
+  text-decoration:underline;
+}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  .suggestedStep[data-glow] {animation:nextGlow 1.2s ease-in-out}
+  @keyframes nextGlow {
+    35% {background:#ffe49b;box-shadow:0 0 0 3px #e7ae4761,0 0 1.25rem .35rem #e5a21959}
+  }
+}
+@media (forced-colors:active) {
+  .suggestedStep {border:2px solid CanvasText}
+}
+@media print {
+  .suggestedStep {display:contents}
+  .suggestedStep>span {display:none}
+}
 @media screen {
   main [data-landed]:focus {box-shadow:0 0 0 4px #00806c25}
   main :is(h1,h2)[data-landed]:focus {

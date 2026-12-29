@@ -1,5 +1,15 @@
 # Private preview verification
 
+## Suggested next step
+
+2026-12-29 [FIND] PASS — Local Chrome showed one suggested call after Find shelter tonight, waited for teal to end and kept the link and heading in place. Checked with node tests/next-step.browser.mjs on an isolated production build from 87d7515 plus the proposed changes.
+
+The preceding beta had the call link but no next-step label. The new test failed there at zero labels. At 390 CSS pixels in the local capture, the contact was at y=288 before and after the light, and the heading kept focus. The 360 × 240 test waited for scrolling. Scrolling back did not replay the effect. Reduced motion, forced colors and missing IntersectionObserver kept a still label. The guide and federal results both showed the selected shelter contact. Housing choices remained neutral. For H41, Yes revealed one suggested official link and Not sure removed the suggestion.
+
+The urgent search preview remained neutral. Focused axe checks on the marker found no color contrast, link name, nested control or allowed ARIA attribute violations at 320, 1440 and 3840 CSS pixels. Print hid the label. Browser emulation does not establish participant comprehension, device or screen reader acceptance, release or deployment. GRAPH_COVERAGE_BLOCKED for graph-wide conclusions after metadata drift. DIRECT_SOURCE_VERIFIED for the scoped changes.
+
+The local discovery suite timed out once waiting for the respite choice by keyboard. Its unchanged rerun passed all 49 search terms, guide actions and keyboard recovery. Three separate keyboard runs also reached the respite answer. The initial cause remains unknown. Navigation, federal, visit, benefit help and simulated public beta browser checks passed.
+
 ## Where I landed
 
 2026-12-29 [FIND] PASS — In local Chrome, Back to results marked Find shelter tonight and kept the urgent contact available. Checked with node tests/navigation.browser.mjs on a production build from df4ca65 with the staged implementation, plus node tests/public-beta.browser.mjs against the separate simulated hosted build.

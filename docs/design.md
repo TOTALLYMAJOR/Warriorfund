@@ -1,5 +1,11 @@
 # Private web preview
 
+## Suggested next step
+
+December 29, 2026 · FIND. The owner selected a brief automatic gold glow on one clear action, followed by a still text marker. Start only once the action is in view and the teal arrival cue has settled. Keep every link available immediately and leave focus and scrolling alone. First proof is Find shelter tonight. Its existing call link should light once, and the three housing choices on return should stay neutral.
+
+Use the browser’s IntersectionObserver in a small shared component. This adds a visibility check and cleanup in return for keeping the effect available below the fold. A simple delay could finish offscreen. With reduced motion, forced colors or no observer, keep a labeled static treatment. No service, tracking, stored choice or new asset. Reuse existing guidance only. Do not infer eligibility or rank ambiguous, unconfirmed or guarded options. Remove the wrapper to reverse the enhancement. The owner authorized a separate candidate and the free read-only beta after fresh GitHub and Vercel checks with rollback retained.
+
 ## Where I landed
 
 December 29, 2026 · FIND. The owner chose to illuminate the destination after explicit jumps and returns. Reuse existing focus targets with a brief teal glow that settles into a marker until focus moves. Ordinary taps, typing and tabbing keep their usual feedback. Keep the keyboard outline, skip animation for reduced motion and provide a system outline in forced colors. Preserve the current scroll position on a return and keep urgent contacts unobstructed.
