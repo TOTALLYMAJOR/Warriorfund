@@ -1,5 +1,15 @@
 # Private preview verification
 
+## Full-width flag
+
+2026-12-29 [HOME] PASS — The flag filled the header at nine widths from 320 to 3840 CSS pixels and Urgent help opened during the wave by touch and keyboard. Checked with node tests/flag.browser.mjs in Chrome on a local read-only production build from 887748c plus the header changes.
+
+The old live flag measured 45.625 pixels across at 390 pixels. The new flag covers all 390 pixels. Brand and help hit targets stayed in place, the single wave faded fully, Escape restored focus and all four phone and text destinations remained intact. Reduced motion and forced colors hid the flag.
+
+An early Enter reached the button before the page finished loading and the dialog stayed closed. With page scripts disabled the first tap also failed. After adding native dialog commands, the no-script open and close check passed in Chrome. The existing JavaScript handles browsers without those commands once scripts load.
+
+The public beta, next-step and navigation browser checks passed on the same loopback build. Only app/layout.tsx, app/visit.css and app/UrgentHelp.tsx changed in the 142-file public package. These checks do not establish physical-device, screen-reader or participant acceptance.
+
 ## Flag on page load
 
 2026-12-29 [HOME] PASS — Urgent help opened by touch and keyboard during the wave and Escape returned focus to the button. Checked with node tests/flag.browser.mjs in Chrome on a local read-only production simulation from fa8c417 plus the header change.

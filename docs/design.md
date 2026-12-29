@@ -1,5 +1,13 @@
 # Private web preview
 
+## Full-width flag
+
+December 29, 2026 · HOME. After seeing the small flag the owner chose to span the entire top bar. This supersedes the gap placement below. Keep the existing inline vector, one 2.4-second ripple and fade, and the plain header for reduced motion, forced colors and print. The decoration sits behind the controls, paler near the text, and cannot catch input. The wider paint area is the trade-off. Keep the existing height, no saved state, new requests or sound.
+
+First proof is the same phone and desktop header at peak visibility and after fading. Both edges should reach the viewport. Urgent help must open during the wave and return focus on Escape. The owner approved updating the free read-only beta after fresh GitHub and Vercel checks, with the small-flag deployment retained for rollback.
+
+An early Enter press reached the button before the page scripts were ready. Browsers with native dialog commands can open and close Urgent help before the scripts arrive. Keep the existing JavaScript controls for older browsers and the same four urgent contact links.
+
 ## Flag on page load
 
 December 29, 2026 · HOME. The owner chose a small translucent American flag in the gap between Warriorfund and Urgent help. On a full page load the stars stay anchored while the stripes ripple once and fade completely. Fit the available width without changing either control. Do not repeat on focus, menu use or a guided jump.

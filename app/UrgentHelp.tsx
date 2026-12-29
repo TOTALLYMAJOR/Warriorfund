@@ -3,16 +3,22 @@
 import {useRef} from 'react'
 import {Phone, X} from 'lucide-react'
 
+// Native commands cover the first tap before hydration. Keep the handlers for older browsers.
+const helpId='urgent-help'
+const dialogCommand=(command:'show-modal'|'close')=>({command,commandfor:helpId})
+
 export default function UrgentHelp(){
   const box=useRef<HTMLDialogElement>(null)
   return <>
-    <button className="urgentTrigger" aria-haspopup="dialog" onClick={()=>box.current?.showModal()}>
+    <button className="urgentTrigger" aria-haspopup="dialog" {...dialogCommand('show-modal')}
+      onClick={event=>{event.preventDefault();box.current?.showModal()}}>
       <Phone size={16} aria-hidden/>Urgent help
     </button>
-    <dialog className="visitDialog" ref={box} aria-labelledby="help-heading">
+    <dialog id={helpId} className="visitDialog" ref={box} aria-labelledby="help-heading">
       <div className="visitTitle">
         <h2 id="help-heading">Urgent help in the US</h2>
-        <button onClick={()=>box.current?.close()} aria-label="Close urgent help"><X aria-hidden/></button>
+        <button {...dialogCommand('close')} aria-label="Close urgent help"
+          onClick={event=>{event.preventDefault();box.current?.close()}}><X aria-hidden/></button>
       </div>
       <div className="helpLines">
         <a href="tel:911">Immediate danger or emergency<strong>Call 911</strong></a>
