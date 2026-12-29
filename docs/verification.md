@@ -1,5 +1,14 @@
 # Private preview verification
 
+## Program help and sharing
+
+2026-12-28 [FIND] PASS — The housing phone link stayed ahead of the call prompt, the housing and insurance tools explained their abbreviations and copying or sharing included only the public agency address. Checked with node tests/benefit-help.browser.mjs on the isolated local production build at 360 and 1440 CSS pixels.
+
+- From 3440874, the same Chrome check reached the emergency housing step and timed out looking for Program help. On the candidate, keyboard and simulated touch opened the rows. Reduced motion removed the reveal. A saved plan and a synthetic URL fragment were absent from both outgoing payloads. Cancel, denied clipboard access and missing APIs were simulated. The manual fallback retained the exact link. No real messages, clipboard writes or recipient devices were used.
+- The [VA housing grants](https://www.va.gov/housing-assistance/disability-housing-grants/), [home improvements](https://www.prosthetics.va.gov/psas/HISA2.asp), [caregiver](https://www.va.gov/family-and-caregiver-benefits/health-and-disability/comprehensive-assistance-for-family-caregivers/), [insurance](https://www.va.gov/life-insurance/options-eligibility/vgli/), [employment](https://www.va.gov/careers-employment/vocational-rehabilitation/), [Labor](https://www.dol.gov/agencies/whd/fact-sheets/28-fmla) and [agency directory](https://www.usa.gov/agency-index) references informed the short explanations. Questions do not decide eligibility or change the source register, deadlines or calculations.
+- The initial build caught a program reference before a housing selection. The corrected step uses the chosen program. Both builds passed. The isolated beta omitted the owner, API, support and checkout routes. The beta test simulated the HTTPS host on loopback and checked the notice, urgent number order, search and keyboard return. QA retains physical-device and screen reader checks, SCORE retains human observation and RELEASE retains general availability. Deployment remains separate.
+- Local browser regressions passed for federal, visit, navigation, tools, housing, discovery and site. The site sweep covered 22 routes. Checked all 258 primary catalog URLs against the HTTPS .gov or .mil host restriction. This checks destinations only. Page availability and policy review remain separate.
+
 ## Free beta release review
 
 2026-12-27 [QA] PASS — A visitor could read the beta notice, reach urgent help by keyboard and find VA outreach for “where can I sleep” and “somewhere to sleep”. Checked with node tests/public-beta.browser.mjs against the isolated hosted build, node --test tests/federal-match.test.mjs and browser comparisons against 5afd554.

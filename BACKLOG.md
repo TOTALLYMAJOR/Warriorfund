@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [FIND] December 28, 2026 · Verified locally from 3440874. Visitors can [open a question, read definitions and share the official link](docs/verification.md#program-help-and-sharing) after urgent contacts. Synthetic checks preserved the plan through a cancelled share. The owner authorized a separate candidate and a read-only beta update after exact-commit GitHub checks. QA retains physical devices and assistive technology, SCORE retains user observation and RELEASE retains general release.
+
 - [QA] December 27, 2026 · See the [free beta review](docs/verification.md#free-beta-release-review) for the new illustrations, housing search, correction address and device checks. The owner confirmed the inbox and authorized a separate candidate push and a beta update after GitHub checks pass. RELEASE retains policy and brand acceptance. QA retains physical devices and screen readers. SCORE retains independent feedback. The older deployment remains the rollback target.
 
 - [QA] December 27, 2026 · Free beta review from 5afd554. A visitor should recognize an independent guide, read the review limits and reach urgent help without sharing details. Recheck the nine tools, benefits, tours, privacy, keyboard return, small screens and hosted restrictions. Keep participant feedback with SCORE and release decisions with RELEASE.

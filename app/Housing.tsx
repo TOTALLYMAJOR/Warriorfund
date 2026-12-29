@@ -8,6 +8,7 @@ import {vehicle} from '../lib/vehicle'
 import {schedule} from '../lib/vehicleSchedule.mjs'
 import {published} from '../lib/financial.mjs'
 import Disclosure from './Disclosure'
+import ProgramHelp,{HousingTerms} from './ProgramHelp'
 import {download} from '../lib/benefitsDownload'
 import useLocalDay from './useLocalDay'
 import styles from './housing.module.css'
@@ -67,6 +68,7 @@ export default function GrantGuide({auto=false}:{auto?:boolean}){
         <Disclosure id="H41"/>
         <Disclosure id="H42"/>
         <p>These are separate VA limits. Your project estimate comes later.</p>
+        <HousingTerms/>
       </div>}
       {question.key==='grant'&&answers.home==='temp'&&<Disclosure id="H43"/>}
       {question.key==='tier'&&<Disclosure id="H46"/>}
@@ -129,6 +131,7 @@ export default function GrantGuide({auto=false}:{auto?:boolean}){
       <ol>{program.steps.map(step=><li key={step}>{step}</li>)}</ol>
       <a href={program.source} target="_blank" rel="noopener noreferrer">Open VA guidance <span className="sr-only">in a new tab</span>↗</a>
       <p>{limit}</p>
+      <ProgramHelp key={selected} topic={selected} name={program.name} url={program.source} context="VA"/>
       <details><summary>Answers and sources</summary>
         {choices.map(line=><p key={line}>{line}</p>)}
         <p>{policy.version}</p>

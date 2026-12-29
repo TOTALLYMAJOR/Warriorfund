@@ -17,6 +17,7 @@ export default function Privacy() {
         <h3>Temporary examples</h3>
         <p>Tool answers stay in this browser. They aren’t sent to the desktop software. Refresh to start again. Your browser may preserve a page when you go back.</p>
         <h3>Copies you choose to make</h3>
+        <p>Copy link and Share link use only the public agency address shown. The topic may be visible to others. Your answers and plan aren’t included. Your clipboard or sharing app may keep a copy.</p>
         <p>A download creates a file in your chosen location or Downloads folder. Printing may save a PDF or send a copy to a printer. Delete copies you no longer need on shared devices.</p>
       </section>
       <section className="panel stack">

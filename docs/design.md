@@ -1,5 +1,11 @@
 # Private web preview
 
+## Questions and public links
+
+December 28, 2026 · FIND. The owner requested conversation starters, acronym explanations, safe sharing and some animation. Keep the illustrated everyday-help direction. The first proof is a visitor reaching the housing phone number before opening a suggested question, reading a definition and copying just the public VA link. Use the same rows after next steps in the direct guide and near the source in individual tools.
+
+Use native disclosures, the existing icons and CSS. Open content gently and draw a check on a successful copy only. Respect reduced motion and keep the phone number still. Do not animate automatically, add a runtime, store answers or add a tracking service. Show the agency destination before any copy or share. A recipient may infer the topic. Offer manual selection without browser permissions. A cancelled share is not delivery. Physical devices and user comprehension remain separate reviews.
+
 ## Everyday help
 
 December 27, 2026 · HOME, FIND, QA. The owner found the landscape unclear for benefits help and chose illustrated everyday help with responsive WebP, a phone crop and a 4K-width option. The first scene shows a veteran and an adviser reading a letter. Use a home ramp, accessible van and family care on matching tools. Preserve the independent name pending brand review, the task-first order, the map below the choices, existing tool links and printable content. Keep artwork decorative, separate from readable controls. No new runtime, tracking, hosting or animation. Retain the prior landscape files for rollback.

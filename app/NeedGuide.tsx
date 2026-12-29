@@ -1,6 +1,7 @@
 'use client'
 
 import Disclosure from './Disclosure'
+import ProgramHelp from './ProgramHelp'
 
 import {useRef,useState} from 'react'
 import {ArrowLeft, ArrowRight, ArrowUpRight, Check, Compass, Phone, Printer, X} from 'lucide-react'
@@ -75,6 +76,7 @@ export function Answer({item,open,current,plan}:{item:Advice,open?:(topic:Topic)
       {item.id==='appeal'&&official('https://www.va.gov/decision-reviews/','Compare VA review options')}
       {(item.id==='bill'||item.id==='debt')&&official('https://www.va.gov/manage-va-debt/','Ask for help paying VA')}
       <p className="sourceNote">Reviewed Dec 16, 2026 · Verify with VA</p>
+      <ProgramHelp key={item.id} topic={item.id} name={item.title} url={url} context={'VA '+item.step+' '+item.summary}/>
       <p className="hidden print:block">{url}</p>
     </div>
     <div className="moreHelp">

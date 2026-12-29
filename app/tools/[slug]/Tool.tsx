@@ -3,6 +3,7 @@
 import {useEffect, useState} from 'react'
 import {Download, Printer, RotateCcw, ChevronDown, List, ArrowLeft, ArrowRight, LayoutGrid, X, ArrowDown, ArrowUp, ExternalLink, Check, CalendarDays, CircleDashed, Coins, ClipboardList, Wrench} from 'lucide-react'
 import Ridgeline from '../../Ridgeline'
+import ProgramHelp from '../../ProgramHelp'
 import {useResults} from '../../VisitEstimates'
 import {entries} from '../../../lib/discovery.mjs'
 import ActionPlan,{addTask,type Task} from '../../ActionPlan'
@@ -280,6 +281,7 @@ export default function Tool({slug}: {slug: Slug}) {
         <div id="tool-source" tabIndex={-1} className="border-t border-slate-200 pt-4 text-sm">
           <a href={url} target="_blank" rel="noopener noreferrer">VA · {source} <ExternalLink size={15} className="inline" aria-hidden/><span className="sr-only"> (opens in a new tab)</span></a>
           <p className="muted mt-2">{reviewed} Confirm eligibility with VA.</p>
+          <ProgramHelp key={url} topic={slug} name={source} url={url} context={'VA '+intro}/>
           <span className="hidden print:block break-all">{url}</span>
         </div>
       </section>

@@ -1,6 +1,7 @@
 'use client'
 
 import Disclosure from './Disclosure'
+import ProgramHelp from './ProgramHelp'
 import Monthly from './Monthly'
 import {support} from '../lib/support.mjs'
 
@@ -141,6 +142,8 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred,rel
     {value&&<p className="federalFine"><strong>{value.label}. </strong>{value.note}</p>}
     {canGuide&&<Monthly key={family.id+routeId} id={family.id} route={routeId}/>}
     {timing&&<p className="timingNote"><strong>Check timing. </strong>{timing}</p>}
+    <ProgramHelp topic={family.id} name={family.name} url={family.url}
+      context={[family.authority,family.question,family.unsure,detail?.value,detail?.documents].join(' ')}/>
     <p className="federalFine">Reviewed {asOf}. Only the agency can confirm eligibility, deadlines and availability.</p>
     {failed?<div role="alert">More details didn’t load. Use the official guidance above or <button onClick={()=>{
       setFailed(false)
