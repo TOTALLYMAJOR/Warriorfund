@@ -1,5 +1,25 @@
 .quickNav,.urgentTrigger,.visitTitle,.visitTitle button{display:flex;align-items:center}
 .quickNav{gap:clamp(10px,2.1cqi,32px)}
+.welcomeFlag{display:none;pointer-events:none;opacity:0}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  /* Share the existing gap. Neither adjacent control gives up any width. */
+  .siteHead .wrap.bar{column-gap:0}
+  .welcomeFlag{display:block;flex:1 0 6px;min-width:0;animation:flagFade 2.4s ease-in-out}
+  .welcomeFlag svg{display:block;width:min(76%,4.125rem);height:auto;margin:auto}
+  .welcomeFlag g path{animation:flagWave 2.4s linear}
+}
+@keyframes flagFade{
+  0%,100%{opacity:0}
+  18%,63%{opacity:.5}
+}
+/* Keep the blue field steady as the crest travels to the free edge. */
+@keyframes flagWave{
+  0%,100%{d:path("M0 0H79 C95 0 105 0 119 0 S145 0 159 0 S185 0 198 0")}
+  20%{d:path("M0 0H79 C95 0 105 -7 119 -6 S145 5 159 6 S185 3 198 0")}
+  40%{d:path("M0 0H79 C95 0 105 2 119 -1 S145 -9 159 -6 S185 7 198 9")}
+  60%{d:path("M0 0H79 C95 0 105 6 119 6 S145 -1 159 -5 S185 -9 198 -6")}
+  80%{d:path("M0 0H79 C95 0 105 0 119 1 S145 5 159 5 S185 -4 198 -6")}
+}
 .urgentTrigger{min-height:44px;gap:7px;color:#81401f;font-weight:750;font-size:.94rem;white-space:nowrap}
 .urgentTrigger:hover,.crisisChat:hover{text-decoration:underline;text-underline-offset:4px}
 .visitDialog{color:var(--ink);background:white;border:0;border-radius:1.375rem;padding:clamp(1.125rem,5cqi,2rem);width:min(28.75rem,92vw);max-height:88dvh;margin:auto;overflow:auto;overscroll-behavior:contain;line-height:1.5;box-shadow:0 1.25rem 4.6875rem #0b263e3d}

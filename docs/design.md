@@ -1,5 +1,11 @@
 # Private web preview
 
+## Flag on page load
+
+December 29, 2026 · HOME. The owner chose a small translucent American flag in the gap between Warriorfund and Urgent help. On a full page load the stars stay anchored while the stripes ripple once and fade completely. Fit the available width without changing either control. Do not repeat on focus, menu use or a guided jump.
+
+Use inline SVG and CSS in the shared header. This costs a little markup and a brief repaint of the stripes. No extra request, client code, new service, storage or sound. Keep the plain header for reduced motion, forced colors, print or missing animation support. Remove the decorative element and its styles to reverse the change. First proof is opening Urgent help by touch mid-wave and returning to the same button by keyboard. The owner requested publication on the existing production host. Preserve the free read-only beta scope, fresh checks and rollback.
+
 ## Suggested next step
 
 December 29, 2026 · FIND. The owner selected a brief automatic gold glow on one clear action, followed by a still text marker. Start only once the action is in view and the teal arrival cue has settled. Keep every link available immediately and leave focus and scrolling alone. First proof is Find shelter tonight. Its existing call link should light once, and the three housing choices on return should stay neutral.

@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [HOME] December 29, 2026 · [Flag on page load](docs/verification.md#flag-on-page-load) verified in a local read-only build from fa8c417 plus the header change. Urgent help opens mid-wave. Keep the prior deployment available and publish only the read-only package after fresh GitHub and Vercel checks. QA retains physical devices and screen readers. RELEASE retains general release.
+
 - [FIND] December 29, 2026 · [Suggested next step](docs/verification.md#suggested-next-step) verified locally from 87d7515. After a clear choice, one action lights once in view. Preserve the read-only beta and rollback after fresh GitHub and Vercel checks. QA retains device and screen reader work, SCORE retains observation with participants and RELEASE retains general release.
 
 - [FIND] December 29, 2026 · [Where I landed](docs/verification.md#where-i-landed) verified locally from df4ca65. Touch and keyboard jumps mark the destination and returns identify the original result. The owner authorized the free read-only beta after fresh GitHub and Vercel checks with rollback retained. QA keeps real device and screen reader checks, SCORE keeps participant observation and RELEASE keeps general release.

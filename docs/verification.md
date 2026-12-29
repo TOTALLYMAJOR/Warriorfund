@@ -1,5 +1,13 @@
 # Private preview verification
 
+## Flag on page load
+
+2026-12-29 [HOME] PASS — Urgent help opened by touch and keyboard during the wave and Escape returned focus to the button. Checked with node tests/flag.browser.mjs in Chrome on a local read-only production simulation from fa8c417 plus the header change.
+
+The test first found zero flags on the existing deployment. The candidate played one wave, faded completely and left no running flag animations. At 390 and 1440 CSS pixels the flag measured about 46 and 66 pixels wide. Header heights stayed at 71 and 85 pixels. The controls stayed still, all four telephone and text links remained available, and the flag fit the gap at nine widths from 320 to 3840. Reduced motion and forced colors kept the plain header.
+
+The initial server readiness check ran too early. The local demo also requested the excluded metrics route and timed out waiting for network idle. The read-only build disables that request. With the production host simulated over loopback, the public beta, suggested action and navigation checks passed unchanged. Only app/layout.tsx and app/visit.css differed in the 142-file public package. Browser emulation does not establish physical device, screen reader or participant acceptance.
+
 ## Suggested next step
 
 2026-12-29 [FIND] PASS — Local Chrome showed one suggested call after Find shelter tonight, waited for teal to end and kept the link and heading in place. Checked with node tests/next-step.browser.mjs on an isolated production build from 87d7515 plus the proposed changes.

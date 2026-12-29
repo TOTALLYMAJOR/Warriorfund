@@ -28,13 +28,29 @@ function Brand(){
    <path fill="#fff" d="m20 6 2.2 6 6.4.2-5.1 4 1.8 6.2-5.3-3.6-5.3 3.6 1.8-6.2-5.1-4 6.4-.2Z"/>
   </svg><span>Warrior<span>fund</span></span></a>
 }
+function WelcomeFlag(){
+ return <span className="welcomeFlag" aria-hidden="true">
+  <svg viewBox="0 -12 198 128" focusable="false">
+   <defs>
+    <pattern id="flagStars" patternUnits="userSpaceOnUse" x="6" y="1" width="12" height="12">
+     <path fill="white" d="M3 0 3.7 2.1H6L4.1 3.5 4.8 5.7 3 4.4 1.2 5.7 1.9 3.5 0 2.1H2.3Z M9 6 9.7 8.1H12L10.1 9.5 10.8 11.7 9 10.4 7.2 11.7 7.9 9.5 6 8.1H8.3Z"/>
+    </pattern>
+   </defs>
+   <g fill="none" stroke="#b32840" strokeWidth="8">
+    {[4,20,36,52,68,84,100].map(y=><path key={y} transform={`translate(0 ${y})`} d="M0 0H198"/>)}
+   </g>
+   <rect width="79" height="56" fill="#183c60"/>
+   <rect x="6" y="1" width="66" height="54" fill="url(#flagStars)"/>
+  </svg>
+ </span>
+}
 export default function Layout({children}:{children:React.ReactNode}){
  const beta=process.env.WF_PUBLIC_BETA==='1'
  return <html lang="en"><head>
    <style>{'@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}'}</style>
  </head><body>{!beta && <Metrics/>}
  <a href="#content" className="skip">Skip to content</a>
- <header className="siteHead"><div className="wrap bar"><Brand/><div className="quickNav"><UrgentHelp/><Navigation/></div></div></header>
+ <header className="siteHead"><div className="wrap bar"><Brand/><WelcomeFlag/><div className="quickNav"><UrgentHelp/><Navigation/></div></div></header>
  <main id="content"><VisitEstimates>{children}</VisitEstimates></main>
  <footer className="siteFoot"><div className="wrap">
   <div className="bar"><Brand/><nav aria-label="Footer"><a href="/resources">Resources</a><a href="/software">Software preview</a>{!beta && <Link href="/support" prefetch={false}>Support development</Link>}<a href="/privacy">Privacy</a></nav></div>
