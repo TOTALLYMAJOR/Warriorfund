@@ -1,4 +1,5 @@
 'use client'
+import {landOn} from './landing'
 
 import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,Download,Printer} from 'lucide-react'
@@ -37,7 +38,7 @@ export default function GrantGuide({auto=false}:{auto?:boolean}){
     edit({})
     submit(false)
     requestAnimationFrame(()=>{
-      heading.current?.focus({preventScroll:true})
+      landOn(heading.current,{preventScroll:true})
       heading.current?.scrollIntoView({block:'start'})
     })
   }
@@ -106,7 +107,7 @@ export default function GrantGuide({auto=false}:{auto?:boolean}){
       {canEnter&&<form className={styles.form} autoComplete="off" onSubmit={e=>{
         e.preventDefault()
         submit(true)
-        requestAnimationFrame(()=>document.getElementById(topic+'-result')?.focus())
+        requestAnimationFrame(()=>landOn(document.getElementById(topic+'-result')))
       }}>
         <h3>{auto?'Estimate VA support':'Estimate my project'}</h3>
         <p>{auto?'Use the itemized invoice. Enter dollars without commas and hours as decimals. Count each cost only once.':'Use verified figures in US dollars without commas. Leave unknowns blank. Exclude costs another program covers.'}</p>

@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [FIND] December 29, 2026 · [Where I landed](docs/verification.md#where-i-landed) verified locally from df4ca65. Touch and keyboard jumps mark the destination and returns identify the original result. The owner authorized the free read-only beta after fresh GitHub and Vercel checks with rollback retained. QA keeps real device and screen reader checks, SCORE keeps participant observation and RELEASE keeps general release.
+
 - [QA] December 28, 2026 · PR #5 at 1c925d7 passed domain-laws. The connected Git preview failed before Next started because it lacked hosted settings. [Simulated preview checks](docs/verification.md#connected-preview-build) verified the repair locally with private routes excluded and identical public data. Hold the separate read-only beta update until GitHub checks pass.
 
 - [FIND] December 28, 2026 · Verified locally from 3440874. Visitors can [open a question, read definitions and share the official link](docs/verification.md#program-help-and-sharing) after urgent contacts. Synthetic checks preserved the plan through a cancelled share. The owner authorized a separate candidate and a read-only beta update after exact-commit GitHub checks. QA retains physical devices and assistive technology, SCORE retains user observation and RELEASE retains general release.

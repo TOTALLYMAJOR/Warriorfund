@@ -1,5 +1,13 @@
 # Private preview verification
 
+## Where I landed
+
+2026-12-29 [FIND] PASS — In local Chrome, Back to results marked Find shelter tonight and kept the urgent contact available. Checked with node tests/navigation.browser.mjs on a production build from df4ca65 with the staged implementation, plus node tests/public-beta.browser.mjs against the separate simulated hosted build.
+
+At 360 CSS pixels the prior touch return focused the right card without a visible marker. The new 900 ms glow ended with the card at the same vertical position and no active animation. Moving focus cleared the marker. Reduced motion and forced colors used a still cue. Tests also covered keyboard focus, the filtered tile, the open benefit and scroll position, all nine section menus, View result and Edit, print, reload privacy and widths through 5120 CSS pixels. A wrong target, blocked contact or a glow during ordinary tabbing would fail this change.
+
+The benefit-help, federal, visit, discovery, housing, tools and outcomes browser suites passed on the local build before the glow edge refinement. Repeated navigation, capture and simulated public beta checks used the final styling. The hosted simulation checked keyboard urgent help, read-only requests and the corrections notice. GRAPH_COVERAGE_BLOCKED for graph-wide impact due to metadata drift. DIRECT_SOURCE_VERIFIED for scoped changes. Synthetic browser checks do not establish physical device or screen reader usability, participant acceptance, GitHub checks or deployment.
+
 ## Connected preview build
 
 2026-12-28 [QA] PASS — A simulated Git preview generated the two expected public files and built the guide without the API, owner, checkout or support routes. Checked with node --test tests/preview.test.mjs tests/hosted.test.mjs, node scripts/preview.mjs and node tests/public-beta.browser.mjs on an isolated local copy from 1c925d7.

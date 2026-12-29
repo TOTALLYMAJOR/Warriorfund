@@ -1,4 +1,5 @@
 'use client'
+import {landOn} from './landing'
 
 import Disclosure from './Disclosure'
 import ProgramHelp from './ProgramHelp'
@@ -59,7 +60,7 @@ function Plan({task,plan}:{task:PlanControls['items'][number],plan:PlanControls}
     <p>{current?'Changes also appear in your plan.':'Add this step to keep your checks while you explore.'} Leaving or reloading clears the plan.</p>
     {current&&<span className="savedStep" role="status">In your plan</span>}
     <div className="actions">
-      {current?<button className="btn" onClick={()=>document.getElementById('my-steps')?.focus()}>View my plan ({plan.items.length})</button>:
+      {current?<button className="btn" onClick={()=>landOn(document.getElementById('my-steps'))}>View my plan ({plan.items.length})</button>:
         <button className="btn" onClick={()=>plan.save(value)}>{saved?'Update my plan':'Add to my plan'}</button>}
       <button onClick={()=>window.print()}><Printer size={17} aria-hidden/> Print this step</button>
     </div>
@@ -78,7 +79,7 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred,rel
   const [offset,setOffset]=useState(0)
   function pageTo(start:number){
     setOffset(start)
-    requestAnimationFrame(()=>document.querySelector<HTMLButtonElement>('[data-related]')?.focus())
+    requestAnimationFrame(()=>landOn(document.querySelector<HTMLButtonElement>('[data-related]')))
   }
   const [routeId,pick]=useState(previous?.routeId??match.routeId??'')
   const immediate=family.priority==='Immediate'

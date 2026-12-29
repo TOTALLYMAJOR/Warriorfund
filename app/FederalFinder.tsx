@@ -1,4 +1,5 @@
 'use client'
+import {landOn} from './landing'
 
 import {outcomes} from '../lib/browseOutcomes'
 import styles from './browse.module.css'
@@ -139,7 +140,7 @@ function Trail({initial,plan,back,preferred=false}:{initial:Match,plan:PlanContr
   const [restored,restore]=useState<{routeId:string,choice:string}>()
   useEffect(()=>{
     const heading=document.querySelector<HTMLElement>('[data-family="'+selected.id+'"] h2')
-    heading?.focus({preventScroll:true})
+    landOn(heading,{preventScroll:true})
     heading?.scrollIntoView({block:'start'})
   },[selected.id])
   return <FederalDetail key={selected.id} plan={plan} family={index.get(selected.id)!} match={selected} asOf={catalog.asOf}
@@ -164,7 +165,7 @@ export function Picks({ids,plan,answers=[]}:Picks){
   return <div className="federal picks" ref={root}>
     {item?<Trail initial={item} plan={plan} back={()=>{
       pick(undefined)
-      requestAnimationFrame(()=>root.current?.querySelector<HTMLElement>('[data-pick="'+item.id+'"]')?.focus())
+      requestAnimationFrame(()=>landOn(root.current?.querySelector<HTMLElement>('[data-pick="'+item.id+'"]')))
     }}/>:ids.map((id,i)=>{
       const family=index.get(id)!
       return <div key={id}>
@@ -211,7 +212,7 @@ function QuickCheck({plan,exit}:{plan:PlanControls,exit:()=>void}){
   function step(next:string[]){
     expand(false)
     set(next)
-    requestAnimationFrame(()=>heading.current?.focus())
+    requestAnimationFrame(()=>landOn(heading.current))
   }
   const ids:string[]=shortlist(answers)
   const [expanded,expand]=useState(false)
@@ -299,7 +300,7 @@ function FederalList({matches,compact,select,expand,initial,secondary}:{
     {compact?<button className="moreFederal" onClick={expand}>Refine federal results <ArrowRight size={17} aria-hidden/></button>:
       matches.length>limit&&<button className="moreFederal" onClick={()=>{
         show(limit+batch)
-        requestAnimationFrame(()=>document.querySelector<HTMLElement>('[data-program="'+matches[limit].id+'"]')?.focus())
+        requestAnimationFrame(()=>landOn(document.querySelector<HTMLElement>('[data-program="'+matches[limit].id+'"]')))
       }}>Show more · {matches.length-limit} left <ChevronDown size={17} aria-hidden/></button>}
   </>
 }
@@ -338,12 +339,12 @@ function SearchReturn(){
   },[])
   return deep?<div className={styles.jump}>
     <button onClick={()=>{
-      document.querySelector<HTMLInputElement>('.search input')?.focus({preventScroll:true})
+      landOn(document.querySelector<HTMLInputElement>('.search input'),{preventScroll:true})
       window.scrollTo(0,0)
     }}>Back to search ↑</button>
     <button onClick={()=>{
       const filter=document.getElementById('benefit-need')
-      filter?.focus({preventScroll:true})
+      landOn(filter,{preventScroll:true})
       filter?.scrollIntoView({block:'center'})
     }}>Back to filters ↑</button>
   </div>:null
@@ -373,7 +374,7 @@ export function Browse({query,urgent,reset,plan,audience,prioritize}:{query:stri
     onClick={e=>{if(item)openTool(e,filters,'program-'+item.id,listY.current)}}>
     {item&&<Trail initial={item} plan={plan} back={()=>{
       pick(undefined)
-      requestAnimationFrame(()=>document.querySelector<HTMLElement>('[data-preview="'+item.id+'"] summary')?.focus())
+      requestAnimationFrame(()=>landOn(document.querySelector<HTMLElement>('[data-preview="'+item.id+'"] summary')))
     }}/>}
     <div hidden={!!item} className={styles.browse}>
       <h2 tabIndex={-1}>Explore all benefits</h2>
@@ -492,7 +493,7 @@ export default function FederalFinder({category,finding,explore,query,hits,compa
   function focus(selector='h2'){
     requestAnimationFrame(()=>{
       const el=root.current?.querySelector<HTMLElement>(selector)
-      el?.focus({preventScroll:true})
+      landOn(el,{preventScroll:true})
       if(selector==='h2')root.current?.scrollIntoView({block:'start'})
       else el?.scrollIntoView({block:'center'})
     })
@@ -522,7 +523,7 @@ export default function FederalFinder({category,finding,explore,query,hits,compa
     !searching&&checking?<QuickCheck plan={plan} exit={()=>{check(false);focus()}}/>:
     !searching&&!need?<ByNeed check={()=>{check(true);focus()}} choose={choose} notice={notice} show={show}/>:<>
       {(!compact&&!searching)&&<button className="backResults" onClick={()=>choose('')}><ArrowLeft size={17} aria-hidden/> All needs</button>}
-      {searching&&!compact&&<button className="editSearch" onClick={()=>document.querySelector<HTMLInputElement>('.search input')?.focus()}>Edit search · “{query.trim()}”</button>}
+      {searching&&!compact&&<button className="editSearch" onClick={()=>landOn(document.querySelector<HTMLInputElement>('.search input'))}>Edit search · “{query.trim()}”</button>}
       {!!topic&&!searching&&<p className="eyebrow">Step 2 · {topic.label}</p>}
       <h2 tabIndex={-1}>{compare?group.title:compact?'Related federal programs':topic?.label??(searching?'Federal results':'All federal programs')}</h2>
       {searching&&first?.priority==='Immediate'&&!compact&&<Contact family={first}/>}

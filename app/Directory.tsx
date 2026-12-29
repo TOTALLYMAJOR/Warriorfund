@@ -1,4 +1,5 @@
 'use client'
+import {landOn} from './landing'
 import {useState,useRef,useEffect} from 'react'
 import {ArrowRight, Plus, Minus, Search, X, BookOpen, Compass, Mail, Heart, BriefcaseBusiness, HeartPulse, HandHeart, Wallet, Users, FileCheck, Sparkles, LayoutGrid} from 'lucide-react'
 import ActionPlan,{addTask,type Task} from './ActionPlan'
@@ -84,7 +85,7 @@ export default function Directory({home=false}:{home?:boolean}){
  function focusResults(keepHeader=false){
    requestAnimationFrame(()=>{
      const heading=section.current?.querySelector<HTMLElement>('.needGuide h2, .headingRow:has(#results.sr-only) ~ .federal h2')??section.current?.querySelector<HTMLElement>('#results')
-     heading?.focus({preventScroll:true})
+     landOn(heading,{preventScroll:true})
      if(keepHeader)window.scrollTo(0,0)
      heading?.scrollIntoView({block:keepHeader?'nearest':'start'})
    })
@@ -112,7 +113,7 @@ export default function Directory({home=false}:{home?:boolean}){
    requestAnimationFrame(()=>{
      const target=returnTo?.current??ref.current
      if(!target)return
-     target.focus({preventScroll:true})
+     landOn(target,{preventScroll:true})
      // Leave room for the benefit text above the action to finish rendering.
      target.scrollIntoView({block:returnTo===changeAction||returnTo===trigger?'center':'nearest'})
    })
@@ -141,7 +142,7 @@ export default function Directory({home=false}:{home?:boolean}){
  <Search size={23} aria-hidden="true"/><input type="text" autoComplete="off" spellCheck={false} maxLength={160} ref={ref} value={q}
  onChange={e=>{setGuide(null);setQ(e.target.value)}} aria-label="Search benefits and tools" placeholder={home?'Try “rent help”':'Try “a van”'}/>
  {q&&<button type="button" aria-label="Clear search" onClick={()=>{setQ('');prioritize('');setGuide(null);ref.current?.focus()}}><X/></button>}<button type="submit" className="btn">Search</button></form>
- {!!plan.length&&<button className="planShortcut" onClick={()=>document.getElementById('my-steps')?.focus()}>My next steps ({plan.length}) <ArrowRight size={16} aria-hidden/></button>}
+ {!!plan.length&&<button className="planShortcut" onClick={()=>landOn(document.getElementById('my-steps'))}>My next steps ({plan.length}) <ArrowRight size={16} aria-hidden/></button>}
  {popular&&<div className="entryLinks">
    <button ref={guidedEntry} className="findFederal" onClick={find}><Compass aria-hidden/>Find my benefits</button>
    <button ref={browseEntry} className="browseFederal" onClick={explore}>Explore all benefits <ArrowRight aria-hidden/></button>
@@ -152,7 +153,7 @@ export default function Directory({home=false}:{home?:boolean}){
  {ideas?<div className="morePaths">
    <h2 id="hidden-ideas" tabIndex={-1}>Benefits you might miss</h2>
    <Picks ids={['M44','P04','M66']} plan={steps}/>
-   <button className="chooseGuide" onClick={()=>{setIdeas(false);suggestions.current?.focus()}}>Close suggestions</button>
+   <button className="chooseGuide" onClick={()=>{setIdeas(false);landOn(suggestions.current)}}>Close suggestions</button>
  </div>:<section className="lifeEvents" aria-labelledby="recent-change">
    <h2 id="recent-change">Start with your situation</h2>
    <div>{lifeEvents.map(({label,icon:Icon,ids},i)=>
@@ -174,7 +175,7 @@ export default function Directory({home=false}:{home?:boolean}){
      <button ref={trigger} className="btn chooseGuide" onClick={()=>open('start',trigger)}>Guide me <ArrowRight size={18} aria-hidden/></button>
    </div>
    <div className="moreOptions">
-     <button ref={suggestions} aria-expanded={ideas} onClick={()=>{setIdeas(!ideas);setEvent(undefined);if(!ideas)requestAnimationFrame(()=>document.getElementById('hidden-ideas')?.focus())}}><Sparkles aria-hidden/>Benefits you might miss <ArrowRight aria-hidden/></button>
+     <button ref={suggestions} aria-expanded={ideas} onClick={()=>{setIdeas(!ideas);setEvent(undefined);if(!ideas)requestAnimationFrame(()=>landOn(document.getElementById('hidden-ideas')))}}><Sparkles aria-hidden/>Benefits you might miss <ArrowRight aria-hidden/></button>
      <a href="/tools"><LayoutGrid aria-hidden/>Explore free tools <ArrowRight aria-hidden/></a>
    </div>
  </aside>
@@ -221,6 +222,6 @@ export default function Directory({home=false}:{home?:boolean}){
      <Explorer topics={entries.slice(0,4)}/>
    </div>
  </section>}
- {!!plan.length&&<ActionPlan items={plan} update={setPlan} done={()=>ref.current?.focus()}/>}
+ {!!plan.length&&<ActionPlan items={plan} update={setPlan} done={()=>landOn(ref.current)}/>}
  </>
 }

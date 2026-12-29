@@ -1,4 +1,5 @@
 'use client'
+import {landOn} from './landing'
 
 import Disclosure from './Disclosure'
 import ProgramHelp from './ProgramHelp'
@@ -46,7 +47,7 @@ function GuideAction({item,plan,url}:{item:Advice,plan:PlanControls,url:string})
   const saved=plan.items.some(t=>taskKey(t)===taskKey(task))
   return <>
     {saved&&<span className="savedStep" role="status"><Check size={17} aria-hidden/>In your plan</span>}
-    <button className="btn" onClick={()=>saved?document.getElementById('my-steps')?.focus():plan.save(task)}>
+    <button className="btn" onClick={()=>saved?landOn(document.getElementById('my-steps')):plan.save(task)}>
       {saved?'View my plan ('+plan.items.length+')':'Add to my plan'}
     </button>
   </>
@@ -106,7 +107,7 @@ export function NeedGuide({initial,close,embedded,find,plan}:{plan?:PlanControls
   function show(next?:Topic,item?:Advice){
     setTopic(next)
     setChoice(item)
-    requestAnimationFrame(()=>title.current?.focus())
+    requestAnimationFrame(()=>landOn(title.current))
   }
   const group=topic&&guides[topic]
   const featured=topic&&plan?illustrated[topic]??[]:[]
@@ -153,10 +154,10 @@ export function ToolGuide({slug}:{slug:string}){
   return <div className="toolGuide" ref={destination}>
     {open?<NeedGuide initial={topic} embedded={slug} close={()=>{
       setOpen(false)
-      requestAnimationFrame(()=>trigger.current?.focus())
+      requestAnimationFrame(()=>landOn(trigger.current))
     }}/>:<button className="guideShortcut" ref={trigger} onClick={()=>{
       setOpen(true)
-      requestAnimationFrame(()=>destination.current?.querySelector('h2')?.focus())
+      requestAnimationFrame(()=>landOn(destination.current?.querySelector('h2')))
     }}>
       <Compass size={24} aria-hidden/><span><strong>{label}</strong>{info}</span><ArrowRight size={19} aria-hidden/>
     </button>}

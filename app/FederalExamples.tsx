@@ -1,4 +1,5 @@
 'use client'
+import {landOn} from './landing'
 
 import Disclosure from './Disclosure'
 
@@ -65,7 +66,7 @@ export function OutcomeChoices({options,plan}:{
         </button>
       })}
     </div>
-    {!!plan.items.length&&<button className="btn outcomePlan" onClick={()=>document.getElementById('my-steps')?.focus()}>
+    {!!plan.items.length&&<button className="btn outcomePlan" onClick={()=>landOn(document.getElementById('my-steps'))}>
       View my plan ({plan.items.length}) <ArrowRight size={18} aria-hidden/>
     </button>}
   </section>
@@ -85,7 +86,7 @@ export function CaseStep({item,family,plan,asOf}:{
     <div className="actions">
       <a href={url} target="_blank" rel="noopener noreferrer">Official guidance <ArrowUpRight size={16} aria-hidden/>
         <span className="sr-only"> (opens in a new tab)</span></a>
-      <button className="btn secondary" onClick={()=>added?document.getElementById('my-steps')?.focus():
+      <button className="btn secondary" onClick={()=>added?landOn(document.getElementById('my-steps')):
         plan.save({family,asOf,text:step,url,example:{id,title}})}>
         {added?'View my plan':'Add this question'}
       </button>

@@ -20,6 +20,28 @@ a:hover,button:hover{text-decoration:underline}
 button,a,input,select,textarea{touch-action:manipulation}
 button{min-height:44px}
 :focus-visible{outline:3px solid #ab5214;outline-offset:4px}
+@media screen {
+  main [data-landed]:focus {box-shadow:0 0 0 4px #00806c25}
+  main :is(h1,h2)[data-landed]:focus {
+    border-radius:.3em;
+    text-decoration:underline .09em var(--green);
+    text-underline-offset:.18em;
+    box-shadow:none;
+  }
+  main [data-landed]:focus:not(:focus-visible,h1,h2,input) {
+    outline:2px solid var(--green);
+    outline-offset:2px;
+  }
+}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none) {
+  main [data-landed]:focus {animation:landingGlow .9s ease-out}
+  @keyframes landingGlow {
+    0%,15% {box-shadow:0 0 1rem .3rem #0b8a7240,inset 0 0 2rem .4rem #27c3a42b}
+  }
+}
+@media screen and (forced-colors:active) {
+  main [data-landed]:focus {outline:3px solid Highlight!important;outline-offset:3px}
+}
 .skip{position:fixed;top:-100px;left:10px;z-index:50;padding:12px;background:white}
 .skip:focus{top:8px}
 svg{flex:none}p{color:var(--body)}h1,h2,h3,h4{color:var(--ink);line-height:1.17;font-weight:700;letter-spacing:-.025em;text-wrap:balance}

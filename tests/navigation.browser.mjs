@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 import {entries} from '../lib/discovery.mjs'
 
-const baseURL='http://127.0.0.1:'+(process.env.PORT||'3187')
+const baseURL=process.argv.includes('--live')?'https://financialcopilot.mbmapps.com':'http://127.0.0.1:'+(process.env.PORT||'3187')
 const browser=await chromium.launch({channel:'chrome'})
 try {
   const p=await browser.newPage({baseURL,viewport:{width:360,height:800},hasTouch:true,reducedMotion:'reduce'})
@@ -16,6 +16,36 @@ try {
   const back=p.getByRole('link',{name:'Back to my results'})
   const search=p.getByRole('textbox',{name:'Search benefits and tools'})
   const width=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  async function landed(target,motion=false){
+    await p.locator('[data-landed]:focus').waitFor()
+    assert.equal(await p.locator('[data-landed]').count(),1)
+    const cue=await target.evaluate(el=>{
+      const css=getComputedStyle(el)
+      const box=el.getBoundingClientRect()
+      return {focused:el===document.activeElement,visible:box.top<innerHeight&&box.bottom>0,
+        marked:el.matches('h1,h2')?css.textDecorationLine.includes('underline'):css.boxShadow!=='none'||css.outlineStyle==='solid',
+        glow:css.animationName==='landingGlow'}
+    })
+    assert.deepEqual(cue,{focused:true,visible:true,marked:true,glow:motion})
+    await width()
+  }
+  for(const motion of [true,false]){
+    await p.emulateMedia({reducedMotion:motion?'no-preference':'reduce'})
+    await p.goto('/',{waitUntil:'networkidle'})
+    await search.tap()
+    assert.equal(await p.locator('[data-landed]').count(),0)
+    await button('Find my benefits').tap()
+    await p.getByRole('button',{name:/^Housing/}).first().tap()
+    const shelter=p.getByRole('button',{name:/^Find shelter tonight/}).first()
+    await shelter.tap()
+    await landed(p.locator('[data-family="H02"] h2'),motion)
+    await p.locator('[data-family="H02"] a[href="tel:8774243838"]').click({trial:true})
+    await button('Back to results').tap()
+    await landed(shelter,motion)
+    await p.keyboard.press('Tab')
+    assert.equal(await p.locator('[data-landed]').count(),0)
+    assert.ok(await p.locator(':focus-visible').count())
+  }
   await p.goto('/tools',{waitUntil:'networkidle'})
   await button('Vehicles').tap()
   await search.fill('canaryzz')
@@ -29,6 +59,7 @@ try {
   assert.equal(p.url(),baseURL+'/tools/purchase')
   await back.press('Enter')
   await p.locator('a.tile:focus').waitFor()
+  await landed(tile)
   assert.equal(await tile.evaluate(el=>el===document.activeElement),true)
   assert.equal(await search.inputValue(),'van')
   await button('Remove Vehicles filter').tap()
@@ -60,6 +91,7 @@ try {
   await p.emulateMedia({media:'screen'})
   await back.tap()
   await estimate.locator('a:focus').waitFor()
+  await landed(link)
   assert.equal(await need.inputValue(),'housing')
   assert.equal(await role.inputValue(),'service')
   assert.equal(await estimate.evaluate(el=>el.open),true)
@@ -69,6 +101,15 @@ try {
   await back.waitFor()
   await p.reload({waitUntil:'networkidle'})
   assert.equal(await back.count(),0)
+  await p.goto('/tools/purchase',{waitUntil:'networkidle'})
+  await p.locator('a.jump[href="#result"]').press('Enter')
+  await landed(p.locator('#result'))
+  await p.locator('a.jump[href="#inputs"]').tap()
+  await landed(p.locator('#inputs'))
+  await p.emulateMedia({forcedColors:'active',reducedMotion:'no-preference'})
+  await p.locator('a.jump[href="#result"]').press('Enter')
+  await landed(p.locator('#result'))
+  await p.emulateMedia({forcedColors:'none',reducedMotion:'reduce'})
   for(const [slug] of entries){
     await p.goto('/tools/'+slug)
     const nav=p.getByRole('navigation',{name:'In this tool'})
@@ -82,6 +123,7 @@ try {
       const id=(await links.nth(i).getAttribute('href')).slice(1)
       await links.nth(i).press('Enter')
       await p.locator('#'+id+':focus').waitFor()
+      await landed(p.locator('#'+id))
       assert.ok(await p.locator('#'+id).isVisible())
       assert.equal(await links.count(),0)
       assert.equal(p.url(),baseURL+'/tools/'+slug)

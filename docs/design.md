@@ -1,5 +1,11 @@
 # Private web preview
 
+## Where I landed
+
+December 29, 2026 · FIND. The owner chose to illuminate the destination after explicit jumps and returns. Reuse existing focus targets with a brief teal glow that settles into a marker until focus moves. Ordinary taps, typing and tabbing keep their usual feedback. Keep the keyboard outline, skip animation for reduced motion and provide a system outline in forced colors. Preserve the current scroll position on a return and keep urgent contacts unobstructed.
+
+First proof on a narrow screen is Find my benefits → Housing → Find shelter tonight → Back to results. Only the original result should light up. Use the same cue for section jumps and returning to a filtered directory. Handling these actions explicitly costs more wiring and testing than styling every focused element. No new assets, services, persisted data or ongoing animation. Existing links and focus styles remain usable without the enhancement. Restore the existing focus calls to reverse it. The owner authorized a free read-only beta update after fresh GitHub and Vercel checks, with rollback retained.
+
 ## Questions and public links
 
 December 28, 2026 · FIND. The owner requested conversation starters, acronym explanations, safe sharing and some animation. Keep the illustrated everyday-help direction. The first proof is a visitor reaching the housing phone number before opening a suggested question, reading a definition and copying just the public VA link. Use the same rows after next steps in the direct guide and near the source in individual tools.

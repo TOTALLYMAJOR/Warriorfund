@@ -1,4 +1,5 @@
 'use client'
+import {landOn} from './landing'
 
 import {createContext,useContext,useEffect,useRef,useState,type ReactNode} from 'react'
 import {usePathname} from 'next/navigation'
@@ -103,7 +104,7 @@ export default function VisitEstimates({children}:{children:ReactNode}){
           if(row instanceof HTMLDetailsElement)row.open=true
         }
         const target=document.getElementById(previous.focus)??content.querySelector<HTMLElement>('#results')
-        target?.focus({preventScroll:true})
+        landOn(target,{preventScroll:true})
         window.scrollTo(0,previous.y)
         const box=target?.getBoundingClientRect()
         if(box&&(box.top<0||box.bottom>window.innerHeight))target?.scrollIntoView({block:'center'})
@@ -115,7 +116,7 @@ export default function VisitEstimates({children}:{children:ReactNode}){
       const target=content.querySelector<HTMLElement>(guide?location.hash.replace('-guide','-question'):'h1')
       if(!target)return false
       target.tabIndex=-1
-      target.focus({preventScroll:true})
+      landOn(target,{preventScroll:true})
       if(guide)target.scrollIntoView({block:'start'})
       else window.scrollTo(0,0)
       return true

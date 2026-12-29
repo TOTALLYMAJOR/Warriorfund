@@ -1,4 +1,5 @@
 'use client'
+import {landOn} from '../../landing'
 
 import {useEffect, useState} from 'react'
 import {Download, Printer, RotateCcw, ChevronDown, List, ArrowLeft, ArrowRight, LayoutGrid, X, ArrowDown, ArrowUp, ExternalLink, Check, CalendarDays, CircleDashed, Coins, ClipboardList, Wrench} from 'lucide-react'
@@ -176,7 +177,7 @@ export default function Tool({slug}: {slug: Slug}) {
           event.currentTarget.closest('details')!.open=false
           const records=target.closest('details')
           if(records)records.open=true
-          target.focus({preventScroll:true})
+          landOn(target,{preventScroll:true})
           target.scrollIntoView({block:'start'})
         }}>{label}<ArrowDown size={16} aria-hidden/></a>)}</div>
       </details>
@@ -243,8 +244,10 @@ export default function Tool({slug}: {slug: Slug}) {
             const field=event.currentTarget.closest('section')?.querySelector<HTMLInputElement>('input[aria-invalid=true]')
             if(field){
               event.preventDefault()
-              field.focus({preventScroll:true})
+              landOn(field,{preventScroll:true})
               field.scrollIntoView({block:'center'})
+            }else if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
+              landOn(document.getElementById('result'),{preventScroll:true})
             }
           }}>{invalid?<>Fix entry <ArrowUp size={17} aria-hidden/></>:<>View result <ArrowDown size={17} aria-hidden/></>}</a>
           <button type="button" className="btn secondary" onClick={reset}><RotateCcw size={17} aria-hidden/>{guide ? 'Reset checklist' : 'Reset example'}</button>
@@ -253,7 +256,10 @@ export default function Tool({slug}: {slug: Slug}) {
       </section>
       <section className="panel stack outcome" id="result" tabIndex={-1} aria-label="Planning result">
         <div className="stage"><p className="eyebrow">Free result</p>
-          <a href="#inputs" className="jump">Edit <ArrowUp size={16} aria-hidden/></a>
+          <a href="#inputs" className="jump" onClick={event=>{
+            if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)
+              landOn(document.getElementById('inputs'),{preventScroll:true})
+          }}>Edit <ArrowUp size={16} aria-hidden/></a>
         </div>
         <h2>{headline}</h2>
         <div aria-live="polite" aria-atomic="true" className="stack">
@@ -291,7 +297,7 @@ export default function Tool({slug}: {slug: Slug}) {
       <h2 tabIndex={-1} id="tool-ideas">Other benefits to explore</h2>
       <Picks ids={bundles[slug]} plan={{items:tasks,save:task=>update(items=>addTask(items,task))}}/>
     </section>}
-    {!!tasks.length&&<ActionPlan items={tasks} update={update} done={()=>document.getElementById('tool-ideas')?.focus()}/>}
+    {!!tasks.length&&<ActionPlan items={tasks} update={update} done={()=>landOn(document.getElementById('tool-ideas'))}/>}
     <div className="actions mt-6 print:hidden">
       {purchase && <a href="/tools/auto">Check vehicle timing</a>}
       {slug==='auto' && <a href="/tools/purchase">Compare vehicle quotes</a>}
