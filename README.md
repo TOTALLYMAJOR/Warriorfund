@@ -52,6 +52,8 @@ Checkout defaults to mock locally. CHECKOUT_MODE=disabled turns orders off. Othe
 
 ## Read-only public beta
 
+The connected Git preview runs `node scripts/preview.mjs` through `vercel.json`. It checks for this repository and the Vercel preview environment, regenerates the public catalog and temporarily sets aside the excluded routes in its disposable build directory. The hosted flags apply only to the build. A successful preview build does not authorize access or publication. Keep the preview protected. The public package omits both the preview command and its configuration.
+
 The owner approved a public, read-only Warriorfund beta only on financialcopilot.mbmapps.com in the separate mbmapps/warriorfund-financialcopilot project. Use WF_SITE_HOST=financialcopilot.mbmapps.com, WF_PUBLIC_BETA=1, WF_HOSTED=1 and CHECKOUT_MODE=disabled for the production build and runtime. Do not configure a preview digest there. The original private deployment keeps its login and hostname. Never enable the beta flag there.
 
 Regenerate the two reviewed lib/federal-*.generated.json projections from the clean commit with node scripts/federal-web.mjs and verify them with npm run laws. Include only those generated files alongside the archive described below, also excluding app/checkout and app/support. Omit research and scripts. Install with npm ci --ignore-scripts --no-audit --no-fund and build with next build --webpack.

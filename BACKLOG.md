@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [QA] December 28, 2026 · PR #5 at 1c925d7 passed domain-laws. The connected Git preview failed before Next started because it lacked hosted settings. [Simulated preview checks](docs/verification.md#connected-preview-build) verified the repair locally with private routes excluded and identical public data. Hold the separate read-only beta update until GitHub checks pass.
+
 - [FIND] December 28, 2026 · Verified locally from 3440874. Visitors can [open a question, read definitions and share the official link](docs/verification.md#program-help-and-sharing) after urgent contacts. Synthetic checks preserved the plan through a cancelled share. The owner authorized a separate candidate and a read-only beta update after exact-commit GitHub checks. QA retains physical devices and assistive technology, SCORE retains user observation and RELEASE retains general release.
 
 - [QA] December 27, 2026 · See the [free beta review](docs/verification.md#free-beta-release-review) for the new illustrations, housing search, correction address and device checks. The owner confirmed the inbox and authorized a separate candidate push and a beta update after GitHub checks pass. RELEASE retains policy and brand acceptance. QA retains physical devices and screen readers. SCORE retains independent feedback. The older deployment remains the rollback target.

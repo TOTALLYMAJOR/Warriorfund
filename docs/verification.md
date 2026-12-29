@@ -1,5 +1,13 @@
 # Private preview verification
 
+## Connected preview build
+
+2026-12-28 [QA] PASS — A simulated Git preview generated the two expected public files and built the guide without the API, owner, checkout or support routes. Checked with node --test tests/preview.test.mjs tests/hosted.test.mjs, node scripts/preview.mjs and node tests/public-beta.browser.mjs on an isolated local copy from 1c925d7.
+
+GitHub’s domain-laws check passed at 1c925d7. The Git-connected Vercel check failed loading next.config.mjs because the production settings were unavailable. The two generated files are also absent in Git. Separately, Vercel built the 140-file public archive with preview-only build settings. That build did not clear the failed Git check. Sourcery skipped this private repository.
+
+The simulated build produced identical web projections to the reviewed public archive. The script restored the excluded sources after compilation. The Git preview command is deliberately excluded from the public archive. Verify the new commit on GitHub and the public hostname separately.
+
 ## Program help and sharing
 
 2026-12-28 [FIND] PASS — The housing phone link stayed ahead of the call prompt, the housing and insurance tools explained their abbreviations and copying or sharing included only the public agency address. Checked with node tests/benefit-help.browser.mjs on the isolated local production build at 360 and 1440 CSS pixels.
