@@ -8,13 +8,14 @@ import {isSlug,topics} from '../lib/benefitsData'
 import {ArrowRight,Calculator,X} from 'lucide-react'
 import {categories,labels,overlap,saveEstimate} from '../lib/summary.mjs'
 import useLocalDay from './useLocalDay'
+import type {Match} from './federal'
 import styles from './summary.module.css'
 
 type Row={id:string,cents:number,day:string}
 type Filters={
-  query:string,category?:string,audience?:string,
+  query:string,category?:string,audience?:string,trail?:Match[],
   browse?:{need:string,held:boolean},
-  finder?:{finding:boolean,need:string,guardedOnly:boolean,goal:string,moreResults:boolean,shown:number}
+  finder?:{finding:boolean,need:string,guardedOnly:boolean,goal:string,moreResults:boolean,shown:number,pointer:string}
 }
 type ReturnPoint=Filters&{path:string,y:number,focus:string,expanded:string[]}
 type Visit={day:string,rows:Row[],show:()=>void,save:(id:string,cents:number)=>void,previous?:ReturnPoint,remember:(point:ReturnPoint)=>void}
@@ -28,6 +29,9 @@ export function useResults(){
     const link=event.target instanceof Element?event.target.closest('a'):null
     if(!link||link.target||link.origin!==location.origin||link.search||!isSlug(toolName(link.pathname)))return
     event.preventDefault()
+    // pushState updates the URL before React replaces the directory. Ignore
+    // a second activation of the old link without letting the browser follow it.
+    if(isSlug(toolName(location.pathname)))return
     const expanded=Array.from(document.querySelectorAll<HTMLDetailsElement>('#browse-list details[open]'),row=>row.id)
     visit.remember({...filters,path:location.pathname,y,focus,expanded})
     move(link.pathname+link.hash)
@@ -102,6 +106,11 @@ export default function VisitEstimates({children}:{children:ReactNode}){
         for(const id of previous.expanded){
           const row=document.getElementById(id)
           if(row instanceof HTMLDetailsElement)row.open=true
+        }
+        // An open guide manages its own heading focus and scroll in Trail.
+        if(previous.trail?.length&&content.querySelector('.federalDetail')){
+          remember(undefined)
+          return true
         }
         const target=document.getElementById(previous.focus)??content.querySelector<HTMLElement>('#results')
         landOn(target,{preventScroll:true})

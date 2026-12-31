@@ -1,5 +1,7 @@
 # Web application acceptance backlog
 
+- [FIND] December 31, 2026 · [Return to an open benefit](docs/verification.md#return-to-an-open-benefit). Repeated activation should open one tool and keep the original directory. Returning from an estimate should reopen the selected guide with focus, retain the search and filters, and leave no saved answers after reload.
+
 - [HOME] December 29, 2026 · [Full-width flag](docs/design.md#full-width-flag). Extend the wave to both edges of the header and preserve the position and immediate use of the brand, Urgent help and navigation. [Browser checks](docs/verification.md#full-width-flag).
 
 - [HOME] December 29, 2026 · [Flag on page load](docs/verification.md#flag-on-page-load) verified in a local read-only build from fa8c417 plus the header change. Urgent help opens mid-wave. Keep the prior deployment available and publish only the read-only package after fresh GitHub and Vercel checks. QA retains physical devices and screen readers. RELEASE retains general release.

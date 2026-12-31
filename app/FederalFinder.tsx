@@ -133,9 +133,14 @@ export const previewLabels:Record<string,string>={
   H46:'Home changes',M57:'Caregiver breaks',M44:'Travel costs',V05:'Driver training',
   I04:'Life coverage',T06:'Transition care',S06:'Adaptive gear',M47:'Rides to care'
 }
-function Trail({initial,plan,back,preferred=false}:{initial:Match,plan:PlanControls,back:()=>void,preferred?:boolean}){
-  const [selected,select]=useState(initial)
-  const [history,remember]=useState<{match:Match,routeId:string,choice:string}[]>([])
+function Trail({initial,plan,back,preferred=false,resume,onTool}:{
+  initial:Match,plan:PlanControls,back:()=>void,preferred?:boolean,
+  resume?:Match[],onTool?:(event:React.MouseEvent,trail:Match[])=>void
+}){
+  // A tool round trip keeps the program sequence, without copying form answers.
+  const [selected,select]=useState(resume?.at(-1)??initial)
+  const [history,remember]=useState<{match:Match,routeId:string,choice:string}[]>(()=>
+    resume?.slice(0,-1).map(match=>({match,routeId:match.routeId??'',choice:''}))??[])
   const original=history.at(-1)
   const [restored,restore]=useState<{routeId:string,choice:string}>()
   useEffect(()=>{
@@ -144,6 +149,7 @@ function Trail({initial,plan,back,preferred=false}:{initial:Match,plan:PlanContr
     heading?.scrollIntoView({block:'start'})
   },[selected.id])
   return <FederalDetail key={selected.id} plan={plan} family={index.get(selected.id)!} match={selected} asOf={catalog.asOf}
+      onTool={e=>onTool?.(e,[...history.map(entry=>entry.match),selected])}
       preferred={preferred&&!original}
       related={relatedPrograms(index.get(selected.id)!,families).map(({id,reason}:{id:string,reason:string})=>({program:index.get(id)!,reason}))} previous={restored}
       compare={(other,routeId,choice,reason)=>{
@@ -355,14 +361,18 @@ export function Browse({query,urgent,reset,plan,audience,prioritize}:{query:stri
   const listY=useRef(0)
   const [need,setNeed]=useState(previous?.browse?.need??'')
   const [held,filter]=useState(previous?.browse?.held??false)
-  const [item,pick]=useState<Match>()
+  const [item,pick]=useState<Match|undefined>(previous?.trail?.[0])
+  const lastQuery=useRef(query)
   const matches:Match[]=matchFamilies(families,{query,need:need||undefined,audience,guardedOnly:held})
   const phrase=query.trim().toLowerCase()
   const included=new Set(matches.map(m=>m.id))
   const extra:Match[]=phrase.length>=3?matchFamilies(families,{need:need||undefined,audience,guardedOnly:held}):[]
   const rows=matches.concat(extra.filter(m=>!included.has(m.id)&&outcomes[m.id].toLowerCase().includes(phrase)))
   const flags=rows.filter(m=>index.get(m.id)?.warning).length
-  useEffect(()=>{pick(undefined)},[query])
+  useEffect(()=>{
+    if(lastQuery.current!==query)pick(undefined)
+    lastQuery.current=query
+  },[query])
   function clear(){
     setNeed('')
     filter(false)
@@ -370,9 +380,10 @@ export function Browse({query,urgent,reset,plan,audience,prioritize}:{query:stri
     reset()
   }
   const filters={query,audience,browse:{need,held}}
-  return <section className="federal" aria-label="Explore all benefits"
-    onClick={e=>{if(item)openTool(e,filters,'program-'+item.id,listY.current)}}>
-    {item&&<Trail initial={item} plan={plan} back={()=>{
+  return <section className="federal" aria-label="Explore all benefits">
+    {item&&<Trail initial={item} plan={plan} resume={previous?.trail}
+      onTool={(e,trail)=>openTool(e,{...filters,trail},'program-'+item.id,listY.current)}
+      back={()=>{
       pick(undefined)
       requestAnimationFrame(()=>landOn(document.querySelector<HTMLElement>('[data-preview="'+item.id+'"] summary')))
     }}/>}
@@ -462,10 +473,10 @@ export default function FederalFinder({category,finding,explore,query,hits,compa
   const listY=useRef(0)
   const [need,setNeed]=useState(from?.need??'')
   const [guardedOnly,limit]=useState(from?.guardedOnly??false)
-  const [selected,select]=useState<Match>()
+  const [selected,select]=useState<Match|undefined>(previous?.trail?.[0])
   const [moreResults,setMoreResults]=useState(from?.moreResults??false)
   const [goal,requestGoal]=useState(from?.goal??'')
-  const pointer=useRef('')
+  const pointer=useRef(from?.pointer??'')
   const shown=useRef(from?.shown??3)
   const root=useRef<HTMLElement>(null)
   const topic=needs.find(n=>n.id===need)
@@ -508,12 +519,11 @@ export default function FederalFinder({category,finding,explore,query,hits,compa
     focus()
   }
   return <section className="federal" ref={root} aria-label="Federal benefits"
-    onClickCapture={()=>{if(!selected)listY.current=window.scrollY}}
-    onClick={e=>{
-      if(selected)openTool(e,{query,category,audience,finder:{finding,need,guardedOnly,goal,moreResults,shown:shown.current}},
-        'match-'+selected.id,listY.current)
-    }}>
-    {selected?<Trail initial={selected} plan={plan}
+    onClickCapture={()=>{if(!selected)listY.current=window.scrollY}}>
+    {selected?<Trail initial={selected} plan={plan} resume={previous?.trail}
+      onTool={(e,trail)=>openTool(e,{query,category,audience,trail,
+        finder:{finding,need,guardedOnly,goal,moreResults,shown:shown.current,pointer:pointer.current}},
+        'match-'+selected.id,listY.current)}
       preferred={(featured?.id==='care-at-home'&&selected.id==='C07')||selected.id===priority?.[0]}
       back={()=>{
         select(undefined)

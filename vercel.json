@@ -1,3 +1,6 @@
 {
-  "buildCommand": "node scripts/preview.mjs"
+  "buildCommand": "node scripts/preview.mjs",
+  "git": {
+    "deploymentEnabled": { "main": false }
+  }
 }

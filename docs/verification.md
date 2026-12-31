@@ -1,5 +1,13 @@
 # Private preview verification
 
+## Return to an open benefit
+
+2026-12-31 [FIND] PASS — A double-click opened one estimate and kept the filtered directory as the return destination. Returning from a guide reopened the guide and focused its heading. Checked with node tests/navigation.browser.mjs in Chrome on a local read-only build from a436eaf plus the navigation changes.
+
+On the prior public build, a double-click changed the return address from / to /tools/housing. Returning from the HISA guide also closed it. The new tests check a single history entry, Housing and Service member filters, the expanded row and its focus, guide returns from browse and search, the related-program sequence, the separate Back to results action, and clearing visit state on reload. A first test run sent Enter before the search focus change settled. The test now waits for the results heading.
+
+At 360 CSS pixels the keyboard and touch checks passed. A separate desktop check returned to the HISA guide and its expanded row. A related-program check initially returned to HISA instead of the housing grant selected next. The final test goes back from the estimate to the grant, from the grant to HISA, then to the original result. The public beta, next-step and flag browser checks passed on the same loopback build. The preview test checks that only main skips automated Git deployment. The 142-file production package differs from the previous package only in app/FederalDetail.tsx, app/FederalFinder.tsx and app/VisitEstimates.tsx. These are local checks. Physical devices, screen readers and user observation remain separate.
+
 ## Full-width flag
 
 2026-12-29 [HOME] PASS — The flag filled the header at nine widths from 320 to 3840 CSS pixels and Urgent help opened during the wave by touch and keyboard. Checked with node tests/flag.browser.mjs in Chrome on a local read-only production build from 887748c plus the header changes.

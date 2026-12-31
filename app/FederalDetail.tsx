@@ -71,7 +71,8 @@ function Plan({task,plan}:{task:PlanControls['items'][number],plan:PlanControls}
 }
 
 const responses=[['yes','Yes'],['no','No'],['unsure','Not sure'],['skip','Skip']]
-export default function FederalDetail({family,match,asOf,back,plan,preferred,related,compare,returnTo,previous}:{
+export default function FederalDetail({family,match,asOf,back,plan,preferred,related,compare,returnTo,previous,onTool}:{
+  onTool?:React.MouseEventHandler<HTMLAnchorElement>
   family:Family,match:Match,asOf:string,back:()=>void,plan:PlanControls,preferred:boolean,
   related:{program:Family,reason:string}[],compare:(other:Family,routeId:string,choice:string,reason:string)=>void,returnTo?:()=>void,previous?:{routeId:string,choice:string}
 }){
@@ -129,7 +130,7 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred,rel
     <p className="eyebrow">{family.authority} · {family.id}</p>
     <h2 tabIndex={-1}>{family.name}</h2>
     {!family.warning&&<Disclosure id={family.id} route={routeId} detail/>}
-    {['H41','H42','H43','H46','H47'].includes(family.id)&&<a className="btn secondary print:hidden" href="/tools/housing#housing-guide">Explore housing options and estimates</a>}
+    {['H41','H42','H43','H46','H47'].includes(family.id)&&<a onClick={onTool} className="btn secondary print:hidden" href="/tools/housing#housing-guide">Explore housing options and estimates</a>}
     {immediate&&<Contact family={family} selected/>}
     <Warning family={family}/>
     {family.warning&&<Disclosure id={family.id}/>}
@@ -144,7 +145,7 @@ export default function FederalDetail({family,match,asOf,back,plan,preferred,rel
       <p className="printSource">{step.url}</p>
     </div>}
     {family.warning&&<Disclosure id={family.id} detail noteOnly/>}
-    {['V01','V03'].includes(family.id)&&<a className="btn secondary print:hidden" href="/tools/auto#vehicle-guide">Check vehicle and equipment estimates</a>}
+    {['V01','V03'].includes(family.id)&&<a onClick={onTool} className="btn secondary print:hidden" href="/tools/auto#vehicle-guide">Check vehicle and equipment estimates</a>}
     {value&&<p className="federalFine"><strong>{value.label}. </strong>{value.note}</p>}
     {canGuide&&<Monthly key={family.id+routeId} id={family.id} route={routeId}/>}
     {timing&&<p className="timingNote"><strong>Check timing. </strong>{timing}</p>}
