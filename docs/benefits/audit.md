@@ -66,3 +66,31 @@ Use fictional prompts with consent. Let participants choose their device and pre
 | “Someone asked about DIC. Prepare a page they can take away.” | Reaches survivor help, names the right contact and prints no personal details. |
 
 **Proposed gate.** Run the same tasks on current and revised designs with order balanced. Log anonymous task, first destination, wrong turns, assistance needed, elapsed time and how the person describes the next step. Record an opt-out separately. Seek at least four unaided completions in five attempts per task and zero dangerous misunderstandings. Repeat failed tasks after changes with fresh participants. Small samples guide iteration only. Owner sign-off, accredited review, observed user success and release approval remain separate.
+
+## Uncoached discovery walkthrough
+
+**Prepared December 26, 2026. No participant results yet.** Use this module with the proposed session above to decide whether the three home choices need clearer wording. The [local browser checks](../verification.md#discovery-entry-and-return) establish reachable destinations. Only participants can tell us what they expected.
+
+### Read aloud
+
+“We're testing this guide. Please use only the made-up situation I give you. You can stop or skip a task. Please point out any contact you would use without calling, sending a message or entering personal information. May I take anonymous notes?”
+
+After consent, start at home in a fresh visit. Present one task at a time and rotate the order across sessions. Keep the observation column out of view.
+
+| Fictional task | Watch for without prompting |
+| --- | --- |
+| “You have somewhere safe to sleep tonight, but next month's rent is going to be a problem. Where would you start?” | Can a veteran find rent support, point to a contact and explain what still needs confirmation? Record whether they end up looking at home modifications instead. |
+| “You need someone to cover care for an afternoon. Find an option and keep the next step handy.” | Can a caregiver locate respite care, describe who to ask and save the step? Record any belief that a stipend application is required. |
+| “You drive a veteran to appointments. You want to see what else might help without answering questions. Show me what you would check.” | Do they find travel assistance, recognize what needs confirmation and distinguish a short list of suggestions from the wider directory? |
+
+Allow search and any other route. Record the first choice before asking “What did you expect to happen?” If the person gets stuck, ask “What would you try next?” Log intervention separately. Do not count a coached result as unaided. After the caregiver task ask “Can you look at another option, then show me the step you kept?” Stay in the same visit for this follow-up. End with “What would you do next, and who decides?” Then ask them to describe the differences between the three home choices in their own words.
+
+### Record and decide
+
+Use one row per attempt in private, consented notes. Keep names, personal stories, contact details and recordings out of the repository.
+
+| Build and input method | Task and order | First choice and expectation | Wrong turns and recovery | Unaided, assisted, stopped or skipped | Time and next step in their words | Harmful misunderstanding |
+| --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | |
+
+Report first-choice understanding separately from completion. Someone can succeed through search without understanding the three labels. Flag any unsafe interpretation immediately. Repeated mismatches inform FIND wording or HOME hierarchy. Lost focus or steps go to QA with a reproduction. Record aggregate observations and remaining gaps in [verification](../verification.md), then apply the existing proposed gate to each task. Keep SCORE and RELEASE independent.

@@ -1,4 +1,5 @@
 'use client'
+import {landOn} from './landing'
 
 import useLocalDay from './useLocalDay'
 import {applies,published} from '../lib/financial.mjs'
@@ -86,7 +87,7 @@ export function PlanExit(){
     <p>Leaving this page clears your steps. Open the link in a new tab to return to your plan here.</p>
     <div className="exitActions">
       <a className="btn" target="_blank" rel="noopener noreferrer" href={target} onClick={()=>dialog.current?.close()}>Open in a new tab <ArrowUpRight size={16} aria-hidden/></a>
-      <button onClick={()=>{dialog.current?.close();document.getElementById('my-steps')?.focus()}}>Review my plan first</button>
+      <button onClick={()=>{dialog.current?.close();landOn(document.getElementById('my-steps'))}}>Review my plan first</button>
       <a href={target}>Leave and clear my plan</a>
     </div>
   </dialog>

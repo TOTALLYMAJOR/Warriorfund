@@ -68,10 +68,15 @@ try {
       ['I am a caregiver and got a bill from VA','bill'],
       ['I received an eviction notice','shelter'],['pay for a funeral','burialCosts'],
       ['I need emergency care','emergency'],
+      ['I can’t keep myself safe','crisis'],['I don’t have anywhere to stay','shelter'],
       ['VA denied my health care treatment','treatment'],['respite','respite']
     ]){
       await submit(term)
       await answer(id)
+      if(id==='crisis'||id==='shelter'){
+        const phone=id==='crisis'?'988':'8774243838'
+        await p.locator(`[data-need="${id}"] a[href="tel:${phone}"]`).waitFor()
+      }
     }
     await axe()
     await submit(canary)
@@ -108,7 +113,7 @@ try {
   for(const [route,guide,id] of [['/tools','survivor','dic'],['/','family','respite']]){
     await p.goto(base+route,{waitUntil:'networkidle'})
     await field.focus()
-    if(route==='/')await activate(p.locator('.morePaths summary'))
+    if(route==='/')assert.ok(await button('I received a denial').isVisible())
     await activate(button('Guide me'))
     await activate(p.locator(`[data-guide="${guide}"]`))
     await activate(p.locator(`[data-choice="${id}"]`))

@@ -17,7 +17,7 @@ export default function Software() {
       <h2>Keep your records between visits</h2>
       <p>The planned app would save your records in a folder you choose, with a separate backup and optional mobile sync turned off by default.</p>
       <p>This web tour resets on reload. It creates no desktop records or real alerts.</p>
-      <p><strong>$89.99 one time</strong> is the proposed Windows price. Mobile availability and terms are undecided. No payment or license in this preview.</p>
+      {process.env.WF_PUBLIC_BETA!=='1' && <p><strong>$89.99 one time</strong> is the proposed Windows price. Mobile availability and terms are undecided. No payment or license in this preview.</p>}
       <div className="actions">
         <Link className="btn secondary" href="/privacy">Preview storage choices</Link>
         {process.env.NEXT_PUBLIC_WF_HOSTED!=='1' && <CheckoutLink />}

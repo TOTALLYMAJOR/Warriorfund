@@ -76,12 +76,46 @@ test('everyday needs distinguish housing, pending claims and VA notice types',()
   assert.equal(search('We are sleeping in our van')[0].id,'H02')
 })
 
+test('asking where to sleep reaches VA outreach without redirecting sleep care',()=>{
+  for(const query of ['a place to sleep','somewhere tonight','somewhere to sleep','Where can I sleep?','Where can we sleep tonight?']){
+    assert.equal(discover(query).answer?.id,'shelter',query)
+    assert.equal(search(query,{need:'caregiver',audience:'service'})[0]?.id,'H02',query)
+  }
+  assert.notEqual(discover('sleep apnea treatment').answer?.id,'shelter')
+})
+
 test('urgent searches survive a wrong topic or audience',()=>{
   for(const [query,first] of [
     ['I might hurt myself','M15'],['immediate danger','M15'],['need emergency care','M08'],
     ['we have nowhere to stay','H02'],['housing tonight','H02'],['I received an eviction notice','H02'],
     ['I need a place tonight','H02'],['I need somewhere to sleep tonight','H02']
   ])assert.equal(search(query,{need:'education',audience:'caregiver'})[0]?.id,first,query)
+})
+
+test('personal safety and shelter requests reach the right contact across topics',()=>{
+  for(const [intent,first,queries] of [
+    ['crisis','M15',[
+      'I can’t keep myself safe','I cannot stay safe tonight',"I don't feel safe",
+      'I am going to take my own life','My son wants to end his own life',
+      'I need help with rent and I do not feel safe'
+    ]],
+    ['shelter','H02',[
+      'I don’t have anywhere to stay','We do not have a place to sleep',
+      'My family has no place to go','I have no place to live',
+      'I’m sleeping outside tonight','We are living in our van and need help'
+    ]]
+  ]){
+    for(const q of queries){
+      assert.equal(discover(q,'Vehicles').answer?.id,intent,q)
+      assert.equal(search(q,{need:'education',audience:'caregiver'})[0]?.id,first,q)
+    }
+  }
+  for(const q of ['I feel safe','How can I keep myself safe?','I have a place to stay',
+    'I want to take my life insurance with me','I need a place to live','Sleeping outside is not allowed at work']){
+    assert.ok(!['crisis','shelter'].includes(discover(q).answer?.id),q)
+    assert.ok(!ids(search(q)).some(id=>['M15','H02'].includes(id)),q)
+  }
+  assert.equal(discover('I am sleeping outside tonight and need emergency care').answer?.id,'emergency')
 })
 
 test('crisis language takes precedence over unrelated references to death and payment',()=>{

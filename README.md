@@ -50,6 +50,18 @@ Use `npm run check` and `npm test` for types and unit checks. With Chrome instal
 
 Checkout defaults to mock locally. CHECKOUT_MODE=disabled turns orders off. Other values refuse startup. Never tunnel or expose the local process.
 
+## Read-only public beta
+
+Use the connected build for branch previews. Vercel skips automatic Git deployments from `main` because the Git build rejects production. After the merged commit passes its checks, publish the approved read-only archive separately and verify the live domain against that commit.
+
+The connected Git preview runs `node scripts/preview.mjs` through `vercel.json`. It checks for this repository and the Vercel preview environment, regenerates the public catalog and temporarily sets aside the excluded routes in its disposable build directory. The hosted flags apply only to the build. A successful preview build does not authorize access or publication. Keep the preview protected. The public package omits both the preview command and its configuration.
+
+The owner approved a public, read-only Warriorfund beta only on financialcopilot.mbmapps.com in the separate mbmapps/warriorfund-financialcopilot project. Use WF_SITE_HOST=financialcopilot.mbmapps.com, WF_PUBLIC_BETA=1, WF_HOSTED=1 and CHECKOUT_MODE=disabled for the production build and runtime. Do not configure a preview digest there. The original private deployment keeps its login and hostname. Never enable the beta flag there.
+
+Regenerate the two reviewed lib/federal-*.generated.json projections from the clean commit with node scripts/federal-web.mjs and verify them with npm run laws. Include only those generated files alongside the archive described below, also excluding app/checkout and app/support. Omit research and scripts. Install with npm ci --ignore-scripts --no-audit --no-fund and build with next build --webpack.
+
+Check unauthenticated HTTPS access, the guide and tools, the public beta notice, noindex, no-store, blocked writes and excluded routes. To withdraw the beta, detach only financialcopilot.mbmapps.com from its project. The general release stays held.
+
 ## Invited review
 
 The [private guide](https://warriorfund.mbmapps.com/) uses HTTPS and a shared browser login. Give the login only to invited testers using a private channel. Use fictional examples. Close the private browser window after testing. There is no feedback form. Ask testers what they tried, what they expected, and where they got stuck. Exclude personal and medical details.

@@ -20,12 +20,67 @@ try{
    assert.equal(await p.locator('h1').count(),1)
    await p.waitForLoadState('networkidle')
  }
+ // A page can fit the viewport even if one action has collapsed to a column of letters.
+ for(const route of ['/','/tools']){
+   await open(route)
+   for(const width of [320,360,390,760,768,900,960,961,1024,1440]){
+     await p.setViewportSize({width,height:800})
+     await p.evaluate(()=>document.fonts.ready)
+     const label=route+' at '+width
+     const fits=await field.evaluate(input=>{
+       const style=getComputedStyle(input)
+       const context=document.createElement('canvas').getContext('2d')
+       context.font=style.font
+       return context.measureText(input.placeholder).width<=input.clientWidth-parseFloat(style.paddingInlineStart)-parseFloat(style.paddingInlineEnd)
+     })
+     assert.ok(fits,label+' search example')
+     if(route==='/'){
+       const actions=p.locator('.entryLinks button,.moreOptions button,.moreOptions a')
+       assert.equal(await actions.count(),4)
+       assert.ok(await actions.evaluateAll(items=>items.every(el=>{
+         const box=el.getBoundingClientRect()
+         const column=el.closest('.intro,.moreOptions').getBoundingClientRect()
+         const range=document.createRange()
+         range.selectNodeContents([...el.childNodes].find(n=>n.nodeType===Node.TEXT_NODE))
+         return box.height>=44 && box.left>=column.left-1 && box.right<=column.right+1 &&
+           el.scrollWidth<=el.clientWidth+1 && range.getClientRects().length<=2
+       })),label+' readable home actions')
+       const situations=p.locator('.lifeEvents button[aria-expanded]')
+       assert.equal(await situations.count(),8)
+       assert.ok(await situations.nth(2).evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),label+' three situations on first screen')
+       assert.ok((await p.locator('.atlas').boundingBox()).y>(await situations.last().boundingBox()).y)
+     }
+   }
+   const example=(await field.getAttribute('placeholder')).match(/“(.+)”/)?.[1]
+   assert.ok(example,route+' has a search example')
+   await field.fill(example)
+   await field.press('Enter')
+   if(route==='/')await p.getByRole('heading',{name:'Help staying in your home'}).waitFor()
+   else assert.deepEqual(await p.locator('.tile').evaluateAll(links=>links.map(link=>link.pathname)),['/tools/auto','/tools/purchase'])
+ }
  await open('/')
  await p.keyboard.press('Tab')
  assert.equal(await p.evaluate(()=>document.activeElement.textContent),'Skip to content')
  await p.keyboard.press('Enter')
  await p.keyboard.press('Tab')
  assert.equal(await field.evaluate(e=>e===document.activeElement),true)
+ await field.press('Tab')
+ await p.getByRole('button',{name:'Search',exact:true}).press('Tab')
+ for(const name of ['Find my benefits','Explore all benefits']){
+   assert.equal(await p.locator(':focus').innerText(),name)
+   await p.keyboard.press('Tab')
+ }
+ for(const el of await p.locator('.lifeEvents button[aria-expanded],.chooseGuide').all()){
+   assert.ok(await el.evaluate(node=>node===document.activeElement))
+   await p.keyboard.press('Tab')
+ }
+ assert.equal(await p.locator(':focus').innerText(),'Benefits you might miss')
+ await p.keyboard.press('Enter')
+ await p.locator('#hidden-ideas:focus').waitFor()
+ await p.getByRole('button',{name:'Close suggestions'}).press('Enter')
+ assert.equal(await p.locator(':focus').innerText(),'Benefits you might miss')
+ await p.keyboard.press('Tab')
+ assert.equal(await p.locator(':focus').getAttribute('href'),'/tools')
  for(const [q,n] of [['van',2],['wheelchair',4],['wheelchair van',2],['rugby',1],['privateCANARY',9]]){
    await field.fill(q)
    await p.waitForFunction(n=>document.querySelectorAll('.tile').length===n,n)
@@ -36,8 +91,14 @@ try{
  await p.getByText('Clear filters').click()
  assert.equal(await field.inputValue(),'')
  await p.setViewportSize({width:390,height:844})
- await p.evaluate(()=>window.scrollTo(0,0))
- assert.ok(await p.locator('.routePicker').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight))
+ const checkMap=async()=>{
+   await p.locator('.explore').scrollIntoViewIfNeeded()
+   assert.ok(await p.locator('.explore').evaluate(el=>{
+     const box=el.getBoundingClientRect()
+     return box.top>=0&&box.bottom<=innerHeight
+   }),'map and all four topics fit together at '+p.viewportSize().width)
+ }
+ await checkMap()
  const pickerY=await p.locator('.routePicker').evaluate(el=>el.getBoundingClientRect().y)
  for(const topic of ['Insurance','Vehicles','Sports','Housing']){
    await p.getByRole('button',{name:topic,exact:true}).click()
@@ -45,13 +106,14 @@ try{
    const y=await p.locator('.routePicker').evaluate(el=>el.getBoundingClientRect().y)
    assert.ok(Math.abs(y-pickerY)<0.5,topic+' moved controls by '+(y-pickerY)+' CSS px')
  }
- assert.equal(await p.locator('.entryLinks a').count(),1)
- assert.equal(await p.locator('.entryLinks a').getAttribute('href'),'/tools')
+ assert.equal(await p.locator('.moreOptions a').count(),1)
+ assert.equal(await p.locator('.moreOptions a').getAttribute('href'),'/tools')
  assert.equal(await p.locator('header a[href="/software"],main a[href^="/software"]').count(),0)
  assert.equal(await p.locator('footer a[href="/software"]').count(),1)
- assert.equal(await p.locator('.lifeEvents:visible').count(),0)
- for(const width of [320,390]){
+ assert.equal(await p.locator('.lifeEvents:visible').count(),1)
+ for(const width of [320,360,390]){
    await p.setViewportSize({width,height:844})
+   await checkMap()
    const atlas=await p.locator('.atlas').boundingBox()
    assert.ok(Math.abs(atlas.x+atlas.width/2-width/2)<1)
    assert.ok(await p.locator('.routePicker>button').evaluateAll(buttons=>buttons.every(b=>b.offsetWidth>=44)))
@@ -64,7 +126,7 @@ try{
  await p.setViewportSize({width:360,height:800})
  for(const width of [768,900]){
    await p.setViewportSize({width,height:1024})
-   assert.ok(await p.locator('.routePicker').evaluate(el=>el.getBoundingClientRect().bottom<=innerHeight),'tablet topics '+width)
+   await checkMap()
  }
  await open('/tools/statement')
  for(const width of [320,390,768]){

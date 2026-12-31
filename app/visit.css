@@ -1,8 +1,31 @@
 .quickNav,.urgentTrigger,.visitTitle,.visitTitle button{display:flex;align-items:center}
 .quickNav{gap:clamp(10px,2.1cqi,32px)}
+.welcomeFlag{display:none;pointer-events:none;opacity:0}
+@media screen and (prefers-reduced-motion:no-preference) and (forced-colors:none){
+  /* Keep the center pale behind the labels. The header owns the stacking context. */
+  .welcomeFlag{
+    display:block;position:absolute;inset:0;z-index:-1;overflow:hidden;
+    mask-image:linear-gradient(#000,#0006 38%,#0006 62%,#000);
+    animation:flagFade 2.4s ease-in-out
+  }
+  .welcomeFlag svg{display:block;width:100%;height:100%}
+  .welcomeFlag g path{animation:flagWave 2.4s linear}
+}
+@keyframes flagFade{
+  0%,100%{opacity:0}
+  18%,63%{opacity:.24}
+}
+/* Keep the blue field steady as the crest travels to the free edge. */
+@keyframes flagWave{
+  0%,100%{d:path("M0 0H79 C95 0 105 0 119 0 S145 0 159 0 S185 0 198 0")}
+  20%{d:path("M0 0H79 C95 0 105 -7 119 -6 S145 5 159 6 S185 3 198 0")}
+  40%{d:path("M0 0H79 C95 0 105 2 119 -1 S145 -9 159 -6 S185 7 198 9")}
+  60%{d:path("M0 0H79 C95 0 105 6 119 6 S145 -1 159 -5 S185 -9 198 -6")}
+  80%{d:path("M0 0H79 C95 0 105 0 119 1 S145 5 159 5 S185 -4 198 -6")}
+}
 .urgentTrigger{min-height:44px;gap:7px;color:#81401f;font-weight:750;font-size:.94rem;white-space:nowrap}
 .urgentTrigger:hover,.crisisChat:hover{text-decoration:underline;text-underline-offset:4px}
-.visitDialog{color:var(--ink);background:white;border:0;border-radius:22px;padding:clamp(18px,5cqi,32px);width:min(460px,92vw);max-height:88dvh;margin:auto;overflow:auto;overscroll-behavior:contain;line-height:1.5;box-shadow:0 20px 75px #0b263e3d}
+.visitDialog{color:var(--ink);background:white;border:0;border-radius:1.375rem;padding:clamp(1.125rem,5cqi,2rem);width:min(28.75rem,92vw);max-height:88dvh;margin:auto;overflow:auto;overscroll-behavior:contain;line-height:1.5;box-shadow:0 1.25rem 4.6875rem #0b263e3d}
 .visitDialog::backdrop{background:#0b263e99}
 body:has(.visitDialog[open]){overflow:hidden}
 .visitTitle{justify-content:space-between;gap:10px;margin-bottom:14px}
@@ -39,9 +62,15 @@ body:has(.visitDialog[open]){overflow:hidden}
 #my-steps{scroll-margin-top:16px}
 .exitActions{display:grid;justify-items:start;gap:4px;margin-top:18px}
 .exitActions>*{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
-.lifeEvents{margin-bottom:34px}
-.lifeEvents h2{margin:0 0 14px}
-.lifeEvents>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.lifeEvents h2{margin:0 0 20px}
+.lifeEvents>div{border-top:1px solid var(--edge)}
+.lifeEvents>div>div{scroll-margin-block:0.75rem;border-bottom:1px solid var(--edge)}
+.lifeEvents .changeToggle{min-height:4.5rem;border:0;gap:1rem;padding-block:0.625rem;font-weight:650}
+.lifeEvents .changeToggle svg:first-child{width:2.375rem;height:2.375rem;padding:.5rem;border-radius:.7rem;background:#e6f5f1}
+.lifeEvents .changeToggle[aria-expanded=true] svg:first-child{color:white;background:var(--green)}
+.lifeEvents .changeToggle[aria-expanded=true]+div{margin:0 0 16px}
+.lifeEvents .changeToggle+div>p{max-width:54ch}
+.lifeEvents .changeToggle+div>p+button{color:var(--green);text-decoration:underline;text-underline-offset:4px;border:none}
 .lifeEvents button,.connections button{min-height:56px;display:flex;align-items:center;text-align:left;gap:12px;border-block-end:1px solid #c4d6d1;color:var(--ink);font-weight:750;line-height:1.36}
 .lifeEvents svg,.connections svg{flex:none;color:var(--green)}
 .lifeEvents button svg:last-child,.connections svg{margin-left:auto}
@@ -67,14 +96,12 @@ body:has(.visitDialog[open]){overflow:hidden}
 .reviewPointers button:is(:hover,:focus-visible) strong{color:var(--green);text-decoration:underline;text-underline-offset:4px}
 .federal .moreTitle{margin:20px 0 12px;font-size:1.18rem}
 .stepPlan .preparationList[hidden]{display:none}
-@container(max-width:960px){.lifeEvents>div{grid-template-columns:1fr 1fr;gap:4px 20px}}
 @container(max-width:600px){
-  .lifeEvents>div{grid-template-columns:1fr;gap:0}
-  .lifeEvents h2{font-size:1.42rem;margin-bottom:6px}
+  .lifeEvents h2{font-size:1.45rem;margin-bottom:14px}
+  .lifeEvents .changeToggle{min-height:62px;font-size:1rem;gap:10px}
 }
 @media(prefers-reduced-motion:no-preference){
-  .lifeEvents svg:last-child,.connections svg{transition:transform .2s}
-  .lifeEvents button:is(:hover,:focus-visible) svg:last-child{transform:translateX(3px)}
+  .connections svg{transition:transform .2s}
   .connections button:is(:hover,:focus-visible) svg{transform:translate(2px,-2px)}
   .connections button,.reviewPointers button,.familyResults button,.visitPriorities{animation:visitIn .26s ease-out both}
   .connections button:nth-of-type(2),.familyResults button:nth-child(2){animation-delay:.04s}
@@ -84,10 +111,22 @@ body:has(.visitDialog[open]){overflow:hidden}
   .connections,.reviewPointers,.lifeEvents{display:none!important}
   .printingPlan .preparationList[hidden]{display:block!important}
 }
-.morePaths{max-width:820px;margin:auto}
-.morePaths .lifeEvents>div{grid-template-columns:1fr;gap:0}
+.homePaths{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(300px,1fr);gap:7%;align-items:start}
+.homePaths aside{min-width:0}
+.guideCard{padding:clamp(1.375rem,2.2cqi,2.25rem);background:#edf5f8;border-radius:1.125rem}
+.guideCard .miniature{display:block;width:6.625rem;margin:-0.5rem 0 1rem}
+.guideCard h2{font-size:1.42rem}
+.guideCard p{font-size:1rem;margin:10px 0 18px}
+.moreOptions{margin-top:16px}
+.moreOptions :is(button,a){width:100%;display:flex;align-items:center;gap:12px;text-align:left;border-bottom:1px solid var(--edge);padding:16px 4px;min-height:60px;font-size:1rem}
+.moreOptions svg{width:20px;height:20px}
+.moreOptions svg:last-child{margin-left:auto}
+@container(max-width:820px){
+ .homePaths{grid-template-columns:100%;gap:32px}
+ .guideCard .miniature{float:right;margin:0 0 8px 12px;width:clamp(68px,20cqi,110px)}
+}
 .lifeEvents>div>div>button,.picks button[data-pick]{width:100%}
-.toolIdeas,.quickCheck,.picks.federal{max-width:690px;margin:24px auto;text-align:left}
+.toolIdeas,.quickCheck,.picks.federal{max-width:43.125rem;margin:1.5rem auto;text-align:left}
 .picks button[data-pick],.quickAnswers button{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;padding:12px 16px;background:white;color:var(--ink);border:1px solid #abc6c0;border-radius:12px;text-align:left;font-weight:500;line-height:1.45}
 .picks button[data-pick]:is(:hover,:focus-visible),.quickAnswers button:is(:hover,:focus-visible){border-color:var(--green);background:#edf7f3}
 .picks button[data-pick] svg{flex:none;color:var(--green)}
@@ -97,19 +136,12 @@ body:has(.visitDialog[open]){overflow:hidden}
 .quickCheck .actions{display:flex;flex-wrap:wrap;gap:8px 24px;margin:20px 0;color:var(--green);font-weight:700}
 .quickCheck:has([data-family])>.moreFederal{display:none}
 .quickCheck .actions button{min-height:44px}
-.morePaths summary{padding:14px 0;cursor:pointer;font-weight:750;color:var(--green);font-size:1.12rem}
-.morePaths .lifeEvents{margin:8px 0 0}
-.morePaths .chooseGuide{border:none;color:var(--green)}
-.guideHero .promises .entryLinks{margin:0}
-.guideHero .promises .entryLinks a{color:var(--green);background:none;font-weight:750}
+.guideHero:not(.exploring)+.directory{padding-block:clamp(26px,3.5cqi,54px) clamp(38px,5cqi,76px)}
 .firstNeeds{grid-template-columns:repeat(3,minmax(0,1fr))}
 .firstNeeds button{flex-direction:column;align-items:flex-start}
 .firstNeeds button .guideArt{align-self:center;width:96px;height:96px}
 .firstNeeds button svg{display:none}
 .federal .moreFederal[aria-expanded=true] svg{transform:rotate(180deg)}
-.guideHero:has(h1.sr-only) .guideLabel{display:none}
-.guideHero:not(.exploring) h1{font-size:clamp(2rem,4.65cqi,4.1rem)}
-@container(max-width:940px){.guideHero:not(.exploring) h1{font-size:clamp(1.9rem,9.6cqi,3.4rem)}}
 .federal h2:focus{scroll-margin-top:46px}
 .directory:has(.firstNeeds) .federal{min-height:62vh}
 .federal .firstNeeds+button{margin-top:18px}

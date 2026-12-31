@@ -1,7 +1,12 @@
 'use client'
+import {landOn} from '../../landing'
 
 import {useEffect, useState} from 'react'
-import {Download, Printer, RotateCcw, ArrowLeft, ArrowDown, ArrowUp, ExternalLink, Check, CalendarDays, CircleDashed, Coins, ClipboardList, Wrench} from 'lucide-react'
+import {Download, Printer, RotateCcw, ChevronDown, List, ArrowLeft, ArrowRight, LayoutGrid, X, ArrowDown, ArrowUp, ExternalLink, Check, CalendarDays, CircleDashed, Coins, ClipboardList, Wrench} from 'lucide-react'
+import Ridgeline from '../../Ridgeline'
+import ProgramHelp from '../../ProgramHelp'
+import {useResults} from '../../VisitEstimates'
+import {entries} from '../../../lib/discovery.mjs'
 import ActionPlan,{addTask,type Task} from '../../ActionPlan'
 import {Picks,bundles} from '../../FederalFinder'
 import Miniature from '../../Miniature'
@@ -30,6 +35,7 @@ const art = {
 const statementIcons=[Coins,ClipboardList,CircleDashed,Wrench]
 
 export default function Tool({slug}: {slug: Slug}) {
+  const {previous}=useResults()
   const returning = slug === 'purchase' ? supportReturn : undefined
   const [inputs, setInputs] = useState(returning?.inputs ?? (slug === 'statement' ? ['8500','12500'] : example))
   const [confirmed,setConfirmed] = useState(returning?.confirmed ?? true)
@@ -126,13 +132,58 @@ export default function Tool({slug}: {slug: Slug}) {
   }
 
   const Records=slug==='housing'?'details':'div'
-  return <div className={'wrap section planning tone'+index%4}>
+  const sections=[
+    ...(slug==='housing'||slug==='auto'?[[slug==='auto'?'vehicle-question':'housing-question','Questions']]:[]),
+    ['inputs',guide?(slug==='housing'?'Grant records checklist':'Preparation checklist'):review?'Review date':purchase?'Vehicle quotes':'Amounts'],
+    ['result',slug==='housing'?'Checklist result':'Result'],
+    ...(!invalid&&actions.length?[['follow-up','Next steps']]:[]),
+    ['tool-source','Official guidance'],
+    ...(bundles[slug]?[['tool-ideas','Other benefits']]:[])
+  ]
+  return <div className={'tone'+index%4}>
     <header className="toolIntro">
-      <a className="inline-flex items-center gap-2 print:hidden" href="/tools"><ArrowLeft size={17} aria-hidden/>All tools</a>
-      <div className="toolArt"><Miniature index={index}/></div>
-      <h1>{before}{after!==undefined&&<><em className={statement?'whitespace-nowrap':undefined}>{accent}</em>{after}</>}</h1>
-      <p>{intro} Free, no account required.</p>
+      <Ridgeline scene={slug==='housing'?'home':slug==='auto'||slug==='purchase'?'van':
+        slug==='family'||slug==='care'?'care':'letter'}/>
+      <div className="wrap relative">
+        <div className="toolLinks print:hidden">
+          {previous?<a href={previous.path} data-return-results=""><ArrowLeft size={17} aria-hidden/>Back to my results</a>:
+            <a href="/tools"><ArrowLeft size={17} aria-hidden/>All tools</a>}
+          <button popoverTarget="switch-tools"><LayoutGrid size={17} aria-hidden/>Switch tools</button>
+        </div>
+        <div className="toolArt"><Miniature index={index}/></div>
+        <h1>{before}{after!==undefined&&<><em className={statement?'whitespace-nowrap':undefined}>{accent}</em>{after}</>}</h1>
+        <p>{intro} Free, no account required.</p>
+      </div>
     </header>
+    <div id="switch-tools" popover="auto" className="toolSwitcher print:hidden">
+      <div className="flex items-center justify-between">
+        <strong>Switch tools</strong>
+        <button popoverTarget="switch-tools" popoverTargetAction="hide" aria-label="Close tool list"><X aria-hidden size={20}/></button>
+      </div>
+      <p>Switching tools may discard unsaved answers.</p>
+      <nav aria-label="Other tools">
+        {entries.filter(([id])=>id!==slug).map(([id,label])=>
+          <a key={id} href={'/tools/'+id}>{label}<ArrowRight size={16} aria-hidden/></a>)}
+      </nav>
+    </div>
+    <nav className="wrap toolSections print:hidden" aria-label="In this tool">
+      <details>
+        <summary><List size={19} aria-hidden/>In this tool <ChevronDown size={17} aria-hidden/></summary>
+        <div>{sections.map(([id,label])=><a key={id} href={'#'+id} onClick={event=>{
+          if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+          const target=document.getElementById(id)
+          if(!target)return
+          event.preventDefault()
+          event.currentTarget.closest('details')!.open=false
+          const records=target.closest('details')
+          if(records)records.open=true
+          landOn(target,{preventScroll:true})
+          target.scrollIntoView({block:'start'})
+        }}>{label}<ArrowDown size={16} aria-hidden/></a>)}</div>
+      </details>
+      {previous&&<a href="/tools">All tools <ArrowRight size={16} aria-hidden/></a>}
+    </nav>
+    <div className="wrap section planning">
     {(slug==='housing'||slug==='auto')&&<GrantGuide auto={slug==='auto'}/>}
     <ToolGuide slug={slug}/>
     <Records className={slug==='housing'?'toolRecords mt-6':'toolRecords contents'}>
@@ -193,8 +244,10 @@ export default function Tool({slug}: {slug: Slug}) {
             const field=event.currentTarget.closest('section')?.querySelector<HTMLInputElement>('input[aria-invalid=true]')
             if(field){
               event.preventDefault()
-              field.focus({preventScroll:true})
+              landOn(field,{preventScroll:true})
               field.scrollIntoView({block:'center'})
+            }else if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
+              landOn(document.getElementById('result'),{preventScroll:true})
             }
           }}>{invalid?<>Fix entry <ArrowUp size={17} aria-hidden/></>:<>View result <ArrowDown size={17} aria-hidden/></>}</a>
           <button type="button" className="btn secondary" onClick={reset}><RotateCcw size={17} aria-hidden/>{guide ? 'Reset checklist' : 'Reset example'}</button>
@@ -203,7 +256,10 @@ export default function Tool({slug}: {slug: Slug}) {
       </section>
       <section className="panel stack outcome" id="result" tabIndex={-1} aria-label="Planning result">
         <div className="stage"><p className="eyebrow">Free result</p>
-          <a href="#inputs" className="jump">Edit <ArrowUp size={16} aria-hidden/></a>
+          <a href="#inputs" className="jump" onClick={event=>{
+            if(!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey)
+              landOn(document.getElementById('inputs'),{preventScroll:true})
+          }}>Edit <ArrowUp size={16} aria-hidden/></a>
         </div>
         <h2>{headline}</h2>
         <div aria-live="polite" aria-atomic="true" className="stack">
@@ -220,7 +276,7 @@ export default function Tool({slug}: {slug: Slug}) {
               })}
             </dl>}
             <p className={'notice'+((purchase&&!confirmed)||(review&&day<today)?' hold':'')} key={answer}>{answer}</p>
-            {actions.length > 0 && <ul className="nextSteps">{actions.map((item,i)=><li key={item}>{missing.length?<strong aria-hidden>{i+1}.</strong>:<Check aria-hidden size={18}/>}{item}</li>)}</ul>}
+            {actions.length > 0 && <ul id="follow-up" tabIndex={-1} aria-label="Next steps" className="nextSteps">{actions.map((item,i)=><li key={item}>{missing.length?<strong aria-hidden>{i+1}.</strong>:<Check aria-hidden size={18}/>}{item}</li>)}</ul>}
           </>}
         </div>
         <p>{limitation}</p>
@@ -228,9 +284,10 @@ export default function Tool({slug}: {slug: Slug}) {
           <button className="btn" onClick={()=>download(slug+'-summary',summary)}><Download size={17} aria-hidden/>Download free summary</button>
           <button className="btn secondary" onClick={()=>window.print()}><Printer size={17} aria-hidden/>Print</button>
         </div>}
-        <div className="border-t border-slate-200 pt-4 text-sm">
+        <div id="tool-source" tabIndex={-1} className="border-t border-slate-200 pt-4 text-sm">
           <a href={url} target="_blank" rel="noopener noreferrer">VA · {source} <ExternalLink size={15} className="inline" aria-hidden/><span className="sr-only"> (opens in a new tab)</span></a>
           <p className="muted mt-2">{reviewed} Confirm eligibility with VA.</p>
+          <ProgramHelp key={url} topic={slug} name={source} url={url} context={'VA '+intro}/>
           <span className="hidden print:block break-all">{url}</span>
         </div>
       </section>
@@ -240,11 +297,12 @@ export default function Tool({slug}: {slug: Slug}) {
       <h2 tabIndex={-1} id="tool-ideas">Other benefits to explore</h2>
       <Picks ids={bundles[slug]} plan={{items:tasks,save:task=>update(items=>addTask(items,task))}}/>
     </section>}
-    {!!tasks.length&&<ActionPlan items={tasks} update={update} done={()=>document.getElementById('tool-ideas')?.focus()}/>}
+    {!!tasks.length&&<ActionPlan items={tasks} update={update} done={()=>landOn(document.getElementById('tool-ideas'))}/>}
     <div className="actions mt-6 print:hidden">
       {purchase && <a href="/tools/auto">Check vehicle timing</a>}
       {slug==='auto' && <a href="/tools/purchase">Compare vehicle quotes</a>}
       <a href="/software">Preview record keeping</a>
+    </div>
     </div>
   </div>
 }

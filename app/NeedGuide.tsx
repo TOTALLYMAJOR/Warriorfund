@@ -1,6 +1,9 @@
 'use client'
+import {landOn} from './landing'
 
 import Disclosure from './Disclosure'
+import ProgramHelp from './ProgramHelp'
+import SuggestedStep from './SuggestedStep'
 
 import {useRef,useState} from 'react'
 import {ArrowLeft, ArrowRight, ArrowUpRight, Check, Compass, Phone, Printer, X} from 'lucide-react'
@@ -45,7 +48,7 @@ function GuideAction({item,plan,url}:{item:Advice,plan:PlanControls,url:string})
   const saved=plan.items.some(t=>taskKey(t)===taskKey(task))
   return <>
     {saved&&<span className="savedStep" role="status"><Check size={17} aria-hidden/>In your plan</span>}
-    <button className="btn" onClick={()=>saved?document.getElementById('my-steps')?.focus():plan.save(task)}>
+    <button className="btn" onClick={()=>saved?landOn(document.getElementById('my-steps')):plan.save(task)}>
       {saved?'View my plan ('+plan.items.length+')':'Add to my plan'}
     </button>
   </>
@@ -53,7 +56,7 @@ function GuideAction({item,plan,url}:{item:Advice,plan:PlanControls,url:string})
 
 // Keep the selected action in memory only. Search, guided choices and tool pages
 // share the same source, contact, and next step.
-export function Answer({item,open,current,plan}:{item:Advice,open?:(topic:Topic)=>void,current?:string,plan?:PlanControls}){
+export function Answer({item,open,current,plan,selected=false}:{item:Advice,open?:(topic:Topic)=>void,current?:string,plan?:PlanControls,selected?:boolean}){
   const topic=groupOf(item.id) as Topic|undefined
   const url=destinations[item.source][1]
   const tool=entries.find(row=>row[0]===item.tool)
@@ -69,12 +72,17 @@ export function Answer({item,open,current,plan}:{item:Advice,open?:(topic:Topic)
       <p className="doNext">{item.step}</p>
       {warning&&<p className="verifyFirst"><span><strong>Confirm with the agency.</strong> {warning}</span></p>}
       <div className="sourceActions">
-        {item.phone&&<a href={'tel:'+item.phone.replace(/-/g,'')}><Phone size={17} aria-hidden/> {item.phone}</a>}
-        {official(url,item.link)}
+        {item.phone&&<SuggestedStep active={selected&&!warning&&item.id==='shelter'}>
+          <a href={'tel:'+item.phone.replace(/-/g,'')}><Phone size={17} aria-hidden/> {item.phone}</a>
+        </SuggestedStep>}
+        <SuggestedStep active={selected&&!warning&&!item.phone&&!item.tool&&topic!=='notice'}>
+          {official(url,item.link)}
+        </SuggestedStep>
       </div>
       {item.id==='appeal'&&official('https://www.va.gov/decision-reviews/','Compare VA review options')}
       {(item.id==='bill'||item.id==='debt')&&official('https://www.va.gov/manage-va-debt/','Ask for help paying VA')}
       <p className="sourceNote">Reviewed Dec 16, 2026 · Verify with VA</p>
+      <ProgramHelp key={item.id} topic={item.id} name={item.title} url={url} context={'VA '+item.step+' '+item.summary}/>
       <p className="hidden print:block">{url}</p>
     </div>
     <div className="moreHelp">
@@ -104,7 +112,7 @@ export function NeedGuide({initial,close,embedded,find,plan}:{plan?:PlanControls
   function show(next?:Topic,item?:Advice){
     setTopic(next)
     setChoice(item)
-    requestAnimationFrame(()=>title.current?.focus())
+    requestAnimationFrame(()=>landOn(title.current))
   }
   const group=topic&&guides[topic]
   const featured=topic&&plan?illustrated[topic]??[]:[]
@@ -126,7 +134,7 @@ export function NeedGuide({initial,close,embedded,find,plan}:{plan?:PlanControls
         <span aria-hidden className="guideArt" style={{backgroundPosition:index%3*50+'% '+Math.floor(index/3)*50+'%'}}/>
         <span><strong>{name}</strong>{description}</span><ArrowRight size={18} aria-hidden/>
       </button>
-    })}</div>:choice?<Answer item={choice} open={show} current={embedded} plan={plan}/>:<>
+    })}</div>:choice?<Answer item={choice} open={show} current={embedded} plan={plan} selected/>:<>
       {topic==='notice'&&<p>Check the date and instructions on the letter now. A personal reminder cannot extend a deadline.</p>}
       {topic==='housing'&&<a className="housingCall" href="tel:8774243838">Need housing now? Call VA at 877-424-3838</a>}
       {plan&&options.length>0&&<OutcomeChoices plan={plan} options={options}/>}
@@ -151,10 +159,10 @@ export function ToolGuide({slug}:{slug:string}){
   return <div className="toolGuide" ref={destination}>
     {open?<NeedGuide initial={topic} embedded={slug} close={()=>{
       setOpen(false)
-      requestAnimationFrame(()=>trigger.current?.focus())
+      requestAnimationFrame(()=>landOn(trigger.current))
     }}/>:<button className="guideShortcut" ref={trigger} onClick={()=>{
       setOpen(true)
-      requestAnimationFrame(()=>destination.current?.querySelector('h2')?.focus())
+      requestAnimationFrame(()=>landOn(destination.current?.querySelector('h2')))
     }}>
       <Compass size={24} aria-hidden/><span><strong>{label}</strong>{info}</span><ArrowRight size={19} aria-hidden/>
     </button>}

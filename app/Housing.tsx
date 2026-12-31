@@ -1,4 +1,5 @@
 'use client'
+import {landOn} from './landing'
 
 import {useEffect,useRef,useState} from 'react'
 import {ArrowLeft,ArrowRight,Download,Printer} from 'lucide-react'
@@ -8,6 +9,7 @@ import {vehicle} from '../lib/vehicle'
 import {schedule} from '../lib/vehicleSchedule.mjs'
 import {published} from '../lib/financial.mjs'
 import Disclosure from './Disclosure'
+import ProgramHelp,{HousingTerms} from './ProgramHelp'
 import {download} from '../lib/benefitsDownload'
 import useLocalDay from './useLocalDay'
 import styles from './housing.module.css'
@@ -36,7 +38,7 @@ export default function GrantGuide({auto=false}:{auto?:boolean}){
     edit({})
     submit(false)
     requestAnimationFrame(()=>{
-      heading.current?.focus({preventScroll:true})
+      landOn(heading.current,{preventScroll:true})
       heading.current?.scrollIntoView({block:'start'})
     })
   }
@@ -67,6 +69,7 @@ export default function GrantGuide({auto=false}:{auto?:boolean}){
         <Disclosure id="H41"/>
         <Disclosure id="H42"/>
         <p>These are separate VA limits. Your project estimate comes later.</p>
+        <HousingTerms/>
       </div>}
       {question.key==='grant'&&answers.home==='temp'&&<Disclosure id="H43"/>}
       {question.key==='tier'&&<Disclosure id="H46"/>}
@@ -104,7 +107,7 @@ export default function GrantGuide({auto=false}:{auto?:boolean}){
       {canEnter&&<form className={styles.form} autoComplete="off" onSubmit={e=>{
         e.preventDefault()
         submit(true)
-        requestAnimationFrame(()=>document.getElementById(topic+'-result')?.focus())
+        requestAnimationFrame(()=>landOn(document.getElementById(topic+'-result')))
       }}>
         <h3>{auto?'Estimate VA support':'Estimate my project'}</h3>
         <p>{auto?'Use the itemized invoice. Enter dollars without commas and hours as decimals. Count each cost only once.':'Use verified figures in US dollars without commas. Leave unknowns blank. Exclude costs another program covers.'}</p>
@@ -129,6 +132,7 @@ export default function GrantGuide({auto=false}:{auto?:boolean}){
       <ol>{program.steps.map(step=><li key={step}>{step}</li>)}</ol>
       <a href={program.source} target="_blank" rel="noopener noreferrer">Open VA guidance <span className="sr-only">in a new tab</span>↗</a>
       <p>{limit}</p>
+      <ProgramHelp key={selected} topic={selected} name={program.name} url={program.source} context="VA"/>
       <details><summary>Answers and sources</summary>
         {choices.map(line=><p key={line}>{line}</p>)}
         <p>{policy.version}</p>

@@ -1,5 +1,41 @@
 # Web application acceptance backlog
 
+- [FIND] December 31, 2026 · [Return to an open benefit](docs/verification.md#return-to-an-open-benefit). Repeated activation should open one tool and keep the original directory. Returning from an estimate should reopen the selected guide with focus, retain the search and filters, and leave no saved answers after reload.
+
+- [HOME] December 29, 2026 · [Full-width flag](docs/design.md#full-width-flag). Extend the wave to both edges of the header and preserve the position and immediate use of the brand, Urgent help and navigation. [Browser checks](docs/verification.md#full-width-flag).
+
+- [HOME] December 29, 2026 · [Flag on page load](docs/verification.md#flag-on-page-load) verified in a local read-only build from fa8c417 plus the header change. Urgent help opens mid-wave. Keep the prior deployment available and publish only the read-only package after fresh GitHub and Vercel checks. QA retains physical devices and screen readers. RELEASE retains general release.
+
+- [FIND] December 29, 2026 · [Suggested next step](docs/verification.md#suggested-next-step) verified locally from 87d7515. After a clear choice, one action lights once in view. Preserve the read-only beta and rollback after fresh GitHub and Vercel checks. QA retains device and screen reader work, SCORE retains observation with participants and RELEASE retains general release.
+
+- [FIND] December 29, 2026 · [Where I landed](docs/verification.md#where-i-landed) verified locally from df4ca65. Touch and keyboard jumps mark the destination and returns identify the original result. The owner authorized the free read-only beta after fresh GitHub and Vercel checks with rollback retained. QA keeps real device and screen reader checks, SCORE keeps participant observation and RELEASE keeps general release.
+
+- [QA] December 28, 2026 · PR #5 at 1c925d7 passed domain-laws. The connected Git preview failed before Next started because it lacked hosted settings. [Simulated preview checks](docs/verification.md#connected-preview-build) verified the repair locally with private routes excluded and identical public data. Hold the separate read-only beta update until GitHub checks pass.
+
+- [FIND] December 28, 2026 · Verified locally from 3440874. Visitors can [open a question, read definitions and share the official link](docs/verification.md#program-help-and-sharing) after urgent contacts. Synthetic checks preserved the plan through a cancelled share. The owner authorized a separate candidate and a read-only beta update after exact-commit GitHub checks. QA retains physical devices and assistive technology, SCORE retains user observation and RELEASE retains general release.
+
+- [QA] December 27, 2026 · See the [free beta review](docs/verification.md#free-beta-release-review) for the new illustrations, housing search, correction address and device checks. The owner confirmed the inbox and authorized a separate candidate push and a beta update after GitHub checks pass. RELEASE retains policy and brand acceptance. QA retains physical devices and screen readers. SCORE retains independent feedback. The older deployment remains the rollback target.
+
+- [QA] December 27, 2026 · Free beta review from 5afd554. A visitor should recognize an independent guide, read the review limits and reach urgent help without sharing details. Recheck the nine tools, benefits, tours, privacy, keyboard return, small screens and hosted restrictions. Keep participant feedback with SCORE and release decisions with RELEASE.
+
+- [FIND] December 27, 2026 · Show the approved [everyday help](docs/design.md#everyday-help) scenes with search and urgent help intact. Check the exact audience on return and show a VA contact for urgent sleeping-place searches even with unrelated filters. Keep ordinary sleep treatment questions separate.
+
+- [BOUNDARY] December 27, 2026 · The owner approved the full read-only, noncommercial public beta only at financialcopilot.mbmapps.com. See [host isolation checks](docs/verification.md#delivery-to-a-second-hostname). Preserve the existing private deployment. RELEASE retains branding, corrections and policy review. QA retains outstanding device checks. General release and commercial terms stay held.
+
+- [FIND] December 27, 2026 · Verified locally from 4fa0081. [Result navigation and wide displays](docs/verification.md#result-navigation-and-wide-displays) covers individual filter removal, the return trip to an open benefit and section links on nine tools. Monitor widths are simulated. Physical-device and assistive technology checks stay with QA, user observation with SCORE and deployment with RELEASE.
+
+- [FIND] December 27, 2026 · Verified locally from 4753c48. The [illustrated directory and tool checks](docs/verification.md#illustrated-tools-and-filter-return) cover all nine tools. Visitors can switch directly, dismiss without losing entered values or move back to filters without resetting the list. Four complete choices still fit at 360 × 800. Physical devices and assistive technology remain under QA. SCORE and RELEASE remain open.
+
+- [HOME] December 27, 2026 · Verified locally from ca396a2. The [responsive panorama](docs/verification.md#responsive-ridgeline) keeps the sun, peak and lake visible at 4K. A 360 × 800 phone at 2× requested one smaller crop. Search, four situations and keyboard return remained available with images blocked. QA retains physical device and screen reader checks. SCORE needs a consenting reviewer. Owner acceptance and RELEASE remain open.
+
+- [HOME] December 27, 2026 · Verified locally from c37b3d9. The [needs-first home](docs/verification.md#needs-first-home) exposes all eight situations before the map. Search, guidance, focus return, deferred rendering, fallback links, urgent help and the private plan were exercised. QA retains physical-device and screen-reader checks. SCORE needs a consenting participant. Owner visual acceptance and RELEASE remain open.
+
+- [FIND] December 26, 2026 · Verified locally from 45dee96. Both home finders keep urgent help and the exit in view on entry and return focus on close. A saved respite step survived browsing and suggestions. See [discovery checks](docs/verification.md#discovery-entry-and-return). SCORE still needs [uncoached observations](docs/benefits/audit.md#uncoached-discovery-walkthrough) with consenting veterans and caregivers before interpreting the labels as understood.
+
+- [HOME] December 26, 2026 · Verified locally from e8ece31. All four home actions stay readable, both search examples fit and lead to results, and the four topic controls fit at 360 × 800. See the [layout audit](docs/verification.md#layout-audit) across 22 routes. QA retains physical device and screen reader checks. SCORE retains independent review. RELEASE stays held.
+
+- [FIND] December 26, 2026 · Verified locally from fc33637. People who cannot stay safe or have nowhere to sleep can reach the relevant call links before program filters. The agency filter still limits the rows. See [urgent search checks](docs/verification.md#urgent-searches). The search implementer owns follow-up on unrecognized language. Physical device and human acceptance remain open.
+
 - [BASE] The [local commit check](docs/agile.md#domain-checks-for-base) rejected ten isolated violations. On the private repository, GitHub required the domain check and blocked the TS-007 test PR. See [verification](docs/verification.md). Keep the workflow and its checks under owner review. RELEASE stays held.
 
 - [FIND] From f182802, surface dated public limits, rates and coverage on discovery, details and plans. Show a separate housing estimate only with sufficient inputs. Verify unknown history, expired rates, mobile and exports.

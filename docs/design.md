@@ -1,5 +1,85 @@
 # Private web preview
 
+## Full-width flag
+
+December 29, 2026 · HOME. After seeing the small flag the owner chose to span the entire top bar. This supersedes the gap placement below. Keep the existing inline vector, one 2.4-second ripple and fade, and the plain header for reduced motion, forced colors and print. The decoration sits behind the controls, paler near the text, and cannot catch input. The wider paint area is the trade-off. Keep the existing height, no saved state, new requests or sound.
+
+First proof is the same phone and desktop header at peak visibility and after fading. Both edges should reach the viewport. Urgent help must open during the wave and return focus on Escape. The owner approved updating the free read-only beta after fresh GitHub and Vercel checks, with the small-flag deployment retained for rollback.
+
+An early Enter press reached the button before the page scripts were ready. Browsers with native dialog commands can open and close Urgent help before the scripts arrive. Keep the existing JavaScript controls for older browsers and the same four urgent contact links.
+
+## Flag on page load
+
+December 29, 2026 · HOME. The owner chose a small translucent American flag in the gap between Warriorfund and Urgent help. On a full page load the stars stay anchored while the stripes ripple once and fade completely. Fit the available width without changing either control. Do not repeat on focus, menu use or a guided jump.
+
+Use inline SVG and CSS in the shared header. This costs a little markup and a brief repaint of the stripes. No extra request, client code, new service, storage or sound. Keep the plain header for reduced motion, forced colors, print or missing animation support. Remove the decorative element and its styles to reverse the change. First proof is opening Urgent help by touch mid-wave and returning to the same button by keyboard. The owner requested publication on the existing production host. Preserve the free read-only beta scope, fresh checks and rollback.
+
+## Suggested next step
+
+December 29, 2026 · FIND. The owner selected a brief automatic gold glow on one clear action, followed by a still text marker. Start only once the action is in view and the teal arrival cue has settled. Keep every link available immediately and leave focus and scrolling alone. First proof is Find shelter tonight. Its existing call link should light once, and the three housing choices on return should stay neutral.
+
+Use the browser’s IntersectionObserver in a small shared component. This adds a visibility check and cleanup in return for keeping the effect available below the fold. A simple delay could finish offscreen. With reduced motion, forced colors or no observer, keep a labeled static treatment. No service, tracking, stored choice or new asset. Reuse existing guidance only. Do not infer eligibility or rank ambiguous, unconfirmed or guarded options. Remove the wrapper to reverse the enhancement. The owner authorized a separate candidate and the free read-only beta after fresh GitHub and Vercel checks with rollback retained.
+
+## Where I landed
+
+December 29, 2026 · FIND. The owner chose to illuminate the destination after explicit jumps and returns. Reuse existing focus targets with a brief teal glow that settles into a marker until focus moves. Ordinary taps, typing and tabbing keep their usual feedback. Keep the keyboard outline, skip animation for reduced motion and provide a system outline in forced colors. Preserve the current scroll position on a return and keep urgent contacts unobstructed.
+
+First proof on a narrow screen is Find my benefits → Housing → Find shelter tonight → Back to results. Only the original result should light up. Use the same cue for section jumps and returning to a filtered directory. Handling these actions explicitly costs more wiring and testing than styling every focused element. No new assets, services, persisted data or ongoing animation. Existing links and focus styles remain usable without the enhancement. Restore the existing focus calls to reverse it. The owner authorized a free read-only beta update after fresh GitHub and Vercel checks, with rollback retained.
+
+## Questions and public links
+
+December 28, 2026 · FIND. The owner requested conversation starters, acronym explanations, safe sharing and some animation. Keep the illustrated everyday-help direction. The first proof is a visitor reaching the housing phone number before opening a suggested question, reading a definition and copying just the public VA link. Use the same rows after next steps in the direct guide and near the source in individual tools.
+
+Use native disclosures, the existing icons and CSS. Open content gently and draw a check on a successful copy only. Respect reduced motion and keep the phone number still. Do not animate automatically, add a runtime, store answers or add a tracking service. Show the agency destination before any copy or share. A recipient may infer the topic. Offer manual selection without browser permissions. A cancelled share is not delivery. Physical devices and user comprehension remain separate reviews.
+
+## Everyday help
+
+December 27, 2026 · HOME, FIND, QA. The owner found the landscape unclear for benefits help and chose illustrated everyday help with responsive WebP, a phone crop and a 4K-width option. The first scene shows a veteran and an adviser reading a letter. Use a home ramp, accessible van and family care on matching tools. Preserve the independent name pending brand review, the task-first order, the map below the choices, existing tool links and printable content. Keep artwork decorative, separate from readable controls. No new runtime, tracking, hosting or animation. Retain the prior landscape files for rollback.
+
+Generated two original sheets with two scenes each. Each source scene spans 1,536 pixels. A 3,840-pixel export is enlarged, not native 4K detail. Responsive sizes trade additional files for a smaller phone request. Check real rendering at 360 and 3,840 CSS pixels, faces and the letter clear of search, accessible names, and use with images unavailable. A browser capture cannot establish that veterans recognize the service. SCORE retains that question.
+
+First browser proof in [QA](verification.md#free-beta-release-review). Two people and the letter stayed clear of search after the tablet adjustment. The phone puts the miniature to the left of the scene. The 360px Chrome check at 1× selected a 27,134-byte letter image. The 3,840px export is 366,260 bytes. These are WebP file sizes, not page transfer measurements.
+
+## FIND · Return to results · December 27, 2026
+
+Keep the approved illustrated layout and existing navy and teal controls. Visitors should be able to remove a single applied filter, open a tool and return to the same result and scroll position. Show a compact In this tool menu for the sections each tool actually offers. Move keyboard focus to the selected section. Keep urgent numbers first, the unfiltered phone grid at four complete cards and tool navigation out of print.
+
+The owner selected all three improvements. Use the existing Next.js and React navigation and short-lived memory in this tab. No saved history of searches, answers or plans. Keep queries out of URLs, storage and network requests. A fresh load or direct link must offer a safe route to all tools. Compare a filtered phone journey with 4fa0081, including a return to an expanded program.
+
+The owner requested dynamic sizing on very large displays. Keep the same ordering and artwork. Use the existing CSS layout with a fluid type scale and proportional content widths above 1440 CSS pixels at default browser settings. Cap growth on ultrawides. Preserve narrow layouts, print sizing, keyboard return and agency links. The original content width measured 1160 pixels at all six widths from 1440 through 5120.
+
+## FIND · Illustrated directories and tools · December 27, 2026
+
+The owner asked to extend the approved 4K WebP look throughout the benefits directory and tools, and requested navigation ideas. Reuse the original local panels and responsive crops. Keep the summit visible where space allows, the forest behind white type and the controls on a solid surface. Preserve the nine miniature landmarks as identifiers. Separate decorative artwork from the readable HTML and hide it in print. No new visual direction, data collection, hosting, motion, asset service or dependency.
+
+At 4753c48 the two directories and all tool introductions used plain backgrounds. Compare the same journeys at 360 × 800 and 3840 × 2160. Preserve the first four complete tool cards on the phone, working search and filters, urgent contacts before refinements when needed, visible first questions and a clear route back.
+
+The owner selected both shortcuts. Keep the All tools link and add a native Switch tools popover with eight direct links, a visible close control and an unsaved-answer reminder. Opening it or pressing Escape keeps the current answers. Following a link leaves the page. No transfer of private fields or changes to the visit plan. Split the existing long-list return bar into Back to search and Back to filters, with keyboard focus at the selected destination and the list unchanged.
+
+The first phone draft placed the title across bright clouds. Reserve the strip between title and search for the art. Keep tool text above the mobile illustration. A smaller desktop miniature sits lower to leave the sun visible. At 360 × 800 the fourth tool ends at y=788. Chrome selected the existing 800 px image at 2× and the 3840 px source for the wide layout. The [verification record](verification.md#illustrated-tools-and-filter-return) covers keyboard and filter return. Older browsers without popover support retain All tools.
+
+## HOME · Responsive ridgeline · December 27, 2026
+
+The owner chose a detailed illustrated mountain and lake panorama with separate phone framing, then responsive WebP images from a 4K render. Preserve the needs-first order, type, navy background and accessible HTML. Keep light and detail away from the search copy. On a phone the peaks belong below the buttons. The scenery is decorative and conveys no benefits information.
+
+The previous bottom-aligned SVG lost its peaks and sun on a 3840 × 2160 viewport. At 360 × 800 the actions covered the summit. Compare the same controls and first four situations, with and without artwork. Check which file the browser requests. Keep map loading independent of the header. The owner accepted additional sizes to maintain and potentially larger downloads for texture and predictable rendering. Keep assets local and use the existing build and hosting. No new library, tracking, paid stock or animation. Revert the art and its responsive framing together if needed. Physical-device performance and battery impact remain unknown.
+
+Two original illustrated panels meet in the trees. The forest carries the heading and the sunlit lake stays clear of the controls. The first 1440 px draft clipped the cabin. Shifting the desktop crop left retained it. Below 961 px the crop favors the summit and sun. At 500 px and narrower a dedicated lake crop keeps the summit below the actions. Use the [full panorama](../public/ridgeline-3840.webp) for wide displays and check a [phone example](../public/ridgeline-phone-800.webp) at 360 × 800 and 2× density. The previous SVG remains available in the repository.
+
+On the [local build](verification.md#responsive-ridgeline), the summit, sun and lake stayed in view at 3840 × 2160. A fresh 360 × 800 visit at 2× requested one 77,004-byte landscape. It still showed four complete situations. Owner visual approval is open.
+
+## Returning from benefits discovery · December 26, 2026
+
+FIND keeps the three home choices distinct. Find my benefits begins with a question. Explore all benefits opens the directory without requiring answers. Benefits you might miss expands a short list on the home page. Whether the labels communicate those differences to a first-time visitor remains a research question.
+
+When either finder opens from home, focus the new heading and keep the top of the page in view. If space is limited, scroll just enough to reveal keyboard focus. Keep Urgent help and Close finder in the initial phone view. Closing returns to the initiating button so Tab reaches the next choice. Closing suggestions already follows that pattern. Search submissions still move to results and clearing ordinary filters returns to search. Save no answers or navigation state outside the current visit.
+
+First evidence from 45dee96 showed the guided view scrolling the exit above the top edge on a 360 × 800 screen. Reuse the existing buttons, heading and focus treatment. No new navigation controls, visual direction, dependencies or data collection. See [discovery verification](verification.md#discovery-entry-and-return).
+
+## Urgent searches · December 26, 2026
+
+Keep the existing contact links immediately after the focused results heading. A keyboard user can reach the call options before filters or program questions. In Explore all benefits, use the first unfiltered search result to decide when to show urgent links above the filters. The program count still reflects the selected filters. Reuse the existing contact guidance, colors, and layout. Keep the search on the page.
+
 ## Financial context in Explore all benefits · 17 December 2026
 
 Continue the existing inline layout. Keep the recipient, period and cost type beside any dollar figure. Distinguish a cost cap, fee exemption, loan or comparison from an award. Put the Chicago caregiver calculation inside its preview with both rate sources. Leave urgent contacts first and preserve separate agency warnings. Never feed directory examples into personal totals. See the [234-family review](federal-value-review.md) for evidence and display cutoffs.
@@ -173,6 +253,28 @@ Free entry by search, referral or direct URL → answer a question → understan
 First proof requires a real desktop and mobile capture of purchase comparison. With $48,500 and $52,750 quotes, $8,500 cash and $18,000 confirmed assistance, show $22,000 and $26,250 gaps. Clearing confirmation leaves only the $4,250 difference and questions to resolve. Refresh starts a clean sample. No automatic handoff to paid services.
 
 Provisional identity from the brief is Veterans Benefits Guide. Brand clearance, production pricing, mobile terms, giving policy, referral attribution and public release remain open. Preserve the separate desktop themes and size settings by leaving its files untouched.
+
+## HOME · Needs first · December 27, 2026
+
+The owner selected search, situations and guided help first, with crisp, spacious type across the guide. They selected loading the existing Three.js map as it approaches the viewport. These choices replace the initial map placement and display italics from WEB-03 through WEB-06. Keep the illustrated tools, controls, independent identity, private plan and urgency safeguards. No participant was available. Visual acceptance remains open.
+
+Use the existing navy and teal, white search field, local Manrope and a decorative mountain skyline. A visitor can type a need, ask for guidance or browse. Expose all eight situations directly, followed by related resources and the map. On desktop use a secondary column for related paths. On phones stack them after the situations. A plus or minus and aria-expanded communicate state. Keep the first answer in view and restore the original action after a guide closes. Unknown queries retain the existing recovery choices.
+
+[211](https://211.org/) groups common needs and [USA.gov](https://www.usa.gov/benefit-finder) offers category choices. The earlier home hid every life change behind a single closed control. On build HNJCy_4p5KUnJF6_TU2sx that control began at y=835 on a 360 × 800 viewport. On desktop the review action began at y=952 on a 900-pixel screen. A local interim check on NwCrrAMDRE73pIp9xIxMs verified that the disclosure and focus repair alone still left the extra navigation step.
+
+Keep Next.js, React, the poster, direct links, reduced motion and SVG fallback. A separate proximity observer adds maintenance and a fast scroll can show the poster briefly. Deferring 3D work should benefit visits that stay above the map. Runtime, download and battery savings are unmeasured. No new dependencies, licensed assets, hosting or tracking. The home composition and loading trigger can be reverted independently.
+
+On the first rendered pass, the tablet subtitle crossed the bright sky. A darker backdrop at that width restored separation. The [revised local build](verification.md#needs-first-home) showed four complete situations on a 360 × 800 screen. The map stays below them and begins loading within 160 CSS pixels of the viewport. This threshold is an implementation choice. Review the generated home, visit and terrain captures in output/playwright. The decorative skyline is an original local SVG. The guide still uses the existing illustrated miniatures.
+
+## HOME · Layout review · December 26, 2026
+
+The owner asked for an app-wide audit and delegated visual judgment, including looking at other sites. This refinement keeps WEB-01 through WEB-06. The question, anonymous search, illustrated terrain and nine-tool directory still lead. The existing Next.js and React components use CSS Grid for the home actions. No added dependency, asset, license, tracking, service, motion or hosting change. The layout can be reverted independently of the search engine. Runtime and battery impact are unmeasured.
+
+I compared four live service sites in Chrome. [VA.gov](https://www.va.gov/) keeps urgent assistance distinct. [USA.gov](https://www.usa.gov/benefit-finder) and [GOV.UK](https://www.gov.uk/browse/benefits) let visitors recognize a life circumstance before they know a program name. [Medicare](https://www.medicare.gov/) separates its leading action from quick tasks. Use those relationships while retaining the independent identity, local type and artwork. Keep commercial paths secondary.
+
+Give visitors who know what they need a search example they can actually try. Pair guided help with browsing immediately below search. Give suggestions and tools their own row. Keep life changes as a clearly labeled disclosure. One flexible row collapsed a link into a column of letters. A vertical list would push the illustrated shortcuts down on phones. The two-column layout can reflow when text grows, and keyboard order follows reading order.
+
+First proof on local Chrome from e8ece31 showed the tools link at 34 × 417 CSS pixels on desktop. The first revision restored it to 267 × 44. A 360 × 800 phone capture then showed the topic controls extending 10 pixels past the fold. The [layout audit](verification.md#layout-audit) records the follow-up and remaining human checks. Owner visual acceptance remains open.
 
 ## HOME · WEB-03 and WEB-04 · December 16, 2026
 

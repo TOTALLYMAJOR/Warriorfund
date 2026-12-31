@@ -1,5 +1,229 @@
 # Private preview verification
 
+## Return to an open benefit
+
+2026-12-31 [FIND] PASS — A double-click opened one estimate and kept the filtered directory as the return destination. Returning from a guide reopened the guide and focused its heading. Checked with node tests/navigation.browser.mjs in Chrome on a local read-only build from a436eaf plus the navigation changes.
+
+On the prior public build, a double-click changed the return address from / to /tools/housing. Returning from the HISA guide also closed it. The new tests check a single history entry, Housing and Service member filters, the expanded row and its focus, guide returns from browse and search, the related-program sequence, the separate Back to results action, and clearing visit state on reload. A first test run sent Enter before the search focus change settled. The test now waits for the results heading.
+
+At 360 CSS pixels the keyboard and touch checks passed. A separate desktop check returned to the HISA guide and its expanded row. A related-program check initially returned to HISA instead of the housing grant selected next. The final test goes back from the estimate to the grant, from the grant to HISA, then to the original result. The public beta, next-step and flag browser checks passed on the same loopback build. The preview test checks that only main skips automated Git deployment. The 142-file production package differs from the previous package only in app/FederalDetail.tsx, app/FederalFinder.tsx and app/VisitEstimates.tsx. These are local checks. Physical devices, screen readers and user observation remain separate.
+
+## Full-width flag
+
+2026-12-29 [HOME] PASS — The flag filled the header at nine widths from 320 to 3840 CSS pixels and Urgent help opened during the wave by touch and keyboard. Checked with node tests/flag.browser.mjs in Chrome on a local read-only production build from 887748c plus the header changes.
+
+The old live flag measured 45.625 pixels across at 390 pixels. The new flag covers all 390 pixels. Brand and help hit targets stayed in place, the single wave faded fully, Escape restored focus and all four phone and text destinations remained intact. Reduced motion and forced colors hid the flag.
+
+An early Enter reached the button before the page finished loading and the dialog stayed closed. With page scripts disabled the first tap also failed. After adding native dialog commands, the no-script open and close check passed in Chrome. The existing JavaScript handles browsers without those commands once scripts load.
+
+The public beta, next-step and navigation browser checks passed on the same loopback build. Only app/layout.tsx, app/visit.css and app/UrgentHelp.tsx changed in the 142-file public package. These checks do not establish physical-device, screen-reader or participant acceptance.
+
+## Flag on page load
+
+2026-12-29 [HOME] PASS — Urgent help opened by touch and keyboard during the wave and Escape returned focus to the button. Checked with node tests/flag.browser.mjs in Chrome on a local read-only production simulation from fa8c417 plus the header change.
+
+The test first found zero flags on the existing deployment. The candidate played one wave, faded completely and left no running flag animations. At 390 and 1440 CSS pixels the flag measured about 46 and 66 pixels wide. Header heights stayed at 71 and 85 pixels. The controls stayed still, all four telephone and text links remained available, and the flag fit the gap at nine widths from 320 to 3840. Reduced motion and forced colors kept the plain header.
+
+The initial server readiness check ran too early. The local demo also requested the excluded metrics route and timed out waiting for network idle. The read-only build disables that request. With the production host simulated over loopback, the public beta, suggested action and navigation checks passed unchanged. Only app/layout.tsx and app/visit.css differed in the 142-file public package. Browser emulation does not establish physical device, screen reader or participant acceptance.
+
+## Suggested next step
+
+2026-12-29 [FIND] PASS — Local Chrome showed one suggested call after Find shelter tonight, waited for teal to end and kept the link and heading in place. Checked with node tests/next-step.browser.mjs on an isolated production build from 87d7515 plus the proposed changes.
+
+The preceding beta had the call link but no next-step label. The new test failed there at zero labels. At 390 CSS pixels in the local capture, the contact was at y=288 before and after the light, and the heading kept focus. The 360 × 240 test waited for scrolling. Scrolling back did not replay the effect. Reduced motion, forced colors and missing IntersectionObserver kept a still label. The guide and federal results both showed the selected shelter contact. Housing choices remained neutral. For H41, Yes revealed one suggested official link and Not sure removed the suggestion.
+
+The urgent search preview remained neutral. Focused axe checks on the marker found no color contrast, link name, nested control or allowed ARIA attribute violations at 320, 1440 and 3840 CSS pixels. Print hid the label. Browser emulation does not establish participant comprehension, device or screen reader acceptance, release or deployment. GRAPH_COVERAGE_BLOCKED for graph-wide conclusions after metadata drift. DIRECT_SOURCE_VERIFIED for the scoped changes.
+
+The local discovery suite timed out once waiting for the respite choice by keyboard. Its unchanged rerun passed all 49 search terms, guide actions and keyboard recovery. Three separate keyboard runs also reached the respite answer. The initial cause remains unknown. Navigation, federal, visit, benefit help and simulated public beta browser checks passed.
+
+## Where I landed
+
+2026-12-29 [FIND] PASS — In local Chrome, Back to results marked Find shelter tonight and kept the urgent contact available. Checked with node tests/navigation.browser.mjs on a production build from df4ca65 with the staged implementation, plus node tests/public-beta.browser.mjs against the separate simulated hosted build.
+
+At 360 CSS pixels the prior touch return focused the right card without a visible marker. The new 900 ms glow ended with the card at the same vertical position and no active animation. Moving focus cleared the marker. Reduced motion and forced colors used a still cue. Tests also covered keyboard focus, the filtered tile, the open benefit and scroll position, all nine section menus, View result and Edit, print, reload privacy and widths through 5120 CSS pixels. A wrong target, blocked contact or a glow during ordinary tabbing would fail this change.
+
+The benefit-help, federal, visit, discovery, housing, tools and outcomes browser suites passed on the local build before the glow edge refinement. Repeated navigation, capture and simulated public beta checks used the final styling. The hosted simulation checked keyboard urgent help, read-only requests and the corrections notice. GRAPH_COVERAGE_BLOCKED for graph-wide impact due to metadata drift. DIRECT_SOURCE_VERIFIED for scoped changes. Synthetic browser checks do not establish physical device or screen reader usability, participant acceptance, GitHub checks or deployment.
+
+## Connected preview build
+
+2026-12-28 [QA] PASS — A simulated Git preview generated the two expected public files and built the guide without the API, owner, checkout or support routes. Checked with node --test tests/preview.test.mjs tests/hosted.test.mjs, node scripts/preview.mjs and node tests/public-beta.browser.mjs on an isolated local copy from 1c925d7.
+
+GitHub’s domain-laws check passed at 1c925d7. The Git-connected Vercel check failed loading next.config.mjs because the production settings were unavailable. The two generated files are also absent in Git. Separately, Vercel built the 140-file public archive with preview-only build settings. That build did not clear the failed Git check. Sourcery skipped this private repository.
+
+The simulated build produced identical web projections to the reviewed public archive. The script restored the excluded sources after compilation. The Git preview command is deliberately excluded from the public archive. Verify the new commit on GitHub and the public hostname separately.
+
+## Program help and sharing
+
+2026-12-28 [FIND] PASS — The housing phone link stayed ahead of the call prompt, the housing and insurance tools explained their abbreviations and copying or sharing included only the public agency address. Checked with node tests/benefit-help.browser.mjs on the isolated local production build at 360 and 1440 CSS pixels.
+
+- From 3440874, the same Chrome check reached the emergency housing step and timed out looking for Program help. On the candidate, keyboard and simulated touch opened the rows. Reduced motion removed the reveal. A saved plan and a synthetic URL fragment were absent from both outgoing payloads. Cancel, denied clipboard access and missing APIs were simulated. The manual fallback retained the exact link. No real messages, clipboard writes or recipient devices were used.
+- The [VA housing grants](https://www.va.gov/housing-assistance/disability-housing-grants/), [home improvements](https://www.prosthetics.va.gov/psas/HISA2.asp), [caregiver](https://www.va.gov/family-and-caregiver-benefits/health-and-disability/comprehensive-assistance-for-family-caregivers/), [insurance](https://www.va.gov/life-insurance/options-eligibility/vgli/), [employment](https://www.va.gov/careers-employment/vocational-rehabilitation/), [Labor](https://www.dol.gov/agencies/whd/fact-sheets/28-fmla) and [agency directory](https://www.usa.gov/agency-index) references informed the short explanations. Questions do not decide eligibility or change the source register, deadlines or calculations.
+- The initial build caught a program reference before a housing selection. The corrected step uses the chosen program. Both builds passed. The isolated beta omitted the owner, API, support and checkout routes. The beta test simulated the HTTPS host on loopback and checked the notice, urgent number order, search and keyboard return. QA retains physical-device and screen reader checks, SCORE retains human observation and RELEASE retains general availability. Deployment remains separate.
+- Local browser regressions passed for federal, visit, navigation, tools, housing, discovery and site. The site sweep covered 22 routes. Checked all 258 primary catalog URLs against the HTTPS .gov or .mil host restriction. This checks destinations only. Page availability and policy review remain separate.
+
+## Free beta release review
+
+2026-12-27 [QA] PASS — A visitor could read the beta notice, reach urgent help by keyboard and find VA outreach for “where can I sleep” and “somewhere to sleep”. Checked with node tests/public-beta.browser.mjs against the isolated hosted build, node --test tests/federal-match.test.mjs and browser comparisons against 5afd554.
+
+### What changed
+
+- [GitHub snapshot](https://github.com/TOTALLYMAJOR/Warriorfund/pull/3) preserves the earlier beta at 5afd554. Its domain check passed. Its original footer paragraph measured 1.82:1 contrast on 25 Chrome scans. The candidate paragraph uses #d0dee2 on #102e43, approximately 10.19:1. A regression includes the notice, corrections destination, four visible mobile choices and Escape returning focus to Urgent help.
+- Replayed three automated review concerns. The three reported phrases “a place to sleep”, “somewhere tonight” and “a place tonight” already showed a direct VA housing link. Two neighboring phrases failed on the live revision. The candidate handles all five, plus “I need somewhere for tonight” and “I need somewhere to stay”. Removing Housing in the guided finder already restored all 258 programs because only a valid topic ID reaches the matcher. The directory test now requires the exact service member option after removing a need and returning from the housing tool.
+- The new artwork is static, optional and hidden from assistive technology. The initial tablet render obscured a face. Phone badges obscured the ramp. The first short-screen run clipped a choice at 320 × 568 and 760 × 800. After those widths passed, the desktop run showed the third choice ending at 821 pixels in a 1440 × 800 window. Adjusted the artwork, caption and spacing and reran the same checks.
+
+Isolated Next builds used the full local package and a separate public allowlist. Chrome and Edge each checked 40 page and width combinations with axe-core on the latter. Both runs covered all nine tools and six tour details at 360 pixels and selected routes at 320, 768, 1440 and 3840. No flagged violations, horizontal overflow, script errors, failed resources, external requests or write requests appeared in these runs. The fixture routed the beta host to a loopback server. It did not test physical devices or production routing. npm audit --omit=dev reported zero known vulnerabilities for this lockfile.
+
+For the hosted regression, run the isolated build with the [beta configuration](../README.md#read-only-public-beta) on 127.0.0.1 only, set BETA_PORT to its port, then run node tests/public-beta.browser.mjs from the checkout. The test simulates the HTTPS edge, never sends a correction and never calls a phone number.
+
+### Decisions and open checks
+
+| Scope | Evidence and next check |
+| --- | --- |
+| Branding and SCORE | The owner chose everyday help illustrations. A free, independent guide is identified before search. The notice states Warriorfund does not pay benefits or determine eligibility. Ask a consenting veteran or caregiver who makes the decision, where they would go next and whether they expect a direct payment. No participant, trademark clearance, endorsement or final approval is claimed. |
+| Corrections | The owner confirmed flightcontrol@quietpilot.us is monitored for Warriorfund. The visible address and subject-only mail link support copying or drafting a correction without attaching answers. Verify receipt and handling with a nonpersonal test before general release. No email sent. The inbox operator should triage urgent errors first, privately remove personal details, verify the agency source, record the affected ID and fix or withhold misleading material, then retest. No response time is promised. |
+| Privacy and scope | Test the public build with counters, checkout and orders off, owner and API paths excluded, no indexing or caching. The host can log requests. The privacy page explains browser state, copies and the sender details a voluntary email discloses. Hosting log retention, inbox retention and owner policy acceptance still require review. No new account, database or paid feature. |
+| QA | Device widths, reduced motion and touch are simulated. Physical iOS and Android, assistive technology and an independent user walkthrough remain open. Check search, urgent help, tool switching, focus return, downloads and text resizing. A missing contact, hidden choice, incorrect audience or search text escaping the browser fails the review. |
+| RELEASE | Owner permits a separate candidate review and only the read-only beta update after passing GitHub checks. No change to the original protected hostname. Before switching, confirm current alias and prior deployment dpl_DZX9KcdaX8ER1uPom8W4SRvXBh6R. After switching verify the same paths, header restrictions, artwork and urgent searches. Restore the prior beta if those checks regress. No database migration. General publication and commercial approvals remain held. |
+
+### Guidance and policy scope
+
+The [discovery register](benefits/federal/discovery/README.md) still flags 52 partial fields across 40 families plus four separate cautions. These are screening and referral materials. No calculation, approval or denial rule changed.
+
+- Rechecked [VA housing outreach](https://department.va.gov/homeless/nationalcallcenter/) and [crisis call, text and chat options](https://www.veteranscrisisline.net/get-help-now/call/). The immediate partial item M15 concerns failed connection review. The available alternative contacts do not establish a formal denial process.
+- Compared the four [FY 2027 home adaptation limits](https://www.va.gov/housing-assistance/disability-housing-grants/) and the [vehicle allowance](https://www.va.gov/disability/compensation-rates/special-benefit-allowance-rates/) with the values in lib/financial.mjs. Keep the separate [vehicle approval](https://www.va.gov/disability/eligibility/special-claims/automobile-allowance-adaptive-equipment/), [training age](https://www.va.gov/education/other-va-education-benefits/vet-tec-2/) and [emergency notification](https://www.va.gov/resources/getting-emergency-care-at-non-va-facilities/) cautions. A payment limit is not an award. Notification is separate from a filing deadline.
+- The next eight time-sensitive fields are review routes I02, I18, E29, W12, F19, F26 and F27, plus F26 documentation. [Family insurance](https://www.va.gov/life-insurance/options-eligibility/fsgli/), [SpouseWorks](https://www.militaryonesource.mil/benefits/spouseworks-scholarship/), [inTransition](https://dha.mil/inTransition), [Andersonville](https://www.nps.gov/ande/planyourvisit/anc_preplanning.htm) and [MilTax](https://www.militaryonesource.mil/financial-legal/taxes/miltax-military-tax-services/) were spot checked. A program contact alone does not resolve a review route. Retain agency warnings until a qualified reviewer verifies the open fields against the cited records.
+
+## Delivery to a second hostname
+
+2026-12-27 [BOUNDARY] PASS — The public beta accepts anonymous HTTPS reads only on financialcopilot.mbmapps.com with explicit beta configuration and disabled checkout. The existing private site still requires credentials. Checked with node --test tests/hosted.test.mjs and synthetic request headers.
+
+On 0eded15 the new configuration ignored the site selection and returned 200 for the old address. With the change, the same request returns 403. Tests also cover an unknown configured host, missing authentication, origin mismatch, HTTP, owner access and writes. This records local request checks only. Hosted delivery, public release and device acceptance are separate.
+
+With host selection alone the new site still returned 403 to anonymous visitors. After the owner approved public beta access, the explicit switch changed those reads to 200. Mixed preview credentials, the original hostname in beta mode and mock checkout still fail closed. Orders, support, metrics and the owner dashboard are outside the beta.
+
+## Result navigation and wide displays
+
+2026-12-27 [FIND] PASS — Visitors can remove one active filter, return to the same open benefit and navigate tool sections while the illustrated layout scales on large screens. Checked with npm run build and the navigation and browse Chrome suites against local build TBRCPnRsAThvO31mbWV2T.
+
+The starting revision was 4fa0081. The first navigation test could not find an individual search filter removal button. Opening a filtered vehicle tool offered All tools and Switch tools, with no direct route to those results or section menu. On the initial implementation the expanded housing benefit returned at y=2056 after a departure at y=1774. Figures appeared after the page had scrolled. The menu also leaked into print. Reuse the current visit date on the first render and explicitly exclude the controls from print.
+
+| Visitor task | Replayed locally with fictional inputs |
+| --- | --- |
+| Change one constraint | Removing search kept Vehicles. Removing Vehicles kept the search. Removing Housing left the audience selected. The emergency, crisis and housing numbers retained keyboard priority in the urgent search. |
+| Return from a tool | The phone check focused the same tile and restored the open housing row, both selected filters, the estimate link and its scroll position. Reloading the tool removed the shortcut. A return to a blank list or a search in a request would fail the check. |
+| Use In this tool | Keyboard activation moved focus to every listed section across nine tools, including inside the collapsed grant records. The menu closes after a selection. Print omits navigation. |
+| Resize the window | Home, free tools and housing all started at a fixed 1160 px. At 1440, 1920, 2560, 3440, 3840 and 5120 CSS pixels, their shared frame measured 1160, 1392, 1701, 2127, 2320 and 2610 px respectively. The 3840 × 2160 housing round trip returned to y=2284. No sideways overflow at the measured sizes. |
+
+To repeat the focused check, serve the build on loopback port 3187 and run `node tests/navigation.browser.mjs`. The return point lives in tab memory. It does not save calculator answers or replace the existing checklist exit warning. Chrome viewports do not establish physical monitor, screen reader or participant acceptance.
+
+## Illustrated tools and filter return
+
+2026-12-27 [FIND] PASS — From 4753c48, both directories and all nine tool introductions share the responsive panorama. A visitor can reach a different tool directly, return to search or focus the first filter without clearing results. Checked with npm run build and the tools, browse, reveal, visit, site, zoom, discovery, federal and housing Chrome suites on local build `lBLGol0At4pgOkC0aTd_w`.
+
+| Journey | Before | Observed on the revised local build |
+| --- | --- | --- |
+| Find a tool on a 360 × 800 phone | Four complete cards, plain header | Four complete cards with the fourth ending at y=788. The heading clears the sky. |
+| Choose another tool | Follow All tools, then choose from the list | Each switcher contained eight other destinations. Enter opened housing from vehicle comparison. Escape preserved the test value and returned focus to Switch tools. |
+| Refine a long list | One return action focused the search field | Back to filters focused Filter by need and kept the 44 filtered results. Back to search focused the search input. Reset restored 258 programs. |
+| Navigate with the landscape unavailable | No landscape on these routes | With landscape requests blocked, keyboard navigation from the directory to housing to life insurance worked. Print hid the artwork and switching controls. |
+
+The initial regression failed on the vehicle comparison page of `4GBLC4qW9dN41dcZL-cA7` because it had no landscape. In `Jq89CsYgYEw3eJbmNuFJ5` the phone title crossed the bright sky and the desktop housing badge covered the sun. After repositioning, the lowest sampled contrast was 5.58:1 across the free tools and housing headers at 14 widths from 320 to 3840. The open switcher had no reported axe violations. One landscape was requested in the tested directory and tool views, including the 800 px file at 360 × 800 with 2× density and the 3840 px file at 3840 × 2160.
+
+A hidden fourth card, focus at the wrong control, changed filter count or an input in a link would contradict the intended result. Switching pages can discard unsaved answers. These are local Chrome checks with synthetic inputs. Physical devices, screen readers, participant observation, visual approval and release remain open.
+
+## Responsive ridgeline
+
+2026-12-27 [HOME] PASS — From ca396a2, the sun, summit and lake fit beside search on a 4K display and below both entry actions on the phone. A cold phone visit loaded one small landscape and kept four complete situations in view. Checked with npm run build and the reveal, visit, site and zoom Chrome suites on local build `4GBLC4qW9dN41dcZL-cA7`.
+
+The new responsive-image assertion failed on `OMmcQc0bV1r1PmeinEMxD` at 360 px. The former SVG transferred 1,559 encoded bytes at every size tested. At 3840 px the crop lost the summit and the sun. At 360 px the actions overlapped the peak. The new local WebPs cost more bytes for the illustrated detail.
+
+| Cold Chrome visit | Landscape request | Encoded bytes | Observed result |
+| --- | --- | ---: | --- |
+| 360 × 800 at 2× | ridgeline-phone-800.webp | 77,004 | Summit below the buttons, four complete situations and map poster |
+| 1440 × 900 at 1× | ridgeline-1920.webp | 186,800 | Lake, summit and cabin in view |
+| 1920 × 1080 at 2× | ridgeline-3840.webp | 586,810 | 4K source, map poster |
+| 3840 × 2160 at 1× | ridgeline-3840.webp | 586,810 | Hero grew from 391 to 672 px to keep the horizon and peaks. Map in view with WebGL |
+
+The built-in image generator produced two 1983 × 793 panels. Chrome rendered the panels at natural size with a 126 px overlap to make a 3840 × 793 banner. Sharp encoded five panorama sizes and four sizes of a 1983 × 700 phone crop from the right edge. The shipped images contain no EXIF. The phone cutoff is 500 CSS pixels. The test projects three reference points through the cover crop. Check them again if the art changes.
+
+On the first WebP build, the lowest subtitle contrast sample at 961 px was 4.49:1. Extending the darker overlay raised that sample to 6.12:1. With text hidden, the brightest backdrop pixel in each subtitle text rectangle gave a minimum ratio of 5.68:1 across 16 sampled widths on the final build. This is a spot check in Chrome.
+
+An initial visit run on `L4mTYBqTu3Ghv0Uz1scRI` timed out at the “Monthly income” button. The unchanged visit suite passed alone on the same build and again on the final build. The cause is unconfirmed. Keep this sequence under QA.
+
+At 320, 360, 500, 501, 760, 768, 1024, 1440, 1920 and 3840 CSS pixels Chrome requested one landscape without horizontal page overflow. With SVG, WebP and PNG requests blocked, the same keyboard sequence from search through the finder and back returned focus to its opener before and after this change at 360 and 3840 px. A missing landmark, an extra 4K request on the tested phone or lost focus would contradict this result. Local browser emulation leaves physical-device performance, assistive technology, participant review and visual acceptance open. No release.
+
+## Needs-first home
+
+2026-12-27 [HOME] PASS — From c37b3d9, a visitor can select a life change without opening a menu, see the first next step and return to the same visible action after closing the denial or loss guide. Checked with npm run build and the visit, site, discovery, reveal, zoom and federal Chrome suites on local build `OMmcQc0bV1r1PmeinEMxD`.
+
+| Same task in local Chrome | Before | After |
+| --- | --- | --- |
+| Find “I received a denial” at 360 × 800 | Hidden. The closed control began at y=835. | The first of four complete situations starts at y=500. |
+| Open the denial at 1440 × 900 | The review button started at y=952. | The button starts at y=700. |
+| Close the decision or loss guide with Enter | Focus fell back to the page body. | The action that opened the guide has focus and fits on screen at 320, 360 and 1440 pixels. |
+| Open the home page at 390 × 900 | The terrain was in the initial viewport. | The poster is present with zero observed WebGL draws. Scrolling to the map activates the renderer. |
+
+The old visit test scrolled the choices into view itself. Its replacement checks for visible controls before a click or Tab could bring them onscreen. On the first revision the previous long answer collapsed and moved the selected row above the viewport. The check now switches through all eight rows. The first desktop loss-guide return also restored focus below the screen at y=939. A separate “Guide me” return with a long answer expanded landed at y=807 on a phone. The corrected return explicitly positions the action. At 360 × 800 the denial, loss and general guide returned to y=372, 479 and 377 respectively. A separate exercise at widths of 320, 360, 390, 768 and 1440 pixels covered all eight situations and those three returns.
+
+The site check covers 22 routes and retains checks for four readable home actions, four usable map controls together after scrolling and four illustrated directory choices on a 360 × 800 screen. The first-screen check now targets situations in accordance with the owner's selection. The map check exercises keyboard, touch emulation, reduced motion, idle drawing, context loss, a missing WebGL context and links with JavaScript disabled. The visit check also covers urgent contacts, keyboard exits, plan download and navigation protection.
+
+These are synthetic desktop Chrome checks with simulated viewports. QA retains physical-device and screen-reader checks. SCORE retains the [uncoached walkthrough](benefits/audit.md#uncoached-discovery-walkthrough). No participant was available. No measurement of battery savings, owner acceptance or release is implied.
+
+## Discovery entry and return
+
+2026-12-26 [FIND] PASS — From 45dee96, opening either home finder keeps urgent help, Close finder and the focused heading visible. Closing restores the initiating button. Checked with npm run build, tests/visit.browser.mjs, tests/site.browser.mjs, tests/browse.browser.mjs and tests/federal.browser.mjs in local Chrome on build `HNJCy_4p5KUnJF6_TU2sx`.
+
+**What changed.** On build `SMVQhFpc4WJ2rXFno3g2w` the new visit check failed at 360 × 800 before any click could scroll the controls back into view. Guided entry aligned the heading to the top. Browsing separately scrolled back to the page header. Both paths returned focus to search. The revised behavior uses one opening sequence and remembers the home button for the visit.
+
+| Local observation | Before | After |
+| --- | --- | --- |
+| Guided entry at 360 × 800, top edge of Urgent help and Close finder | −209 and −40 CSS pixels | 13 and 182 |
+| Browsing at 360 × 800, same controls | 13 and 182 | 13 and 182 |
+| Tab after closing guided help or browsing | Both went to Search | Explore all benefits or Benefits you might miss, respectively |
+| Saved respite step after switching paths | Checked | Still checked. Reload removed the plan. |
+
+Additional keyboard checks at 320, 360, 768 and 1440 verified both openings and the next Tab destination. Clearing an unmatched search restored the field. The guided housing path reached H11. A fictional caregiver chose Caregiving → Take a break → Not sure, checked a preparation item and added M57 to the plan. Filtering by Caregiving and prioritizing caregivers opened the same item through the full guide. Back returned to the expanded row. Visiting the M44 travel suggestion and closing it left the plan unchanged. No agency was contacted. Local phone captures are `output/playwright/paths-find.png`, `paths-guided-final.png` and `paths-browse-final.png`.
+
+**Limits.** DIRECT_SOURCE_VERIFIED for Directory, its finder integration and the relevant tests. GRAPH_COVERAGE_BLOCKED for complete impact analysis after one refresh left metadata drift and exact-path verification could not confirm the full scope. The checks cover local Chrome with synthetic inputs. The [uncoached session](benefits/audit.md#uncoached-discovery-walkthrough) is prepared. No participant comprehension, physical-device test, independent score, hosted check or approval is claimed.
+
+## Layout audit
+
+2026-12-26 [HOME] PASS — From e8ece31, the four home actions fit the search column, keyboard focus returns after suggestions, and the examples reach rent guidance or both vehicle tools. Checked with npm run build and local Chrome on build `SMVQhFpc4WJ2rXFno3g2w` using tests/site.browser.mjs, tests/zoom.browser.mjs, tests/reveal.browser.mjs and tests/browse.browser.mjs.
+
+The target is a usable first step whether someone can name a program or only describe a need. A collapsed link, a clipped example, a lost keyboard return or an unreachable urgent contact would disprove success. See the [design rationale](design.md#home--layout-review--december-26-2026).
+
+| Check in CSS pixels | Baseline | Final local build |
+| --- | --- | --- |
+| Home at 1440 | “Explore free tools” wrapped vertically in a 34 × 417 link. The same collapse appeared at 768 and 1024. | 267 × 44 at 1440. The link is 44 high at all three widths. |
+| Search at 320 | The example exceeded the input by about 46 on both pages. | About 54 spare on home and 82 on tools. “Rent help” opens “Help staying in your home”. “A van” returns Accessible vehicles and Compare vehicle quotes. |
+| Tools at 768 | The example exceeded the field by about 75. | About 61 spare. The guide, categories and direct tool links remain available. |
+| Phone at 360 × 800 | Four directory cards fit. The home topic controls extended below the fold, even by 10 after the first fix. | All four home topics and the first four directory cards fit on their respective pages. |
+
+The page itself fit before and after. A local Playwright sweep found no horizontal page overflow across 22 routes at 320, 360, 768, 1024 and 1440, and no axe violations in their 360-wide starting states. Those checks missed the collapsed link. The added browser regression first failed on the original 320-wide search. It measures control bounds, label lines and text width at ten sizes, submits both examples and checks the keyboard sequence. Local captures and measurements are in `output/playwright/audit-{before,after}-*.png` and `audit-sweep-{before,after}.json`.
+
+| Area | Decision and safeguard |
+| --- | --- |
+| HOME and FIND | Replace competing flex and spacing rules with one grid. Keep search first, a distinct life-change disclosure, the existing urgent entry and four keyboard and touch destinations. |
+| Nine tools | Keep illustrated links and filters. Preserve the single question sequence for housing and the wide comparison with stacked mobile results. Separate examples, uncertain assistance and personal estimates. |
+| Resources and privacy | Keep the topic next to the draft when space permits. Explain the local copy and leave private answers out of referrals. |
+| Software and six previews, support and checkout | Retain secondary navigation, fictional records and test order labels. No live payments, attribution or provider work. |
+
+The [domain checks](agile.md#domain-checks-for-base) cover typing, framework configuration, data boundaries and related tests. They cannot establish visual usability. DIRECT_SOURCE_VERIFIED covers the two entry pages, Directory, related styles and browser checks inspected here. GRAPH_COVERAGE_BLOCKED applies to complete impact analysis because the refreshed index still reported metadata drift and partial coverage for finish.css.
+
+QA follow-up is physical-device and screen reader testing. For SCORE, observe a veteran or caregiver finding rent help and returning from suggestions without coaching. Check whether people distinguish guided help from browsing. No independent score, owner acceptance, hosted check or release is claimed.
+
+## Urgent searches
+
+2026-12-26 [FIND] PASS — From fc33637, personal safety and shelter searches surfaced the appropriate call links on the home and tools pages and before filters in the finder. Checked with node --test tests/backlog.test.mjs tests/discovery.test.mjs tests/event-language.test.mjs tests/federal-match.test.mjs, npm run build and local Chrome on build `lS87_iI9DBJ8inGxikUcl` using tests/discovery.browser.mjs, tests/federal.browser.mjs, tests/browse.browser.mjs, tests/visit.browser.mjs and tests/housing.browser.mjs.
+
+The baseline missed “I can’t keep myself safe” and “I don’t have anywhere to stay”. With Check with agency enabled, “We need shelter” lost the housing link. A first fix left both finder links above the viewport after Enter. In 360 × 800 Chrome the top of each tested link moved from −134.5 to 187.5 CSS pixels. Tab now reaches emergency and crisis contacts or the housing call before Refine results. The browse view kept all three links even with zero matching programs. Clearing the search restored the 44 filtered rows. The complete list still showed 258 programs.
+
+The phrase test covers twelve requests, six negative cases and a medical emergency taking priority over shelter. Compared the existing contacts with the [Veterans Crisis Line](https://www.veteranscrisisline.net/) and [VA housing center](https://department.va.gov/homeless/nationalcallcenter/). Inspected local captures in `output/playwright/find-final-*.png` and `output/playwright/browse-filtered-shelter.png`. No calls or messages were placed. New phrasing, physical devices, screen readers, owner acceptance and hosted checks remain outside this local evidence.
+
+On the first candidate build the visit test timed out waiting for “My spouse”. The step succeeded in 16 focused trials and the unchanged whole-visit suite passed on the final build. Cause unconfirmed. The isolated Git hook test received empty output inside the sandbox. The Windows user run with WF_TEST_GIT_HOOK=1 passed all seven governance and domain tests.
+
+GRAPH_COVERAGE_BLOCKED for graph freshness after one refresh. DIRECT_SOURCE_VERIFIED for the changed search, finder and test paths. The index exposed no indexed commit. Release stays held.
+
 2026-12-17 [BASE] PASS — GitHub blocked [the TS-007 control](https://github.com/TOTALLYMAJOR/Warriorfund/pull/2) on a PR targeting private main at 06d92703. Checked with the GitHub REST and GraphQL APIs while both PRs were open, conflict-free and ready for review. On 940fca3d the [required job](https://github.com/TOTALLYMAJOR/Warriorfund/actions/runs/50694547435/job/156429225978) passed all 95 tests and type checking. On 62a3324d the only extra file was an inert .cts declaration outside the compiler inputs. The [same job](https://github.com/TOTALLYMAJOR/Warriorfund/actions/runs/50694646793/job/156429540222) failed with TS-007 and exit 1. GitHub returned isRequired=true and mergeStateStatus=BLOCKED. Closed the test PR without a merge attempt. At verification, the owner was the only collaborator with write access and there was no independent workflow approval rule. The [candidate](https://github.com/TOTALLYMAJOR/Warriorfund/pull/1) remains subject to owner review.
 
 The follow-up passed 96 local tests and type checking with `npm run laws`. Checks cover .envrc, .ssh paths, common extensionless SSH key names and the actual counts in both owner responses. In isolated copies, replacing the JSON report or zeroing the HTML count passed before the new assertions and failed after them. Regenerating a stale tracked federal projection already failed the clean-worktree check. No production data, release or deployment was involved.
