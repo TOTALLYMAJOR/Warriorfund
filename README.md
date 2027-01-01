@@ -62,7 +62,9 @@ For an authenticated Vercel file comparison, run `node scripts/beta.mjs --dry`. 
 
 ### Publish only with separate owner approval
 
-Use `node scripts/beta.mjs --publish <approved-full-commit-SHA>` from local `main` with authenticated GitHub and Vercel CLIs. The command checks GitHub main and its domain check, reports any unmerged branch tips, runs the native checks and repeats the package and upload comparisons. It rechecks the revision and files before sending the verified archive to the public project. It does not merge branches. Keep the previous deployment available for rollback.
+Use `node scripts/beta.mjs --publish <approved-full-commit-SHA>` from local `main` with authenticated GitHub and Vercel CLIs. The command checks GitHub main and the latest domain check, reports any unmerged branch tips, runs the native checks and repeats the package and upload comparisons. It stages the build without moving the public domain, then checks the revision, files and GitHub status again before promotion. Keep the previous deployment available for rollback.
+
+Publish from one designated checkout. The lock at `output/playwright/beta-publish.lock` serializes staging and promotion there. After an interruption, confirm that no publication is active and check the current domain assignment before removing an abandoned empty lock directory. New public routes require explicit review of both the source list and the built route manifest.
 
 Use this command instead of running Vercel directly. Direct CLI and dashboard deployments bypass the local check. Confirm the domain, revision and live behavior after publication. The local simulation cannot verify hosted settings or grant approval.
 

@@ -6,6 +6,13 @@ import {join,relative} from 'node:path'
 import {once} from 'node:events'
 import next from 'next'
 
+// Catch unlinked handlers and implicit metadata routes as well as visible pages.
+const manifest=JSON.parse(readFileSync('.next/server/app-paths-manifest.json','utf8'))
+assert.deepEqual(Object.keys(manifest).sort(),[
+  '/_global-error/page','/_not-found/page','/icon.svg/route','/page','/privacy/page',
+  '/resources/page','/software/[topic]/page','/software/page','/tools/[slug]/page','/tools/page'
+].sort(),'Unexpected public route manifest')
+
 const serverApp=next({dev:false,dir:process.cwd()})
 await serverApp.prepare()
 const server=createServer(serverApp.getRequestHandler())

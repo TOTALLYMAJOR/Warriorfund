@@ -1,7 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
-import {verifyFiles, publicPath, verifyUpload, requireMain} from '../scripts/beta.mjs'
+import {mkdtempSync,rmdirSync} from 'node:fs'
+import {join} from 'node:path'
+import {tmpdir} from 'node:os'
+import {verifyFiles, publicPath, verifyUpload, requireMain, domainRuns, publishOnce} from '../scripts/beta.mjs'
 
 const expected=new Map([['app/page.tsx','a'],['public/letter.webp','b'],['lib/federal-catalog.generated.json','c']])
 const files=Array.from(expected,([path,sha])=>({path,sha}))
@@ -21,6 +24,7 @@ test('BOUNDARY · verify content even when the file count stays the same',()=>{
 
 test('BOUNDARY · keep private, commercial and operational files outside the package',()=>{
   for(const path of ['app/api/orders/route.ts','app/owner/route.ts','app/checkout/page.tsx',
+    'app/internal/page.tsx','app/(private)/staff/route.ts','app/route.js','app/tools/admin/page.jsx',
     'app/support/page.tsx','lib/commerce.ts','research/notes','scripts/setup','vercel.json',
     '.env','public/.env.production','lib/../.env','public/.private/list','public/key.pem'])
     assert.equal(publicPath(path),false,path)
@@ -39,12 +43,47 @@ test('BOUNDARY · reject ignored, changed or duplicated files in the proposed up
 
 test('BOUNDARY · require matching successful main checks before publication',()=>{
   const sha='a'.repeat(40)
-  const run={name:'domain-laws',head_sha:sha,conclusion:'success',app:{slug:'github-actions'}}
+  const run={id:2,name:'domain-laws',head_sha:sha,conclusion:'success',app:{slug:'github-actions'}}
   requireMain(sha,sha,[run])
+  const previous={...run,id:1,conclusion:'failure'}
+  const pages=[[previous],[run]]
+  const results=domainRuns(path=>{
+    assert.ok(path.endsWith('&page='+(3-pages.length)))
+    return {total_count:2,check_runs:pages.shift()}
+  },sha)
+  assert.equal(results.length,2)
+  requireMain(sha,sha,results)
+  assert.throws(()=>domainRuns(()=>({total_count:1,check_runs:[]}),sha),/Incomplete/)
+  for(const conclusion of [null,'failure','cancelled'])
+    assert.throws(()=>requireMain(sha,sha,[run,{...run,id:3,conclusion}]))
   assert.throws(()=>requireMain(sha,'b'.repeat(40),[run]))
   for(const patch of [{name:'other'},{head_sha:'b'.repeat(40)},{conclusion:'failure'},{conclusion:null},{app:null}])
     assert.throws(()=>requireMain(sha,sha,[{...run,...patch}]))
   assert.throws(()=>requireMain(sha,sha,[]))
+})
+
+test('BOUNDARY · serialize promotion and reject a revision superseded during staging',()=>{
+  const root=mkdtempSync(join(tmpdir(),'wf-publish-'))
+  const lock=join(root,'lock')
+  const url='https://warriorfund-financialcopilot-example-mbmapps.vercel.app'
+  let current=true
+  const check=()=>assert.ok(current,'stale main')
+  const live=[]
+  const publish=stage=>publishOnce(lock,check,stage,value=>live.push(value))
+  try{
+    assert.throws(()=>publish(()=>url+'.invalid'),/Unexpected staged/)
+    assert.throws(()=>publish(()=>{
+      assert.throws(()=>publish(()=>url),{code:'EEXIST'})
+      current=false
+      return url
+    }),/stale main/)
+    assert.deepEqual(live,[])
+    current=true
+    publish(()=>url)
+    assert.deepEqual(live,[url])
+  }finally{
+    rmdirSync(root)
+  }
 })
 
 // The required domain-laws job already discovers tests/*.test.mjs.

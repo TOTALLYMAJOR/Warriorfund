@@ -1,7 +1,7 @@
 // Build only from the recorded commit. Keep the upload separate from Next's build output.
 import {execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
-import {cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync} from 'node:fs'
+import {cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmdirSync, rmSync, writeFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import {join, resolve} from 'node:path'
 import {fileURLToPath, pathToFileURL} from 'node:url'
@@ -12,11 +12,14 @@ import {checkFiles} from './domain-laws.mjs'
 const roots=['app','lib','public','proxy.ts','next.config.mjs','package.json',
   'package-lock.json','postcss.config.js','tailwind.config.js','tsconfig.json']
 const excluded=['app/api','app/owner','app/checkout','app/support','lib/commerce.ts']
+const publicPages=new Set(['app/page.tsx','app/privacy/page.tsx','app/resources/page.tsx',
+  'app/software/page.tsx','app/software/[topic]/page.tsx','app/tools/page.tsx','app/tools/[slug]/page.tsx'])
 const git=(...args)=>execFileSync('git',args,{encoding:'utf8',maxBuffer:16*1024*1024}).trimEnd()
 const hash=bytes=>createHash('sha1').update(bytes).digest('hex')
 const blob=bytes=>createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex')
 
 export function publicPath(path){
+  if(/^app\/(?:.*\/)?(?:page|route)\.[^/]+$/i.test(path)&&!publicPages.has(path))return false
   return (roots.includes(path)||/^(app|lib|public)\//.test(path)) &&
     !excluded.some(dir=>path===dir||path.startsWith(dir+'/')) &&
     !/(^|\/)\.|\\|[\x00-\x1f]|\.(pem|key|pfx|db|sqlite|zip|log)$/i.test(path)
@@ -36,9 +39,20 @@ export function verifyUpload(expected,{files,fileCount,ignoredCount}){
   verifyFiles(expected,new Map(files.map(({path,sha})=>[path,sha])))
 }
 
+export function domainRuns(api,sha){
+  const runs=[]
+  for(let page=1;;page++){
+    const {check_runs,total_count}=api('commits/'+sha+'/check-runs?check_name=domain-laws&filter=latest&per_page=100&page='+page)
+    runs.push(...check_runs)
+    if(runs.length>=total_count)return runs
+    if(!check_runs.length)throw new Error('Incomplete check results')
+  }
+}
+
 export function requireMain(sha,main,runs){
-  const checks=runs.filter(r=>r.name==='domain-laws'&&r.app?.slug==='github-actions')
-  if(main!==sha||!checks.length||checks.some(r=>r.head_sha!==sha||r.conclusion!=='success'))
+  const latest=runs.filter(r=>r.name==='domain-laws'&&r.app?.slug==='github-actions'&&r.head_sha===sha)
+    .sort((a,b)=>b.id-a.id)[0]
+  if(main!==sha||latest?.conclusion!=='success')
     throw new Error('Expected current main with successful domain-laws')
 }
 
@@ -58,7 +72,7 @@ function contents(dir,digest=hash){
 
 export function assemble(dir,sha){
   const expected=new Map()
-  const entries=git('ls-tree','-rz',sha,'--',...roots).split('\0').filter(Boolean)
+  const entries=git('ls-tree','-r','-z',sha,'--',...roots).split('\0').filter(Boolean)
   for(const entry of entries){
     const header=entry.slice(0,entry.indexOf('\t'))
     const name=entry.slice(header.length+1)
@@ -77,6 +91,7 @@ export function assemble(dir,sha){
   const archive=execFileSync('git',['archive','--format=tar',sha,'--',...roots,
     ...excluded.map(path=>':(exclude)'+path)],{maxBuffer:128*1024*1024})
   execFileSync('tar',['-xf','-','-C',dir],{input:archive})
+  // Hosted builds run Next directly. Both ignored projections must be new in the archive.
   const projections=projectReview(buildReview())
   for(const label of ['catalog','guidance']){
     const name='lib/federal-'+label+'.generated.json'
@@ -99,7 +114,8 @@ function publicationGate(sha,reportBranches=false){
     throw new Error('Publish manually from main only')
   const api=(path,filter='.')=>JSON.parse(execFileSync('gh',
     ['api','repos/TOTALLYMAJOR/Warriorfund/'+path,'--jq',filter],{encoding:'utf8'}))
-  requireMain(sha,api('git/ref/heads/main').object.sha,api('commits/'+sha+'/check-runs').check_runs)
+  const runs=domainRuns(api,sha)
+  requireMain(sha,api('git/ref/heads/main').object.sha,runs)
   if(reportBranches){
     // A feature branch can legitimately be ahead. Report it without merging it.
     for(let page=1;;page++){
@@ -114,6 +130,20 @@ function publicationGate(sha,reportBranches=false){
   }
 }
 
+export function publishOnce(lock,check,stage,promote){
+  mkdirSync(lock)
+  try{
+    check()
+    const url=stage()
+    if(!/^https:\/\/warriorfund-financialcopilot-[a-z0-9]+-mbmapps\.vercel\.app$/.test(url))
+      throw new Error('Unexpected staged deployment URL')
+    check()
+    promote(url)
+  }finally{
+    rmdirSync(lock)
+  }
+}
+
 function upload(dir,sha,files,publish){
   // Only fixed flags, Git's full hex ID and a locally generated relative path.
   const args=['deploy',dir,'--project','warriorfund-financialcopilot','--scope','mbmapps',
@@ -124,9 +154,13 @@ function upload(dir,sha,files,publish){
   verifyUpload(files,JSON.parse(vercel(['--dry','--json'],'pipe')))
   console.log('Vercel dry run matches the verified package')
   if(publish){
-    publicationGate(sha)
-    verifyFiles(files,contents(dir))
-    vercel([],'inherit')
+    publishOnce('output/playwright/beta-publish.lock',()=>{
+      verifyFiles(files,contents(dir))
+      publicationGate(sha)
+    },()=>vercel(['--skip-domain'],['ignore','pipe','inherit']).trim(),
+    url=>execFileSync('vercel',['promote',url,'--scope','mbmapps','--yes'],{
+      shell:process.platform==='win32',stdio:'inherit'
+    }))
   }
 }
 
