@@ -1,5 +1,9 @@
 # Web application acceptance backlog
 
+- [BOUNDARY] January 1, 2027 · PR 10 review. Reject unlisted routes and stale promotions. Verify the latest domain check across result pages before manual promotion.
+
+- [BOUNDARY] January 1, 2027 · [Public package completeness](docs/verification.md#public-package-completeness). Before publishing, verify the exact public files and generated benefits from the candidate commit, exercise the public routes, and stop for missing, modified or private files. Keep release approval separate.
+
 - [FIND] December 31, 2026 · [Return to an open benefit](docs/verification.md#return-to-an-open-benefit). Repeated activation should open one tool and keep the original directory. Returning from an estimate should reopen the selected guide with focus, retain the search and filters, and leave no saved answers after reload.
 
 - [HOME] December 29, 2026 · [Full-width flag](docs/design.md#full-width-flag). Extend the wave to both edges of the header and preserve the position and immediate use of the brand, Urgent help and navigation. [Browser checks](docs/verification.md#full-width-flag).

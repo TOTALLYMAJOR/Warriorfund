@@ -54,6 +54,20 @@ Checkout defaults to mock locally. CHECKOUT_MODE=disabled turns orders off. Othe
 
 Use the connected build for branch previews. Vercel skips automatic Git deployments from `main` because the Git build rejects production. After the merged commit passes its checks, publish the approved read-only archive separately and verify the live domain against that commit.
 
+### Check the public package
+
+From a clean Warriorfund Git root with Node 22, npm dependencies, Git and tar installed, run `node scripts/beta.mjs`. GitHub Actions runs the same command through `tests/beta.test.mjs` in the required `domain-laws` job. The full build skips local commit hooks because the staged candidate is not yet in HEAD. The script regenerates the projections, checks the archive against Git and the reviewed source data, and builds a disposable copy. A loopback server checks linked pages, artwork, read-only responses and privacy headers. No Vercel credentials or public deployment are needed. Keep the required page and illustration lists current when intentionally retiring or replacing a feature.
+
+For an authenticated Vercel file comparison, run `node scripts/beta.mjs --dry`. This checks the proposed upload without publishing. Resolve any missing, extra or changed files before proceeding.
+
+### Publish only with separate owner approval
+
+Use `node scripts/beta.mjs --publish <approved-full-commit-SHA>` from local `main` with authenticated GitHub and Vercel CLIs. The command checks GitHub main and the latest domain check, reports any unmerged branch tips, runs the native checks and repeats the package and upload comparisons. It stages the build without moving the public domain, then checks the revision, files and GitHub status again before promotion. Keep the previous deployment available for rollback.
+
+Publish from one designated checkout. The lock at `output/playwright/beta-publish.lock` serializes staging and promotion there. After an interruption, confirm that no publication is active and check the current domain assignment before removing an abandoned empty lock directory. New public routes require explicit review of both the source list and the built route manifest.
+
+Use this command instead of running Vercel directly. Direct CLI and dashboard deployments bypass the local check. Confirm the domain, revision and live behavior after publication. The local simulation cannot verify hosted settings or grant approval.
+
 The connected Git preview runs `node scripts/preview.mjs` through `vercel.json`. It checks for this repository and the Vercel preview environment, regenerates the public catalog and temporarily sets aside the excluded routes in its disposable build directory. The hosted flags apply only to the build. A successful preview build does not authorize access or publication. Keep the preview protected. The public package omits both the preview command and its configuration.
 
 The owner approved a public, read-only Warriorfund beta only on financialcopilot.mbmapps.com in the separate mbmapps/warriorfund-financialcopilot project. Use WF_SITE_HOST=financialcopilot.mbmapps.com, WF_PUBLIC_BETA=1, WF_HOSTED=1 and CHECKOUT_MODE=disabled for the production build and runtime. Do not configure a preview digest there. The original private deployment keeps its login and hostname. Never enable the beta flag there.

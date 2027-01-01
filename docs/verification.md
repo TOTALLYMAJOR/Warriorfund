@@ -1,5 +1,15 @@
 # Private preview verification
 
+## Public package completeness
+
+2027-01-01 [BOUNDARY] PASS — Unlisted routes failed the source check, a successful retry superseded an older failure across pages, and simulated overlapping or stale releases could not promote. Checked with node --test tests/beta.test.mjs (five passed, one CI-only build skipped).
+
+On 669eb5d the source filter accepted an unlinked internal page and the gate rejected a successful rerun. PR 10 review also confirmed recursive Git listing, two ignored projections created exclusively during assembly, and a hosted build command of `next build --webpack`. The existing GitHub build exercised the extracted package directly. The lock protects one checkout. No live promotion was performed for these tests.
+
+2027-01-01 [BOUNDARY] PASS — A trial archive from 88cbe0c matched 142 expected files and served 20 linked pages and 53 byte-matched assets on loopback. Checked with the package assembler, Next production build and node scripts/beta-smoke.mjs on Windows.
+
+The initial check found no package verification in the required job. The first attempt changed the workflow and npm scripts, which require separate control review. The final approach keeps both intact and uses the existing test discovery in GitHub Actions. Synthetic cases cover omitted and substituted files, an extra private route, stale projections, a duplicate upload entry and a mismatched or failing GitHub check. The local server simulated the approved HTTPS host, required noindex and no-store, and rejected an empty POST and the six excluded paths. This did not publish a release or verify hosted configuration.
+
 ## Return to an open benefit
 
 2026-12-31 [FIND] PASS — A double-click opened one estimate and kept the filtered directory as the return destination. Returning from a guide reopened the guide and focused its heading. Checked with node tests/navigation.browser.mjs in Chrome on a local read-only build from a436eaf plus the navigation changes.
